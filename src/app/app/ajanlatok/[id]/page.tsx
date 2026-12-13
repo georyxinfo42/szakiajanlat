@@ -34,6 +34,12 @@ export default async function QuotePage({ params }: PageProps<"/app/ajanlatok/[i
         <Link href={`/app/ajanlatok/${q.id}/szerkesztes`} className="btn-secondary">
           Szerkesztés
         </Link>
+        <a href={`/app/ajanlatok/${q.id}/pdf`} target="_blank" rel="noopener" className="btn-secondary">
+          PDF megnyitása
+        </a>
+        <a href={`/app/ajanlatok/${q.id}/pdf?letoltes=1`} className="btn-secondary col-span-2">
+          PDF letöltése
+        </a>
       </div>
 
       <section className="card space-y-2">

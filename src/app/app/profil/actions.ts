@@ -10,7 +10,7 @@ import { TRADE_IDS } from "@/lib/trades";
 import { seedCatalogForUser } from "@/lib/catalog";
 
 const MAX_LOGO_BYTES = 500 * 1024;
-const LOGO_TYPES = ["image/png", "image/jpeg", "image/webp"];
+const LOGO_TYPES = ["image/png", "image/jpeg"]; // react-pdf cannot embed WEBP
 
 const schema = z
   .object({
@@ -49,9 +49,13 @@ export async function saveProfile(_prev: FormState, fd: FormData): Promise<FormS
   const logo = fd.get("logo");
   if (logo instanceof File && logo.size > 0) {
     if (!LOGO_TYPES.includes(logo.type))
-      return { errors: { logo: "Csak PNG, JPG vagy WEBP kép tölthető fel." } };
+      return { errors: { logo: "Csak PNG vagy JPG kép tölthető fel." } };
     if (logo.size > MAX_LOGO_BYTES) return { errors: { logo: "A logó legfeljebb 500 KB lehet." } };
     const buf = Buffer.from(await logo.arrayBuffer());
+    const isPng = buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+    const isJpeg = buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+    if (!(logo.type === "image/png" ? isPng : isJpeg))
+      return { errors: { logo: "A fájl nem érvényes PNG vagy JPG kép." } };
     logoDataUrl = `data:${logo.type};base64,${buf.toString("base64")}`;
   }
   if (fd.get("removeLogo") === "1") logoDataUrl = null;

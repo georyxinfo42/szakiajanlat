@@ -3,6 +3,7 @@ import { db } from "./db";
 import { randomToken } from "./tokens";
 import { formatQuoteNumber } from "./quote-number";
 import { quoteTotals } from "./calc";
+import type { PdfQuote } from "./pdf/quote-pdf";
 
 type Tx = Parameters<Parameters<typeof db.$transaction>[0]>[0];
 
@@ -115,4 +116,58 @@ export function totalsOf(q: {
   vatMode: string;
 }) {
   return quoteTotals(q.items, q.discountPercent, q.vatMode === "AAM" ? 0 : q.vatRate);
+}
+
+type FullQuote = NonNullable<Awaited<ReturnType<typeof getOwnQuote>>>;
+type Seller = {
+  name: string;
+  companyName: string;
+  taxNumber: string;
+  address: string;
+  phone: string;
+  email: string;
+  logoDataUrl: string | null;
+};
+
+/** Maps a DB quote + its owner to the PDF/customer-page view model. */
+export function toPdfQuote(q: FullQuote, seller: Seller): PdfQuote {
+  return {
+    number: q.number,
+    title: q.title,
+    createdAt: q.createdAt,
+    validUntil: q.validUntil,
+    notes: q.notes,
+    discountPercent: q.discountPercent,
+    vatMode: q.vatMode,
+    vatRate: q.vatRate,
+    odometerKm: q.odometerKm,
+    items: q.items.map((i) => ({
+      name: i.name,
+      unit: i.unit,
+      quantity: i.quantity,
+      materialUnitPrice: i.materialUnitPrice,
+      laborUnitPrice: i.laborUnitPrice,
+    })),
+    customer: q.customer
+      ? { name: q.customer.name, phone: q.customer.phone, email: q.customer.email, address: q.customer.address }
+      : null,
+    vehicle: q.vehicle
+      ? {
+          plate: q.vehicle.plate,
+          make: q.vehicle.make,
+          model: q.vehicle.model,
+          year: q.vehicle.year,
+          inspectionExpiry: q.vehicle.inspectionExpiry,
+        }
+      : null,
+    seller: {
+      name: seller.name,
+      companyName: seller.companyName,
+      taxNumber: seller.taxNumber,
+      address: seller.address,
+      phone: seller.phone,
+      email: seller.email,
+      logoDataUrl: seller.logoDataUrl,
+    },
+  };
 }

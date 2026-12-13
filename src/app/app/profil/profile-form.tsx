@@ -93,7 +93,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
         {vatMode !== "OTHER" && <input type="hidden" name="vatRate" value="0" />}
       </fieldset>
 
-      <Field label="Logó" name="logo" error={e.logo} hint="PNG, JPG vagy WEBP, max. 500 KB.">
+      <Field label="Logó" name="logo" error={e.logo} hint="PNG vagy JPG, max. 500 KB.">
         <div className="flex items-center gap-4">
           {preview && !removeLogo ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -107,7 +107,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
             id="logo"
             name="logo"
             type="file"
-            accept="image/png,image/jpeg,image/webp"
+            accept="image/png,image/jpeg"
             className="block w-full text-sm file:mr-3 file:min-h-11 file:rounded-lg file:border-0 file:bg-slate-100 file:px-4 file:font-semibold"
             onChange={(ev) => {
               const f = ev.target.files?.[0];
