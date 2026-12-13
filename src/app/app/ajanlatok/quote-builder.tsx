@@ -12,6 +12,7 @@ import { Spinner } from "@/components/ui";
 import { PlusIcon, TrashIcon, XIcon } from "@/components/icons";
 import { DictationPanel, type SuggestedItem } from "./dictation-panel";
 import { QuickCustomerForm } from "./quick-customer";
+import { useUnsavedGuard } from "@/components/use-unsaved-guard";
 import { QuickVehicleForm } from "./quick-vehicle";
 
 export type CatalogOption = {
@@ -72,6 +73,8 @@ export function QuoteBuilder({
   const [state, setState] = useState(initial);
   const [customers, setCustomers] = useState(initialCustomers);
   const [addingCustomer, setAddingCustomer] = useState(false);
+  // any edit replaces the state object, so identity tells whether there are unsaved changes
+  const guard = useUnsavedGuard(state !== initial);
   const [vehicles, setVehicles] = useState(initialVehicles);
   const [addingVehicle, setAddingVehicle] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -161,6 +164,7 @@ export function QuoteBuilder({
       try {
         const res = await saveQuote(payload);
         if (res.ok) {
+          guard.allowLeave();
           router.push(`/app/ajanlatok/${res.id}`);
           router.refresh();
         } else {
