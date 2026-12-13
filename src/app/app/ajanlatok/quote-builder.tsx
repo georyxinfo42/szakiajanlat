@@ -11,6 +11,7 @@ import { tradeLabel } from "@/lib/trades";
 import { Spinner } from "@/components/ui";
 import { PlusIcon, TrashIcon, XIcon } from "@/components/icons";
 import { DictationPanel, type SuggestedItem } from "./dictation-panel";
+import { QuickCustomerForm } from "./quick-customer";
 
 export type CatalogOption = {
   id: string;
@@ -54,7 +55,7 @@ const num = (s: string) => {
 export function QuoteBuilder({
   initial,
   catalog,
-  customers,
+  customers: initialCustomers,
   vehicles,
   vat,
   showVehicle,
@@ -68,6 +69,8 @@ export function QuoteBuilder({
 }) {
   const router = useRouter();
   const [state, setState] = useState(initial);
+  const [customers, setCustomers] = useState(initialCustomers);
+  const [addingCustomer, setAddingCustomer] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<string | null>(null);
@@ -204,14 +207,26 @@ export function QuoteBuilder({
                 </option>
               ))}
             </select>
-            <Link
-              href={`/app/ugyfelek/uj?vissza=${encodeURIComponent(state.id ? `/app/ajanlatok/${state.id}/szerkesztes` : "/app/ajanlatok/uj")}`}
+            <button
+              type="button"
               className="btn-secondary shrink-0 px-4"
               aria-label="Új ügyfél"
+              aria-expanded={addingCustomer}
+              onClick={() => setAddingCustomer((v) => !v)}
             >
               <PlusIcon />
-            </Link>
+            </button>
           </div>
+          {addingCustomer && (
+            <QuickCustomerForm
+              onCancel={() => setAddingCustomer(false)}
+              onCreated={(c) => {
+                setCustomers((list) => [...list, c].sort((a, b) => a.name.localeCompare(b.name, "hu")));
+                set("customerId", c.id);
+                setAddingCustomer(false);
+              }}
+            />
+          )}
         </div>
         {showVehicle && (
           <div className="grid grid-cols-2 gap-2">

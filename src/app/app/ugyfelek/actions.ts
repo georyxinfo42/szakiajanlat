@@ -45,6 +45,21 @@ export async function createCustomer(_prev: FormState, fd: FormData): Promise<Fo
   redirect(`/app/ugyfelek/${c.id}`);
 }
 
+export type QuickCustomerResult =
+  | { ok: true; customer: { id: string; name: string } }
+  | { ok: false; message?: string; errors?: Record<string, string> };
+
+/** Creates a customer from inside the quote builder without leaving it (unsaved lines stay). */
+export async function createCustomerQuick(input: { name: unknown; phone: unknown }): Promise<QuickCustomerResult> {
+  const user = await requireUser();
+  const s = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  const parsed = schema.safeParse({ name: s(input?.name), phone: s(input?.phone), email: "", address: "", notes: "" });
+  if (!parsed.success) return { ok: false, errors: fieldErrors(parsed.error) };
+  const c = await db.customer.create({ data: { ...parsed.data, userId: user.id }, select: { id: true, name: true } });
+  revalidatePath("/app/ugyfelek");
+  return { ok: true, customer: c };
+}
+
 export async function updateCustomer(_prev: FormState, fd: FormData): Promise<FormState> {
   const user = await requireUser();
   const parsed = parse(fd);
