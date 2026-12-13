@@ -3,12 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { getOwnQuote, totalsOf } from "@/lib/quotes";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatDateTime } from "@/lib/format";
+import { customerLink, getBaseUrl } from "@/lib/url";
+import { quoteShareMessage } from "@/lib/messages";
+import { QUOTE_STATUSES, statusLabel } from "@/lib/quote-number";
 import { BackLink } from "@/components/back-link";
 import { ConfirmForm, SubmitButton } from "@/components/ui";
 import { StatusBadge } from "@/components/status-badge";
 import { QuoteItemsList, QuoteTotalsBox, VehicleInfo } from "@/components/quote-document";
-import { deleteQuote, duplicateQuoteAction } from "../actions";
+import { deleteQuote, duplicateQuoteAction, setQuoteStatus } from "../actions";
+import { SendPanel } from "./send-panel";
 
 export const metadata: Metadata = { title: "Ajánlat" };
 
@@ -18,6 +22,14 @@ export default async function QuotePage({ params }: PageProps<"/app/ajanlatok/[i
   const q = await getOwnQuote(user.id, id);
   if (!q) notFound();
   const totals = totalsOf(q);
+  const link = customerLink(await getBaseUrl(), q.publicToken);
+  const seller = user.companyName || user.name;
+  const history = [
+    { label: "Létrehozva", at: q.createdAt },
+    { label: "Elküldve", at: q.sentAt },
+    { label: "Ügyfél megnyitotta", at: q.openedAt },
+    { label: q.status === "REJECTED" ? "Elutasítva" : "Elfogadva", at: q.decidedAt },
+  ].filter((h) => h.at);
 
   return (
     <div className="space-y-5">
@@ -47,6 +59,26 @@ export default async function QuotePage({ params }: PageProps<"/app/ajanlatok/[i
           </SubmitButton>
         </form>
       </div>
+
+      {q.customerComment && (
+        <div
+          className={`rounded-xl px-4 py-3 text-base ${
+            q.status === "REJECTED" ? "bg-red-50 text-red-900" : "bg-green-50 text-green-900"
+          }`}
+        >
+          <p className="text-sm font-semibold">Az ügyfél megjegyzése:</p>
+          <p className="whitespace-pre-line">{q.customerComment}</p>
+        </div>
+      )}
+
+      <SendPanel
+        quoteId={q.id}
+        link={link}
+        subject={`Árajánlat ${q.number}${q.title ? ` – ${q.title}` : ""}`}
+        message={quoteShareMessage({ customerName: q.customer?.name, title: q.title, link, seller })}
+        phone={q.customer?.phone ?? ""}
+        email={q.customer?.email ?? ""}
+      />
 
       <section className="card space-y-2">
         <h2 className="text-sm font-semibold text-ink-500 uppercase">Ügyfél</h2>
@@ -86,6 +118,35 @@ export default async function QuotePage({ params }: PageProps<"/app/ajanlatok/[i
           </p>
         )}
         {q.notes && <p className="pt-2 whitespace-pre-line">{q.notes}</p>}
+      </section>
+
+      <section className="card space-y-3">
+        <h2 className="text-sm font-semibold text-ink-500 uppercase">Előzmények</h2>
+        <ol className="space-y-1 text-base">
+          {history.map((h) => (
+            <li key={h.label} className="flex justify-between gap-3">
+              <span>{h.label}</span>
+              <span className="text-ink-500">{formatDateTime(h.at)}</span>
+            </li>
+          ))}
+        </ol>
+        <form action={setQuoteStatus} className="flex gap-2 border-t border-slate-200 pt-3">
+          <input type="hidden" name="id" value={q.id} />
+          <label htmlFor="status" className="sr-only">
+            Állapot
+          </label>
+          <select id="status" name="status" defaultValue={q.status} className="input">
+            {QUOTE_STATUSES.map((st) => (
+              <option key={st} value={st}>
+                {statusLabel(st)}
+              </option>
+            ))}
+          </select>
+          <SubmitButton className="btn-secondary shrink-0" pendingText="…">
+            Beállít
+          </SubmitButton>
+        </form>
+        <p className="text-sm text-ink-500">Ha az ügyfél telefonon válaszolt, itt kézzel is átállíthatod.</p>
       </section>
 
       <ConfirmForm action={deleteQuote} message={`Biztosan törlöd a(z) ${q.number} ajánlatot?`}>

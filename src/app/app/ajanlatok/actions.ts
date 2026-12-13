@@ -9,6 +9,8 @@ import { fieldErrors, str } from "@/lib/form";
 import { parseDateInput } from "@/lib/format";
 import { createQuote, duplicateQuote, updateQuote, type QuoteData } from "@/lib/quotes";
 import { vatRateFor } from "@/lib/validation";
+import { statusAfterSend } from "@/lib/status";
+import { QUOTE_STATUSES } from "@/lib/quote-number";
 
 const itemSchema = z.object({
   name: z.string().trim().min(1, "Add meg a tétel nevét.").max(200),
@@ -111,4 +113,39 @@ export async function duplicateQuoteAction(fd: FormData) {
   if (!copy) redirect("/app/ajanlatok");
   revalidatePath("/app/ajanlatok");
   redirect(`/app/ajanlatok/${copy.id}/szerkesztes`);
+}
+
+/** Marks a quote as sent (called when the tradesperson shares the link). */
+export async function markQuoteSent(id: string): Promise<{ ok: boolean }> {
+  const user = await requireUser();
+  const q = await db.quote.findFirst({ where: { id, userId: user.id }, select: { status: true, sentAt: true } });
+  if (!q) return { ok: false };
+  await db.quote.update({
+    where: { id },
+    data: { status: statusAfterSend(q.status), sentAt: q.sentAt ?? new Date() },
+  });
+  revalidatePath(`/app/ajanlatok/${id}`);
+  revalidatePath("/app/ajanlatok");
+  return { ok: true };
+}
+
+/** Manual status override by the tradesperson (e.g. accepted on the phone). */
+export async function setQuoteStatus(fd: FormData) {
+  const user = await requireUser();
+  const id = str(fd, "id");
+  const status = str(fd, "status");
+  if (!(QUOTE_STATUSES as readonly string[]).includes(status)) return;
+  const q = await db.quote.findFirst({ where: { id, userId: user.id }, select: { sentAt: true, decidedAt: true } });
+  if (!q) return;
+  const decided = status === "ACCEPTED" || status === "REJECTED";
+  await db.quote.update({
+    where: { id },
+    data: {
+      status,
+      sentAt: status !== "DRAFT" ? (q.sentAt ?? new Date()) : q.sentAt,
+      decidedAt: decided ? (q.decidedAt ?? new Date()) : null,
+    },
+  });
+  revalidatePath(`/app/ajanlatok/${id}`);
+  revalidatePath("/app/ajanlatok");
 }
