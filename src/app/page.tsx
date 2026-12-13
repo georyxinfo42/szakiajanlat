@@ -134,7 +134,7 @@ export default function Home() {
               "Emlékeztető, ha 3 napja nincs válasz",
               "Autószerelőknek: rendszám, km-óra, műszaki vizsga figyelő",
               "Ügyféllista, ajánlatok másolása, számozás",
-              "Működik internet-lassú helyszínen is",
+              "Telefonra telepíthető, mint egy alkalmazás",
             ].map((f) => (
               <p key={f} className="flex items-start gap-3 text-base">
                 <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-green-700" />

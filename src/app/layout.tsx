@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   description:
     "Profi árajánlat szakembereknek telefonról: diktáld be a munkát, és kész a PDF és az ügyfél-link.",
   applicationName: "SzakiAjánlat",
+  appleWebApp: { capable: true, title: "SzakiAjánlat", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {

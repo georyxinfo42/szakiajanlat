@@ -25,7 +25,7 @@
 - [x] 4.2 Subscription status (trial/active/expired) + payment placeholder
 - [x] 4.3 Dashboard stats
 - [x] 4.4 Demo seed data + README demo login
-- [ ] 4.5 PWA manifest + icon
+- [x] 4.5 PWA manifest + icon
 
 ## Phase 5 – Quality
 - [ ] 5.1 Tests: calculations + parser (20+ sentences)
