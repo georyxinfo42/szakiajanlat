@@ -7,7 +7,7 @@ import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { fieldErrors, str } from "@/lib/form";
 import { parseDateInput } from "@/lib/format";
-import { createQuote, updateQuote, type QuoteData } from "@/lib/quotes";
+import { createQuote, duplicateQuote, updateQuote, type QuoteData } from "@/lib/quotes";
 import { vatRateFor } from "@/lib/validation";
 
 const itemSchema = z.object({
@@ -103,4 +103,12 @@ export async function deleteQuote(fd: FormData) {
   await db.quote.deleteMany({ where: { id: str(fd, "id"), userId: user.id } });
   revalidatePath("/app/ajanlatok");
   redirect("/app/ajanlatok");
+}
+
+export async function duplicateQuoteAction(fd: FormData) {
+  const user = await requireUser();
+  const copy = await duplicateQuote(user.id, str(fd, "id"));
+  if (!copy) redirect("/app/ajanlatok");
+  revalidatePath("/app/ajanlatok");
+  redirect(`/app/ajanlatok/${copy.id}/szerkesztes`);
 }

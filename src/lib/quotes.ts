@@ -171,3 +171,34 @@ export function toPdfQuote(q: FullQuote, seller: Seller): PdfQuote {
     },
   };
 }
+
+/** Copies an own quote into a new DRAFT (new number, new token, validity +30 days). */
+export async function duplicateQuote(userId: string, quoteId: string, now = new Date()) {
+  const q = await getOwnQuote(userId, quoteId);
+  if (!q) return null;
+  const validUntil = new Date(now);
+  validUntil.setDate(validUntil.getDate() + 30);
+  return createQuote(
+    userId,
+    {
+      title: q.title ? `${q.title} (másolat)` : "Másolat",
+      customerId: q.customerId,
+      vehicleId: q.vehicleId,
+      odometerKm: q.odometerKm,
+      discountPercent: q.discountPercent,
+      validUntil,
+      notes: q.notes,
+      vatMode: q.vatMode,
+      vatRate: q.vatRate,
+      items: q.items.map((i) => ({
+        name: i.name,
+        unit: i.unit,
+        quantity: i.quantity,
+        materialUnitPrice: i.materialUnitPrice,
+        laborUnitPrice: i.laborUnitPrice,
+        catalogItemId: i.catalogItemId,
+      })),
+    },
+    now,
+  );
+}

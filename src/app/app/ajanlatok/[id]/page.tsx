@@ -8,7 +8,7 @@ import { BackLink } from "@/components/back-link";
 import { ConfirmForm, SubmitButton } from "@/components/ui";
 import { StatusBadge } from "@/components/status-badge";
 import { QuoteItemsList, QuoteTotalsBox, VehicleInfo } from "@/components/quote-document";
-import { deleteQuote } from "../actions";
+import { deleteQuote, duplicateQuoteAction } from "../actions";
 
 export const metadata: Metadata = { title: "Ajánlat" };
 
@@ -37,9 +37,15 @@ export default async function QuotePage({ params }: PageProps<"/app/ajanlatok/[i
         <a href={`/app/ajanlatok/${q.id}/pdf`} target="_blank" rel="noopener" className="btn-secondary">
           PDF megnyitása
         </a>
-        <a href={`/app/ajanlatok/${q.id}/pdf?letoltes=1`} className="btn-secondary col-span-2">
+        <a href={`/app/ajanlatok/${q.id}/pdf?letoltes=1`} className="btn-secondary">
           PDF letöltése
         </a>
+        <form action={duplicateQuoteAction}>
+          <input type="hidden" name="id" value={q.id} />
+          <SubmitButton className="btn-secondary w-full" pendingText="Másolás…">
+            Másolat készítése
+          </SubmitButton>
+        </form>
       </div>
 
       <section className="card space-y-2">
