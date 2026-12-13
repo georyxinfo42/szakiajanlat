@@ -12,6 +12,7 @@ import { vatRateFor } from "@/lib/validation";
 import { statusAfterSend } from "@/lib/status";
 import { QUOTE_STATUSES } from "@/lib/quote-number";
 import { parseJobText, type ParsedItem } from "@/lib/parser";
+import { subscriptionState } from "@/lib/subscription";
 
 const itemSchema = z.object({
   name: z.string().trim().min(1, "Add meg a tétel nevét.").max(200),
@@ -86,6 +87,8 @@ export async function saveQuote(payload: QuotePayload): Promise<SaveQuoteResult>
     if (!q) return { ok: false, message: "Az ajánlat nem található." };
     id = q.id;
   } else {
+    if (!subscriptionState(user).canCreateQuotes)
+      return { ok: false, message: "Lejárt az előfizetésed. Új ajánlathoz fizess elő a Profil → Előfizetés menüben." };
     const q = await createQuote(user.id, data);
     id = q.id;
   }
@@ -110,6 +113,7 @@ export async function deleteQuote(fd: FormData) {
 
 export async function duplicateQuoteAction(fd: FormData) {
   const user = await requireUser();
+  if (!subscriptionState(user).canCreateQuotes) redirect("/app/elofizetes");
   const copy = await duplicateQuote(user.id, str(fd, "id"));
   if (!copy) redirect("/app/ajanlatok");
   revalidatePath("/app/ajanlatok");

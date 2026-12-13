@@ -3,10 +3,18 @@ import { requireUser } from "@/lib/auth";
 import { BottomNav } from "@/components/bottom-nav";
 import { BellIcon, UserIcon } from "@/components/icons";
 import { db } from "@/lib/db";
+import { subscriptionState } from "@/lib/subscription";
 
 export default async function AppLayout({ children }: LayoutProps<"/app">) {
   const user = await requireUser();
   const unread = await db.notification.count({ where: { userId: user.id, readAt: null } });
+  const sub = subscriptionState(user);
+  const subBanner =
+    sub.status === "EXPIRED"
+      ? "Lejárt az előfizetésed – új ajánlathoz fizess elő."
+      : sub.status === "TRIAL" && sub.daysLeft <= 3
+        ? `Még ${sub.daysLeft} nap van a próbaidőből.`
+        : null;
   return (
     <div className="flex min-h-full flex-1 flex-col">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
@@ -40,6 +48,14 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
           </div>
         </div>
       </header>
+      {subBanner && (
+        <Link
+          href="/app/elofizetes"
+          className={`block px-4 py-2 text-center text-sm font-semibold ${sub.status === "EXPIRED" ? "bg-red-600 text-white" : "bg-amber-100 text-amber-900"}`}
+        >
+          {subBanner} <span className="underline">Előfizetés</span>
+        </Link>
+      )}
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-4 pb-28 md:pb-10">{children}</main>
       <div className="md:hidden">
         <BottomNav />
