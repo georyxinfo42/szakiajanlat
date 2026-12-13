@@ -12,6 +12,7 @@ import { Spinner } from "@/components/ui";
 import { PlusIcon, TrashIcon, XIcon } from "@/components/icons";
 import { DictationPanel, type SuggestedItem } from "./dictation-panel";
 import { QuickCustomerForm } from "./quick-customer";
+import { QuickVehicleForm } from "./quick-vehicle";
 
 export type CatalogOption = {
   id: string;
@@ -56,7 +57,7 @@ export function QuoteBuilder({
   initial,
   catalog,
   customers: initialCustomers,
-  vehicles,
+  vehicles: initialVehicles,
   vat,
   showVehicle,
 }: {
@@ -71,6 +72,8 @@ export function QuoteBuilder({
   const [state, setState] = useState(initial);
   const [customers, setCustomers] = useState(initialCustomers);
   const [addingCustomer, setAddingCustomer] = useState(false);
+  const [vehicles, setVehicles] = useState(initialVehicles);
+  const [addingVehicle, setAddingVehicle] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<string | null>(null);
@@ -256,9 +259,25 @@ export function QuoteBuilder({
                 onChange={(e) => set("odometerKm", e.target.value)}
               />
             </div>
-            <Link href="/app/jarmuvek/uj" className="col-span-2 inline-flex min-h-11 items-center text-sm font-semibold text-brand-700 underline">
-              + Új jármű felvétele
-            </Link>
+            {addingVehicle ? (
+              <QuickVehicleForm
+                customerId={state.customerId}
+                onCancel={() => setAddingVehicle(false)}
+                onCreated={(v) => {
+                  setVehicles((list) => [...list, v]);
+                  setState((s) => ({ ...s, vehicleId: v.id }));
+                  setAddingVehicle(false);
+                }}
+              />
+            ) : (
+              <button
+                type="button"
+                className="col-span-2 inline-flex min-h-11 items-center text-sm font-semibold text-brand-700 underline"
+                onClick={() => setAddingVehicle(true)}
+              >
+                + Új jármű felvétele
+              </button>
+            )}
           </div>
         )}
       </section>

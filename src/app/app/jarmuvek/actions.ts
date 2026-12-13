@@ -49,6 +49,40 @@ async function parse(fd: FormData, userId: string) {
   return { success: true as const, data: parsed.data };
 }
 
+export type QuickVehicleResult =
+  | { ok: true; vehicle: { id: string; label: string; customerId: string | null; odometerKm: number | null } }
+  | { ok: false; errors: Record<string, string> };
+
+/** Creates a vehicle from inside the quote builder (the unsaved quote stays on screen). */
+export async function createVehicleQuick(input: {
+  plate: unknown;
+  make: unknown;
+  model: unknown;
+  customerId: unknown;
+}): Promise<QuickVehicleResult> {
+  const user = await requireUser();
+  const fd = new FormData();
+  for (const k of ["plate", "make", "model", "customerId"] as const) {
+    const v = input?.[k];
+    fd.set(k, typeof v === "string" ? v : "");
+  }
+  const p = await parse(fd, user.id);
+  if (!p.success) return { ok: false, errors: p.errors };
+  const dup = await db.vehicle.findUnique({ where: { userId_plate: { userId: user.id, plate: p.data.plate } } });
+  if (dup) return { ok: false, errors: { plate: "Ez a rendszám már szerepel a listádban – válaszd ki a listából." } };
+  const v = await db.vehicle.create({ data: { ...p.data, userId: user.id } });
+  revalidatePath("/app/jarmuvek");
+  return {
+    ok: true,
+    vehicle: {
+      id: v.id,
+      label: [v.plate, v.make, v.model].filter(Boolean).join(" "),
+      customerId: v.customerId,
+      odometerKm: v.odometerKm,
+    },
+  };
+}
+
 export async function createVehicle(_prev: FormState, fd: FormData): Promise<FormState> {
   const user = await requireUser();
   const p = await parse(fd, user.id);
