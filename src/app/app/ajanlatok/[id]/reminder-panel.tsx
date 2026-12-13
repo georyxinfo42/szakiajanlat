@@ -22,7 +22,13 @@ export function ReminderPanel({
   const [, startTransition] = useTransition();
   const mark = () => {
     setDone(true);
-    startTransition(() => void markReminderSent(quoteId));
+    startTransition(async () => {
+      try {
+        await markReminderSent(quoteId);
+      } catch (e) {
+        console.warn("markReminderSent failed", e);
+      }
+    });
   };
   if (done) {
     return (

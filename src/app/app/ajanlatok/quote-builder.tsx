@@ -241,7 +241,7 @@ export function QuoteBuilder({
                 onChange={(e) => set("odometerKm", e.target.value)}
               />
             </div>
-            <Link href="/app/jarmuvek/uj" className="col-span-2 text-sm font-semibold text-brand-700 underline">
+            <Link href="/app/jarmuvek/uj" className="col-span-2 inline-flex min-h-11 items-center text-sm font-semibold text-brand-700 underline">
               + Új jármű felvétele
             </Link>
           </div>

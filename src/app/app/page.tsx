@@ -104,7 +104,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
                 key={p.id}
                 href={p.id === "honap" ? "/app" : `/app?idoszak=${p.id}`}
                 aria-current={p.id === period ? "page" : undefined}
-                className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${p.id === period ? "bg-white shadow-sm" : "text-ink-700"}`}
+                className={`flex min-h-10 items-center rounded-lg px-3 text-sm font-semibold ${p.id === period ? "bg-white shadow-sm" : "text-ink-700"}`}
               >
                 {p.label}
               </Link>
@@ -132,7 +132,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
             <h2 id="recent-h" className="text-lg font-semibold">
               Legutóbbi ajánlatok
             </h2>
-            <Link href="/app/ajanlatok" className="text-base font-semibold text-brand-700">
+            <Link href="/app/ajanlatok" className="-mr-2 inline-flex min-h-11 items-center rounded-lg px-2 text-base font-semibold text-brand-700 hover:bg-brand-50">
               Mind
             </Link>
           </div>

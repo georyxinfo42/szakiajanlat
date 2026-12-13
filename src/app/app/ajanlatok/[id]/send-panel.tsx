@@ -32,7 +32,15 @@ export function SendPanel({
     () => false,
   );
 
-  const mark = () => startTransition(() => void markQuoteSent(quoteId));
+  // best effort: the link itself already works, a failed status update must not break sending
+  const mark = () =>
+    startTransition(async () => {
+      try {
+        await markQuoteSent(quoteId);
+      } catch (e) {
+        console.warn("markQuoteSent failed", e);
+      }
+    });
 
   const copy = async () => {
     try {
