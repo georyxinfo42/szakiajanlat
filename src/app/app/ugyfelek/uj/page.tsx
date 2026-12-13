@@ -5,15 +5,13 @@ import { CustomerForm } from "../customer-form";
 
 export const metadata: Metadata = { title: "Új ügyfél" };
 
-export default async function NewCustomerPage({ searchParams }: PageProps<"/app/ugyfelek/uj">) {
+export default async function NewCustomerPage() {
   await requireUser();
-  const sp = await searchParams;
-  const back = typeof sp.vissza === "string" && sp.vissza.startsWith("/app/") ? sp.vissza : undefined;
   return (
     <div className="space-y-4">
-      <BackLink href={back ?? "/app/ugyfelek"} />
+      <BackLink href="/app/ugyfelek" />
       <h1 className="text-2xl font-bold">Új ügyfél</h1>
-      <CustomerForm back={back} />
+      <CustomerForm />
     </div>
   );
 }

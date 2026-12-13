@@ -6,14 +6,13 @@ import { Field, FormMessage, SubmitButton } from "@/components/ui";
 
 type Customer = { id: string; name: string; phone: string; email: string; address: string; notes: string };
 
-export function CustomerForm({ customer, back }: { customer?: Customer; back?: string }) {
+export function CustomerForm({ customer }: { customer?: Customer }) {
   const [state, action] = useActionState(customer ? updateCustomer : createCustomer, undefined);
   const e = state?.errors ?? {};
   return (
     <form action={action} className="card space-y-4" noValidate>
       <FormMessage state={state} />
       {customer && <input type="hidden" name="id" value={customer.id} />}
-      {back && <input type="hidden" name="back" value={back} />}
       <Field label="Név" name="name" error={e.name}>
         <input id="name" name="name" defaultValue={customer?.name} className="input" autoComplete="off" />
       </Field>

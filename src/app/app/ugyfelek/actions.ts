@@ -37,11 +37,6 @@ export async function createCustomer(_prev: FormState, fd: FormData): Promise<Fo
   if (!parsed.success) return { errors: fieldErrors(parsed.error) };
   const c = await db.customer.create({ data: { ...parsed.data, userId: user.id } });
   revalidatePath("/app/ugyfelek");
-  const back = str(fd, "back");
-  // only allow internal relative redirects
-  if (back.startsWith("/app/") && !back.startsWith("//")) {
-    redirect(`${back}${back.includes("?") ? "&" : "?"}ugyfel=${c.id}`);
-  }
   redirect(`/app/ugyfelek/${c.id}`);
 }
 
