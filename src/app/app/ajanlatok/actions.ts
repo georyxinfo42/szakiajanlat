@@ -11,6 +11,7 @@ import { createQuote, duplicateQuote, updateQuote, type QuoteData } from "@/lib/
 import { vatRateFor } from "@/lib/validation";
 import { statusAfterSend } from "@/lib/status";
 import { QUOTE_STATUSES } from "@/lib/quote-number";
+import { parseJobText, type ParsedItem } from "@/lib/parser";
 
 const itemSchema = z.object({
   name: z.string().trim().min(1, "Add meg a tétel nevét.").max(200),
@@ -148,4 +149,24 @@ export async function setQuoteStatus(fd: FormData) {
   });
   revalidatePath(`/app/ajanlatok/${id}`);
   revalidatePath("/app/ajanlatok");
+}
+
+export type DictationResult =
+  | { ok: true; items: ParsedItem[]; unmatched: string[]; engine: "rules" | "claude" }
+  | { ok: false; message: string };
+
+/** Dictated/typed text -> suggested line items matched to the user's own catalog. */
+export async function parseDictation(text: string): Promise<DictationResult> {
+  const user = await requireUser();
+  const clean = typeof text === "string" ? text.trim().slice(0, 4000) : "";
+  if (clean.length < 2) return { ok: false, message: "Mondj vagy írj valamit a munkáról." };
+  const rows = await db.catalogItem.findMany({
+    where: { userId: user.id, active: true },
+    select: { id: true, name: true, unit: true, materialPrice: true, laborPrice: true, keywords: true, trade: true },
+  });
+  // own trade first: on equal scores the parser keeps the earlier entry
+  rows.sort((a, b) => (a.trade === user.trade ? 0 : 1) - (b.trade === user.trade ? 0 : 1));
+  const catalog = rows.map((r) => ({ ...r, keywords: r.keywords.split(",").filter(Boolean) }));
+  const res = await parseJobText(clean, catalog);
+  return { ok: true, ...res };
 }

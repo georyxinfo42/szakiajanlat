@@ -15,7 +15,7 @@
 - [x] 2.4 Statuses: draft, sent, opened, accepted, rejected
 
 ## Phase 3 – The "magic"
-- [ ] 3.1 Dictation → parser/AI → suggested items matched to catalog
+- [x] 3.1 Dictation → parser/AI → suggested items matched to catalog
 - [ ] 3.2 Customer link with secure token, accept/reject + comment
 - [ ] 3.3 Notifications (interface + in-app)
 - [ ] 3.4 Reminder suggestion after 3 days
