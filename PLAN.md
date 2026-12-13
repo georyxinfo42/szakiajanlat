@@ -16,7 +16,7 @@
 
 ## Phase 3 – The "magic"
 - [x] 3.1 Dictation → parser/AI → suggested items matched to catalog
-- [ ] 3.2 Customer link with secure token, accept/reject + comment
+- [x] 3.2 Customer link with secure token, accept/reject + comment
 - [ ] 3.3 Notifications (interface + in-app)
 - [ ] 3.4 Reminder suggestion after 3 days
 
