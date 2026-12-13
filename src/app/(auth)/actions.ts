@@ -1,5 +1,6 @@
 "use server";
 
+import { DEMO_ACCOUNTS } from "@/lib/demo";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -67,4 +68,14 @@ export async function login(_prev: FormState, fd: FormData): Promise<FormState> 
 export async function logout() {
   await destroySession();
   redirect("/belepes");
+}
+
+/** One-tap login to a seeded demo account (only works if `npm run db:seed` created it). */
+export async function demoLogin(fd: FormData) {
+  const account = str(fd, "account");
+  if (account !== "burkolo" && account !== "autoszerelo") redirect("/belepes");
+  const user = await db.user.findUnique({ where: { email: DEMO_ACCOUNTS[account] } });
+  if (!user) redirect("/belepes?demo=nincs");
+  await createSession(user.id);
+  redirect("/app");
 }

@@ -24,7 +24,7 @@
 - [x] 4.1 Landing page (HU)
 - [x] 4.2 Subscription status (trial/active/expired) + payment placeholder
 - [x] 4.3 Dashboard stats
-- [ ] 4.4 Demo seed data + README demo login
+- [x] 4.4 Demo seed data + README demo login
 - [ ] 4.5 PWA manifest + icon
 
 ## Phase 5 – Quality

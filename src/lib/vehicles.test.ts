@@ -38,3 +38,10 @@ describe("inspectionReminderText", () => {
     expect(t).toContain("ABC-123");
   });
 });
+
+describe("inspectionReminderText – expired", () => {
+  it("uses past tense when already expired", () => {
+    const t = inspectionReminderText({ customerName: "Péter", plate: "ABC-123", expiry: "2026.01.10.", businessName: "Szerviz", phone: "", expired: true });
+    expect(t).toContain("napon lejárt.");
+  });
+});

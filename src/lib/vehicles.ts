@@ -38,10 +38,11 @@ export function inspectionReminderText(opts: {
   expiry: string;
   businessName: string;
   phone: string;
+  expired?: boolean;
 }): string {
   return (
     `Kedves ${opts.customerName}! Emlékeztetjük, hogy a(z) ${opts.plate} rendszámú autó műszaki vizsgája ` +
-    `${opts.expiry} napon lejár. Szívesen felkészítjük a vizsgára` +
+    `${opts.expiry} napon ${opts.expired ? "lejárt" : "lejár"}. Szívesen felkészítjük a vizsgára` +
     (opts.phone ? ` – hívjon bizalommal: ${opts.phone}. ` : ". ") +
     `Üdvözlettel: ${opts.businessName}`
   );

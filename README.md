@@ -15,6 +15,20 @@ npm run setup        # adatbázis migrálás + demó adatok
 npm run dev          # http://localhost:3000
 ```
 
+## Demó belépés
+
+`npm run setup` (vagy `npm run db:seed`) két kitalált demó fiókot hoz létre ajánlatokkal minden állapotban
+(piszkozat, elküldve, megnyitva, elfogadva, elutasítva), ügyfelekkel és – a szerelőnél – járművekkel
+(az egyiknek 30 napon belül lejár a műszaki vizsgája, egy már lejárt).
+
+| Fiók | E-mail | Jelszó |
+|---|---|---|
+| Burkoló (Kovács Bence, alanyi adómentes) | `burkolo@demo.szakiajanlat.hu` | `demo1234` |
+| Autószerelő (Varga Zoltán, 27% ÁFA) | `szerelo@demo.szakiajanlat.hu` | `demo1234` |
+
+A belépő oldalon (`/belepes`) egy gombnyomással is be lehet lépni a demó fiókokba.
+A seed újrafuttatása visszaállítja a demó fiókokat (más felhasználók adatait nem érinti).
+
 ## Parancsok
 | Parancs | Leírás |
 |---|---|

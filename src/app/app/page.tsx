@@ -60,7 +60,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Szia, {user.name.split(" ")[0] || "Szaki"}!</h1>
+      <h1 className="text-2xl font-bold">Szia, {user.name.trim().split(/\s+/).at(-1) || "Szaki"}!</h1>
       <Link href="/app/ajanlatok/uj" className="btn-primary w-full text-lg">
         + Új árajánlat
       </Link>

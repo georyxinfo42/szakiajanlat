@@ -92,6 +92,7 @@ export async function sendInspectionReminder(_prev: FormState, fd: FormData): Pr
     expiry: formatDate(v.inspectionExpiry),
     businessName: user.companyName || user.name,
     phone: user.phone,
+    expired: v.inspectionExpiry < new Date(),
   });
   if (v.customer.phone) await sendMessage({ channel: "sms", to: v.customer.phone, text });
   else if (v.customer.email)
