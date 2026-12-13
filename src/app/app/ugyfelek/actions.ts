@@ -12,7 +12,7 @@ const schema = z
   .object({
     name: z.string().min(2, "Add meg az ügyfél nevét.").max(120),
     phone: z.string().max(30),
-    email: z.union([z.literal(""), z.email("Érvénytelen e-mail cím.")]),
+    email: z.union([z.literal(""), z.email("Érvénytelen e-mail cím.").max(200)]),
     address: z.string().max(200),
     notes: z.string().max(2000),
   })

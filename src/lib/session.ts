@@ -10,6 +10,8 @@ const SESSION_DAYS = 30;
 export async function createSession(userId: string) {
   const token = randomToken(32);
   const expiresAt = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
+  // housekeeping: drop this user's expired sessions
+  await db.session.deleteMany({ where: { userId, expiresAt: { lt: new Date() } } });
   await db.session.create({ data: { id: sha256(token), userId, expiresAt } });
   const store = await cookies();
   store.set(SESSION_COOKIE, token, {
@@ -26,7 +28,11 @@ export async function getSessionUserId(): Promise<string | null> {
   const token = store.get(SESSION_COOKIE)?.value;
   if (!token) return null;
   const session = await db.session.findUnique({ where: { id: sha256(token) } });
-  if (!session || session.expiresAt < new Date()) return null;
+  if (!session) return null;
+  if (session.expiresAt < new Date()) {
+    await db.session.deleteMany({ where: { id: session.id } });
+    return null;
+  }
   return session.userId;
 }
 

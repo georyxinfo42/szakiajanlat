@@ -19,7 +19,7 @@ const schema = z.object({
   year: z.number().int().min(1950, "Érvénytelen évjárat.").max(thisYear + 1, "Érvénytelen évjárat.").nullable(),
   odometerKm: z.number().int().min(0, "Érvénytelen km.").max(3_000_000, "Érvénytelen km.").nullable(),
   inspectionExpiry: z.date("Érvénytelen dátum.").nullable(),
-  customerId: z.string().nullable(),
+  customerId: z.string().max(64).nullable(),
 });
 
 function optInt(v: string): number | null {

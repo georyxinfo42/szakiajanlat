@@ -12,3 +12,31 @@ describe("password hashing", () => {
     expect(await verifyPassword("x", "garbage")).toBe(false);
   });
 });
+
+describe("verifyPasswordOrDummy", () => {
+  it("is false for an unknown user (no stored hash), even with any password", async () => {
+    const { verifyPasswordOrDummy } = await import("./password");
+    expect(await verifyPasswordOrDummy("barmi123", null)).toBe(false);
+    expect(await verifyPasswordOrDummy("", undefined)).toBe(false);
+  });
+
+  it("checks real hashes normally", async () => {
+    const { hashPassword, verifyPasswordOrDummy } = await import("./password");
+    const h = await hashPassword("titkos-jelszo");
+    expect(await verifyPasswordOrDummy("titkos-jelszo", h)).toBe(true);
+    expect(await verifyPasswordOrDummy("rossz", h)).toBe(false);
+  });
+
+  it("takes about as long for unknown users as for real ones (no e-mail enumeration by timing)", async () => {
+    const { hashPassword, verifyPasswordOrDummy } = await import("./password");
+    const h = await hashPassword("x");
+    const time = async (stored: string | null) => {
+      const t = performance.now();
+      for (let i = 0; i < 5; i++) await verifyPasswordOrDummy("probajelszo", stored);
+      return performance.now() - t;
+    };
+    const real = await time(h);
+    const dummy = await time(null);
+    expect(dummy).toBeGreaterThan(real * 0.4);
+  });
+});

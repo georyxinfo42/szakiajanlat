@@ -20,20 +20,25 @@ const itemSchema = z.object({
   quantity: z.number("Mennyiség?").positive("A mennyiség legyen 0-nál nagyobb.").max(1_000_000),
   materialUnitPrice: z.number().min(0, "Nem lehet negatív.").max(100_000_000),
   laborUnitPrice: z.number().min(0, "Nem lehet negatív.").max(100_000_000),
-  catalogItemId: z.string().nullable(),
+  catalogItemId: z.string().max(64).nullable(),
 });
 
 const payloadSchema = z.object({
-  id: z.string().nullable(),
+  id: z.string().max(64).nullable(),
   title: z.string().trim().max(200),
-  customerId: z.string().nullable(),
-  vehicleId: z.string().nullable(),
+  customerId: z.string().max(64).nullable(),
+  vehicleId: z.string().max(64).nullable(),
   odometerKm: z.number().int().min(0).max(3_000_000).nullable(),
   discountPercent: z.number().min(0, "0–100%").max(100, "0–100%"),
-  validUntil: z.string(), // yyyy-mm-dd or ""
+  validUntil: z.string().max(10), // yyyy-mm-dd or ""
   notes: z.string().max(5000),
   items: z.array(itemSchema).min(1, "Adj hozzá legalább egy tételt.").max(200),
 });
+
+/** Server actions can be called with any value; ids must be short strings before reaching the DB. */
+function isId(v: unknown): v is string {
+  return typeof v === "string" && v.length > 0 && v.length <= 64;
+}
 
 export type QuotePayload = z.input<typeof payloadSchema>;
 export type SaveQuoteResult = { ok: true; id: string } | { ok: false; message: string; errors?: Record<string, string> };
@@ -123,6 +128,7 @@ export async function duplicateQuoteAction(fd: FormData) {
 /** Marks a quote as sent (called when the tradesperson shares the link). */
 export async function markQuoteSent(id: string): Promise<{ ok: boolean }> {
   const user = await requireUser();
+  if (!isId(id)) return { ok: false };
   const q = await db.quote.findFirst({ where: { id, userId: user.id }, select: { status: true, sentAt: true } });
   if (!q) return { ok: false };
   await db.quote.update({
@@ -178,6 +184,7 @@ export async function parseDictation(text: string): Promise<DictationResult> {
 /** Records that a reminder was sent; the suggestion then waits another 3 days. */
 export async function markReminderSent(id: string): Promise<{ ok: boolean }> {
   const user = await requireUser();
+  if (!isId(id)) return { ok: false };
   const res = await db.quote.updateMany({ where: { id, userId: user.id }, data: { reminderSentAt: new Date() } });
   revalidatePath(`/app/ajanlatok/${id}`);
   revalidatePath("/app");

@@ -18,3 +18,13 @@ export async function verifyPassword(password: string, stored: string): Promise<
   const actual = await scrypt(password, Buffer.from(saltHex, "hex"), expected.length);
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
+
+/** Same cost as a real check; used when the e-mail is unknown so timing does not reveal registered addresses. */
+const DUMMY_HASH = `scrypt$${"0".repeat(32)}$${"0".repeat(KEYLEN * 2)}`;
+export async function verifyPasswordOrDummy(password: string, stored: string | null | undefined): Promise<boolean> {
+  const ok = await verifyPassword(password, stored ?? DUMMY_HASH);
+  return stored != null && ok;
+}
+
+/** Longest accepted password; keeps scrypt input bounded. */
+export const MAX_PASSWORD_LENGTH = 200;

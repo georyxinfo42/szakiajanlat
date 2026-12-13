@@ -4,7 +4,9 @@ import { DEMO_ACCOUNTS } from "@/lib/demo";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/lib/db";
-import { hashPassword, verifyPassword } from "@/lib/password";
+import { hashPassword, MAX_PASSWORD_LENGTH, verifyPasswordOrDummy } from "@/lib/password";
+import { createRateLimiter, retryText } from "@/lib/rate-limit";
+import { clientIp } from "@/lib/request-info";
 import { createSession, destroySession } from "@/lib/session";
 import { fieldErrors, str, type FormState } from "@/lib/form";
 import { TRADE_IDS } from "@/lib/trades";
@@ -12,13 +14,23 @@ import { seedCatalogForUser } from "@/lib/catalog";
 import { TRIAL_DAYS } from "@/lib/subscription";
 
 const registerSchema = z.object({
-  name: z.string().min(2, "Add meg a neved."),
-  email: z.email("Érvénytelen e-mail cím."),
-  password: z.string().min(8, "A jelszó legalább 8 karakter legyen."),
+  name: z.string().min(2, "Add meg a neved.").max(100, "Legfeljebb 100 karakter."),
+  email: z.email("Érvénytelen e-mail cím.").max(200, "Túl hosszú e-mail cím."),
+  password: z
+    .string()
+    .min(8, "A jelszó legalább 8 karakter legyen.")
+    .max(MAX_PASSWORD_LENGTH, `Legfeljebb ${MAX_PASSWORD_LENGTH} karakter.`),
   trade: z.enum(TRADE_IDS, "Válassz szakmát."),
 });
 
+// brute-force / abuse protection (per server process)
+const loginByEmail = createRateLimiter(10, 15 * 60_000);
+const loginByIp = createRateLimiter(50, 15 * 60_000);
+const registerByIp = createRateLimiter(10, 60 * 60_000);
+
 export async function register(_prev: FormState, fd: FormData): Promise<FormState> {
+  const limited = registerByIp.hit(await clientIp());
+  if (!limited.ok) return { message: `Túl sok regisztráció innen. Próbáld újra ${retryText(limited.retryAfterMs)}.` };
   const parsed = registerSchema.safeParse({
     name: str(fd, "name"),
     email: str(fd, "email").toLowerCase(),
@@ -46,8 +58,8 @@ export async function register(_prev: FormState, fd: FormData): Promise<FormStat
 }
 
 const loginSchema = z.object({
-  email: z.email("Érvénytelen e-mail cím."),
-  password: z.string().min(1, "Add meg a jelszót."),
+  email: z.email("Érvénytelen e-mail cím.").max(200, "Túl hosszú e-mail cím."),
+  password: z.string().min(1, "Add meg a jelszót.").max(MAX_PASSWORD_LENGTH, "Hibás e-mail cím vagy jelszó."),
 });
 
 export async function login(_prev: FormState, fd: FormData): Promise<FormState> {
@@ -57,10 +69,19 @@ export async function login(_prev: FormState, fd: FormData): Promise<FormState> 
   });
   if (!parsed.success) return { errors: fieldErrors(parsed.error) };
 
-  const user = await db.user.findUnique({ where: { email: parsed.data.email } });
-  const ok = user ? await verifyPassword(parsed.data.password, user.passwordHash) : false;
+  const { email, password } = parsed.data;
+  const byEmail = loginByEmail.hit(email);
+  const byIp = loginByIp.hit(await clientIp());
+  if (!byEmail.ok || !byIp.ok) {
+    const wait = Math.max(byEmail.retryAfterMs, byIp.retryAfterMs);
+    return { message: `Túl sok sikertelen próbálkozás. Próbáld újra ${retryText(wait)}.` };
+  }
+
+  const user = await db.user.findUnique({ where: { email } });
+  const ok = await verifyPasswordOrDummy(password, user?.passwordHash);
   if (!user || !ok) return { message: "Hibás e-mail cím vagy jelszó." };
 
+  loginByEmail.reset(email);
   await createSession(user.id);
   redirect("/app");
 }
