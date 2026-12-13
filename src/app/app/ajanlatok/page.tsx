@@ -7,6 +7,7 @@ import { formatDate, formatHuf } from "@/lib/format";
 import { QUOTE_STATUSES, statusLabel } from "@/lib/quote-number";
 import { StatusBadge } from "@/components/status-badge";
 import { DocIcon } from "@/components/icons";
+import { needsReminder } from "@/lib/status";
 
 export const metadata: Metadata = { title: "Ajánlatok" };
 
@@ -81,6 +82,7 @@ export default async function QuotesPage({ searchParams }: PageProps<"/app/ajanl
                   <StatusBadge status={qq.status} />
                 </div>
                 <p className="truncate text-base">{qq.title || "Névtelen munka"}</p>
+                {needsReminder(qq) && <p className="text-sm font-semibold text-amber-700">Válaszra vár – küldj emlékeztetőt!</p>}
                 <div className="flex justify-between gap-2 text-sm text-ink-500">
                   <span className="truncate">
                     {qq.customer?.name ?? "Nincs ügyfél"} · {formatDate(qq.createdAt)}

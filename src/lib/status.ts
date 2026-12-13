@@ -37,3 +37,8 @@ export function needsReminder(
   if (!since) return false;
   return now.getTime() - since.getTime() >= REMINDER_AFTER_DAYS * 24 * 60 * 60 * 1000;
 }
+
+/** Whole days elapsed since `d`. */
+export function daysSince(d: Date, now: Date = new Date()): number {
+  return Math.floor((now.getTime() - d.getTime()) / (24 * 60 * 60 * 1000));
+}

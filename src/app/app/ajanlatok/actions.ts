@@ -170,3 +170,12 @@ export async function parseDictation(text: string): Promise<DictationResult> {
   const res = await parseJobText(clean, catalog);
   return { ok: true, ...res };
 }
+
+/** Records that a reminder was sent; the suggestion then waits another 3 days. */
+export async function markReminderSent(id: string): Promise<{ ok: boolean }> {
+  const user = await requireUser();
+  const res = await db.quote.updateMany({ where: { id, userId: user.id }, data: { reminderSentAt: new Date() } });
+  revalidatePath(`/app/ajanlatok/${id}`);
+  revalidatePath("/app");
+  return { ok: res.count > 0 };
+}

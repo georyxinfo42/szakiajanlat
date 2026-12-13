@@ -5,7 +5,8 @@ import { requireUser } from "@/lib/auth";
 import { getOwnQuote, totalsOf } from "@/lib/quotes";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { customerLink, getBaseUrl } from "@/lib/url";
-import { quoteShareMessage } from "@/lib/messages";
+import { quoteReminderMessage, quoteShareMessage } from "@/lib/messages";
+import { daysSince, needsReminder } from "@/lib/status";
 import { QUOTE_STATUSES, statusLabel } from "@/lib/quote-number";
 import { BackLink } from "@/components/back-link";
 import { ConfirmForm, SubmitButton } from "@/components/ui";
@@ -13,6 +14,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { QuoteItemsList, QuoteTotalsBox, VehicleInfo } from "@/components/quote-document";
 import { deleteQuote, duplicateQuoteAction, setQuoteStatus } from "../actions";
 import { SendPanel } from "./send-panel";
+import { ReminderPanel } from "./reminder-panel";
 
 export const metadata: Metadata = { title: "Ajánlat" };
 
@@ -69,6 +71,17 @@ export default async function QuotePage({ params }: PageProps<"/app/ajanlatok/[i
           <p className="text-sm font-semibold">Az ügyfél megjegyzése:</p>
           <p className="whitespace-pre-line">{q.customerComment}</p>
         </div>
+      )}
+
+      {needsReminder(q) && (
+        <ReminderPanel
+          quoteId={q.id}
+          daysWaiting={daysSince(q.sentAt ?? q.createdAt)}
+          message={quoteReminderMessage({ customerName: q.customer?.name, number: q.number, link, seller })}
+          subject={`Emlékeztető: árajánlat ${q.number}`}
+          phone={q.customer?.phone ?? ""}
+          email={q.customer?.email ?? ""}
+        />
       )}
 
       <SendPanel
