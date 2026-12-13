@@ -27,9 +27,9 @@ export default async function DashboardPage() {
       {unread.length > 0 && (
         <section className="space-y-2" aria-label="Értesítések">
           {unread.map((n) => (
-            <Link key={n.id} href={n.link || "/app/ertesitesek"} className="card block border-amber-300 bg-amber-50 text-base">
+            <a key={n.id} href={`/app/ertesitesek/${n.id}`} className="card block border-amber-300 bg-amber-50 text-base">
               {n.message}
-            </Link>
+            </a>
           ))}
         </section>
       )}

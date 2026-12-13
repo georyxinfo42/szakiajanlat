@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { BottomNav } from "@/components/bottom-nav";
-import { UserIcon } from "@/components/icons";
+import { BellIcon, UserIcon } from "@/components/icons";
+import { db } from "@/lib/db";
 
 export default async function AppLayout({ children }: LayoutProps<"/app">) {
   const user = await requireUser();
+  const unread = await db.notification.count({ where: { userId: user.id, readAt: null } });
   return (
     <div className="flex min-h-full flex-1 flex-col">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
@@ -16,6 +18,18 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
             <BottomNav />
           </div>
           <div className="flex items-center gap-1">
+            <Link
+              href="/app/ertesitesek"
+              className="relative flex h-11 w-11 items-center justify-center rounded-full text-ink-700 hover:bg-slate-100"
+              aria-label={unread ? `Értesítések (${unread} olvasatlan)` : "Értesítések"}
+            >
+              <BellIcon />
+              {unread > 0 && (
+                <span className="absolute top-1 right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-bold text-white">
+                  {unread > 9 ? "9+" : unread}
+                </span>
+              )}
+            </Link>
             <Link
               href="/app/profil"
               className="flex h-11 w-11 items-center justify-center rounded-full text-ink-700 hover:bg-slate-100"
