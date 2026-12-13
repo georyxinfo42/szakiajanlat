@@ -23,7 +23,7 @@
 ## Phase 4 – Sellability
 - [x] 4.1 Landing page (HU)
 - [x] 4.2 Subscription status (trial/active/expired) + payment placeholder
-- [ ] 4.3 Dashboard stats
+- [x] 4.3 Dashboard stats
 - [ ] 4.4 Demo seed data + README demo login
 - [ ] 4.5 PWA manifest + icon
 
