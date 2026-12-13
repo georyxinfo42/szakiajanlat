@@ -21,7 +21,7 @@
 - [x] 3.4 Reminder suggestion after 3 days
 
 ## Phase 4 – Sellability
-- [ ] 4.1 Landing page (HU)
+- [x] 4.1 Landing page (HU)
 - [ ] 4.2 Subscription status (trial/active/expired) + payment placeholder
 - [ ] 4.3 Dashboard stats
 - [ ] 4.4 Demo seed data + README demo login
