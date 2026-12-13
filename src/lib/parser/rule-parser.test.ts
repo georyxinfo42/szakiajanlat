@@ -224,3 +224,80 @@ describe("rule-based parser – display text", () => {
     expect(r.sourceText).toContain("ablaktörlő");
   });
 });
+
+describe("rule-based parser – more trades and edge cases", () => {
+  const teto = catalog("tetofedo");
+  const acs = catalog("acs");
+  const kert = catalog("kertesz");
+  const klima = catalog("klimaszerelo");
+  const burk = catalog("burkolo");
+
+  it("28. roofer: cserépfedés + ereszcsatorna", () => {
+    expect(simplify("120 négyzetméter cserépfedés és 24 folyóméter ereszcsatorna", teto)).toEqual([
+      ["Cserépfedés (betoncserép)", 120, "m²"],
+      ["Ereszcsatorna szerelése", 24, "fm"],
+    ]);
+  });
+
+  it("29. roofer: two roof windows with number word", () => {
+    expect(simplify("két tetőablak beépítése", teto)).toEqual([["Tetőablak beépítése", 2, "db"]]);
+  });
+
+  it("30. carpenter: terasz and kerítés", () => {
+    expect(simplify("18 m2 fa terasz, plusz 30 méter kerítés", acs)).toEqual([
+      ["Fa teraszburkolat", 18, "m²"],
+      ["Kerítés (fa) építése", 30, "fm"],
+    ]);
+  });
+
+  it("31. carpenter: zsindely with dimensions", () => {
+    expect(simplify("5x6 méteres zsindelyfedés", acs)).toEqual([["Zsindelyfedés", 30, "m²"]]);
+  });
+
+  it("32. gardener: fűnyírás + sövény + elszállítás", () => {
+    expect(simplify("ezer négyzetméter fűnyírás, 40 fm sövénynyírás és zöldhulladék elszállítása", kert)).toEqual([
+      ["Fűnyírás", 1000, "m²"],
+      ["Sövénynyírás", 40, "fm"],
+      ["Zöldhulladék elszállítása", 1, "alkalom"],
+    ]);
+  });
+
+  it("33. gardener: térkövezés without accents", () => {
+    expect(simplify("25 m2 terkovezes", kert)).toEqual([["Térkövezés", 25, "m²"]]);
+  });
+
+  it("34. AC: split klíma + rézcső + konzol", () => {
+    expect(simplify("egy split klíma telepítése, 5 méter rézcső és fali konzol", klima)).toEqual([
+      ["Split klíma telepítése (3,5 kW)", 1, "db"],
+      ["Rézcső szerelés szigeteléssel", 5, "fm"],
+      ["Fali konzol kültéri egységhez", 1, "db"],
+    ]);
+  });
+
+  it("35. AC: három klíma tisztítása", () => {
+    expect(simplify("három klíma tisztítása", klima)).toEqual([["Klíma tisztítása, fertőtlenítése", 3, "db"]]);
+  });
+
+  it("36. 'másfél' as quantity", () => {
+    expect(simplify("másfél négyzetméter vízszigetelés", burk)).toEqual([["Vízszigetelés (kenhető)", 1.5, "m²"]]);
+  });
+
+  it("37. empty and whitespace-only input gives nothing", () => {
+    expect(parseRules("", burk).items).toEqual([]);
+    expect(parseRules("   \n ", burk).items).toEqual([]);
+  });
+
+  it("38. empty catalog never throws", () => {
+    expect(() => parseRules("12 m2 csempézés, öt konnektor", [])).not.toThrow();
+  });
+
+  it("never returns non-positive or non-finite quantities", () => {
+    const texts = ["0 m2 csempézés", "-5 m2 padlóburkolás", "nulla darab konnektor", "1e400 m2 fugázás"];
+    for (const t of texts) {
+      for (const item of parseRules(t, burk).items) {
+        expect(Number.isFinite(item.quantity)).toBe(true);
+        expect(item.quantity).toBeGreaterThan(0);
+      }
+    }
+  });
+});

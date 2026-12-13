@@ -28,7 +28,7 @@
 - [x] 4.5 PWA manifest + icon
 
 ## Phase 5 – Quality
-- [ ] 5.1 Tests: calculations + parser (20+ sentences)
+- [x] 5.1 Tests: calculations + parser (20+ sentences)
 - [ ] 5.2 Mobile review, error/empty/loading states
 - [ ] 5.3 Validation, authorization checks, secure tokens
 

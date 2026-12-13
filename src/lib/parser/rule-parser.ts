@@ -108,6 +108,9 @@ export function extractNumbers(segment: string): Extracted {
       rest = rest.replace(u[0], " ");
     }
   }
+  // "0 m2" or an absurd number is not a usable amount: treat it as not stated (default 1 later)
+  if (quantity != null && !(Number.isFinite(quantity) && quantity > 0)) quantity = null;
+  if (price != null && !Number.isFinite(price)) price = null;
   return { quantity, unit, price, rest: rest.replace(/\s+/g, " ").trim() };
 }
 
