@@ -1,0 +1,174 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id                 String    @id @default(cuid())
+  email              String    @unique
+  passwordHash       String
+  name               String    @default("")
+  companyName        String    @default("")
+  taxNumber          String    @default("")
+  address            String    @default("")
+  phone              String    @default("")
+  logoDataUrl        String?
+  // AFA27 | AAM | OTHER
+  vatMode            String    @default("AFA27")
+  vatRate            Float     @default(27)
+  trade              String    @default("burkolo")
+  // TRIAL | ACTIVE | EXPIRED
+  subscriptionStatus String    @default("TRIAL")
+  trialEndsAt        DateTime
+  subscriptionEndsAt DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  sessions      Session[]
+  catalogItems  CatalogItem[]
+  customers     Customer[]
+  vehicles      Vehicle[]
+  quotes        Quote[]
+  notifications Notification[]
+}
+
+model Session {
+  id        String   @id // sha256 of the cookie token
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model CatalogItem {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trade         String
+  name          String
+  unit          String
+  materialPrice Int      @default(0)
+  laborPrice    Int      @default(0)
+  keywords      String   @default("")
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  quoteItems QuoteItem[]
+
+  @@index([userId, trade])
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  phone     String   @default("")
+  email     String   @default("")
+  address   String   @default("")
+  notes     String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  quotes   Quote[]
+  vehicles Vehicle[]
+
+  @@index([userId])
+}
+
+model Vehicle {
+  id                 String    @id @default(cuid())
+  userId             String
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  customerId         String?
+  customer           Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  plate              String
+  make               String    @default("")
+  model              String    @default("")
+  year               Int?
+  odometerKm         Int?
+  inspectionExpiry   DateTime?
+  // the inspectionExpiry value we already notified about (avoids duplicates)
+  inspectionNotified DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  quotes Quote[]
+
+  @@unique([userId, plate])
+}
+
+model Quote {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  customerId      String?
+  customer        Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  vehicleId       String?
+  vehicle         Vehicle?  @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+  year            Int
+  seq             Int
+  number          String
+  title           String    @default("")
+  // DRAFT | SENT | OPENED | ACCEPTED | REJECTED
+  status          String    @default("DRAFT")
+  discountPercent Float     @default(0)
+  vatMode         String    @default("AFA27")
+  vatRate         Float     @default(27)
+  validUntil      DateTime?
+  notes           String    @default("")
+  // vehicle snapshot fields (odometer at time of quote)
+  odometerKm      Int?
+  publicToken     String    @unique
+  sentAt          DateTime?
+  openedAt        DateTime?
+  decidedAt       DateTime?
+  customerComment String    @default("")
+  reminderSentAt  DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  items QuoteItem[]
+
+  @@unique([userId, year, seq])
+  @@index([userId, status])
+}
+
+model QuoteItem {
+  id                String       @id @default(cuid())
+  quoteId           String
+  quote             Quote        @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  catalogItemId     String?
+  catalogItem       CatalogItem? @relation(fields: [catalogItemId], references: [id], onDelete: SetNull)
+  sortOrder         Int          @default(0)
+  name              String
+  unit              String
+  quantity          Float
+  materialUnitPrice Int          @default(0)
+  laborUnitPrice    Int          @default(0)
+
+  @@index([quoteId])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  message   String
+  link      String    @default("")
+  // dedupe key so periodic checks don't create duplicates
+  key       String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, key])
+  @@index([userId, readAt])
+}
