@@ -55,3 +55,10 @@ export function toDateInput(d: Date | null | undefined): string {
   const day = String(d.getDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
 }
+
+/** "2026-03-05" (from <input type=date>) -> local noon date (avoids timezone off-by-one). */
+export function parseDateInput(v: string): Date | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+  const d = new Date(`${v}T12:00:00`);
+  return Number.isNaN(d.getTime()) ? null : d;
+}

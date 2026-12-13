@@ -5,7 +5,7 @@
 - [x] 1.2 Registration/login (email + password, simple session)
 - [x] 1.3 Tradesperson profile (name, company, adószám, address, phone, logo, VAT mode)
 - [x] 1.4 Item catalog with pre-filled Hungarian items per trade, own prices, new items
-- [ ] 1.5 Autószerelő trade + vehicle data on quotes + műszaki vizsga 30-day reminder
+- [x] 1.5 Autószerelő trade + vehicle data on quotes + műszaki vizsga 30-day reminder
 - [x] 1.6 Customer management
 
 ## Phase 2 – The quote
