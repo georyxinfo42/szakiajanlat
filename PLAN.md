@@ -9,7 +9,7 @@
 - [x] 1.6 Customer management
 
 ## Phase 2 – The quote
-- [ ] 2.1 Quote builder (items, qty, unit, material/labor, discount, VAT, total, validity, notes)
+- [x] 2.1 Quote builder (items, qty, unit, material/labor, discount, VAT, total, validity, notes)
 - [ ] 2.2 Professional PDF (logo, Hungarian formatting)
 - [ ] 2.3 Quote numbering (2026/0001), duplicate, edit
 - [ ] 2.4 Statuses: draft, sent, opened, accepted, rejected

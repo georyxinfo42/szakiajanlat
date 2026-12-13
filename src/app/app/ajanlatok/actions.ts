@@ -1,0 +1,106 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { db } from "@/lib/db";
+import { requireUser } from "@/lib/auth";
+import { fieldErrors, str } from "@/lib/form";
+import { parseDateInput } from "@/lib/format";
+import { createQuote, updateQuote, type QuoteData } from "@/lib/quotes";
+import { vatRateFor } from "@/lib/validation";
+
+const itemSchema = z.object({
+  name: z.string().trim().min(1, "Add meg a tétel nevét.").max(200),
+  unit: z.string().trim().min(1, "Egység?").max(20),
+  quantity: z.number("Mennyiség?").positive("A mennyiség legyen 0-nál nagyobb.").max(1_000_000),
+  materialUnitPrice: z.number().min(0, "Nem lehet negatív.").max(100_000_000),
+  laborUnitPrice: z.number().min(0, "Nem lehet negatív.").max(100_000_000),
+  catalogItemId: z.string().nullable(),
+});
+
+const payloadSchema = z.object({
+  id: z.string().nullable(),
+  title: z.string().trim().max(200),
+  customerId: z.string().nullable(),
+  vehicleId: z.string().nullable(),
+  odometerKm: z.number().int().min(0).max(3_000_000).nullable(),
+  discountPercent: z.number().min(0, "0–100%").max(100, "0–100%"),
+  validUntil: z.string(), // yyyy-mm-dd or ""
+  notes: z.string().max(5000),
+  items: z.array(itemSchema).min(1, "Adj hozzá legalább egy tételt.").max(200),
+});
+
+export type QuotePayload = z.input<typeof payloadSchema>;
+export type SaveQuoteResult = { ok: true; id: string } | { ok: false; message: string; errors?: Record<string, string> };
+
+export async function saveQuote(payload: QuotePayload): Promise<SaveQuoteResult> {
+  const user = await requireUser();
+  const parsed = payloadSchema.safeParse(payload);
+  if (!parsed.success) {
+    return { ok: false, message: "Kérjük, javítsd a hibás mezőket.", errors: fieldErrors(parsed.error) };
+  }
+  const p = parsed.data;
+
+  // authorization: referenced customer and vehicle must belong to this user
+  if (p.customerId && !(await db.customer.count({ where: { id: p.customerId, userId: user.id } })))
+    return { ok: false, message: "Ismeretlen ügyfél." };
+  if (p.vehicleId && !(await db.vehicle.count({ where: { id: p.vehicleId, userId: user.id } })))
+    return { ok: false, message: "Ismeretlen jármű." };
+  const catalogIds = p.items.map((i) => i.catalogItemId).filter((x): x is string => !!x);
+  const ownCatalog = new Set(
+    (await db.catalogItem.findMany({ where: { id: { in: catalogIds }, userId: user.id }, select: { id: true } })).map(
+      (c) => c.id,
+    ),
+  );
+
+  const validUntil = p.validUntil ? parseDateInput(p.validUntil) : null;
+  if (p.validUntil && !validUntil) return { ok: false, message: "Érvénytelen érvényességi dátum." };
+
+  const data: QuoteData = {
+    title: p.title,
+    customerId: p.customerId,
+    vehicleId: p.vehicleId,
+    odometerKm: p.vehicleId ? p.odometerKm : null,
+    discountPercent: p.discountPercent,
+    validUntil,
+    notes: p.notes,
+    vatMode: user.vatMode,
+    vatRate: vatRateFor(user.vatMode, user.vatRate),
+    items: p.items.map((i) => ({
+      name: i.name,
+      unit: i.unit,
+      quantity: Math.round(i.quantity * 1000) / 1000,
+      materialUnitPrice: Math.round(i.materialUnitPrice),
+      laborUnitPrice: Math.round(i.laborUnitPrice),
+      catalogItemId: i.catalogItemId && ownCatalog.has(i.catalogItemId) ? i.catalogItemId : null,
+    })),
+  };
+
+  let id: string;
+  if (p.id) {
+    const q = await updateQuote(user.id, p.id, data);
+    if (!q) return { ok: false, message: "Az ajánlat nem található." };
+    id = q.id;
+  } else {
+    const q = await createQuote(user.id, data);
+    id = q.id;
+  }
+
+  // keep the vehicle's odometer up to date
+  if (p.vehicleId && p.odometerKm != null) {
+    await db.vehicle.updateMany({
+      where: { id: p.vehicleId, userId: user.id, OR: [{ odometerKm: null }, { odometerKm: { lt: p.odometerKm } }] },
+      data: { odometerKm: p.odometerKm },
+    });
+  }
+  revalidatePath("/app/ajanlatok");
+  return { ok: true, id };
+}
+
+export async function deleteQuote(fd: FormData) {
+  const user = await requireUser();
+  await db.quote.deleteMany({ where: { id: str(fd, "id"), userId: user.id } });
+  revalidatePath("/app/ajanlatok");
+  redirect("/app/ajanlatok");
+}

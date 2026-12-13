@@ -1,0 +1,118 @@
+import "server-only";
+import { db } from "./db";
+import { randomToken } from "./tokens";
+import { formatQuoteNumber } from "./quote-number";
+import { quoteTotals } from "./calc";
+
+type Tx = Parameters<Parameters<typeof db.$transaction>[0]>[0];
+
+/** Next sequence number for the user's quotes in the given year. Must run inside a transaction. */
+async function nextSeq(tx: Tx, userId: string, year: number): Promise<number> {
+  const last = await tx.quote.findFirst({
+    where: { userId, year },
+    orderBy: { seq: "desc" },
+    select: { seq: true },
+  });
+  return (last?.seq ?? 0) + 1;
+}
+
+export type QuoteItemData = {
+  name: string;
+  unit: string;
+  quantity: number;
+  materialUnitPrice: number;
+  laborUnitPrice: number;
+  catalogItemId: string | null;
+};
+
+export type QuoteData = {
+  title: string;
+  customerId: string | null;
+  vehicleId: string | null;
+  odometerKm: number | null;
+  discountPercent: number;
+  validUntil: Date | null;
+  notes: string;
+  vatMode: string;
+  vatRate: number;
+  items: QuoteItemData[];
+};
+
+/** Creates a quote with the next number (2026/0001 …) and a fresh public token. Retries on number collision. */
+export async function createQuote(userId: string, data: QuoteData, now = new Date()) {
+  const year = now.getFullYear();
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      return await db.$transaction(async (tx) => {
+        const seq = await nextSeq(tx, userId, year);
+        return tx.quote.create({
+          data: {
+            userId,
+            year,
+            seq,
+            number: formatQuoteNumber(year, seq),
+            publicToken: randomToken(24),
+            title: data.title,
+            customerId: data.customerId,
+            vehicleId: data.vehicleId,
+            odometerKm: data.odometerKm,
+            discountPercent: data.discountPercent,
+            validUntil: data.validUntil,
+            notes: data.notes,
+            vatMode: data.vatMode,
+            vatRate: data.vatRate,
+            items: { create: data.items.map((it, i) => ({ ...it, sortOrder: i })) },
+          },
+        });
+      });
+    } catch (e) {
+      // unique (userId, year, seq) violated by a concurrent create -> retry
+      if (attempt === 2) throw e;
+    }
+  }
+  throw new Error("unreachable");
+}
+
+export async function updateQuote(userId: string, quoteId: string, data: QuoteData) {
+  return db.$transaction(async (tx) => {
+    const own = await tx.quote.findFirst({ where: { id: quoteId, userId }, select: { id: true } });
+    if (!own) return null;
+    await tx.quoteItem.deleteMany({ where: { quoteId } });
+    return tx.quote.update({
+      where: { id: quoteId },
+      data: {
+        title: data.title,
+        customerId: data.customerId,
+        vehicleId: data.vehicleId,
+        odometerKm: data.odometerKm,
+        discountPercent: data.discountPercent,
+        validUntil: data.validUntil,
+        notes: data.notes,
+        vatMode: data.vatMode,
+        vatRate: data.vatRate,
+        items: { create: data.items.map((it, i) => ({ ...it, sortOrder: i })) },
+      },
+    });
+  });
+}
+
+/** Loads a quote only if it belongs to the user. */
+export async function getOwnQuote(userId: string, id: string) {
+  return db.quote.findFirst({
+    where: { id, userId },
+    include: {
+      items: { orderBy: { sortOrder: "asc" } },
+      customer: true,
+      vehicle: true,
+    },
+  });
+}
+
+export function totalsOf(q: {
+  items: { quantity: number; materialUnitPrice: number; laborUnitPrice: number }[];
+  discountPercent: number;
+  vatRate: number;
+  vatMode: string;
+}) {
+  return quoteTotals(q.items, q.discountPercent, q.vatMode === "AAM" ? 0 : q.vatRate);
+}
