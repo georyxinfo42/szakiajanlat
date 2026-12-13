@@ -68,6 +68,31 @@ export function Field({
   );
 }
 
+/** A form that asks for confirmation before submitting (for destructive actions). */
+export function ConfirmForm({
+  action,
+  message,
+  children,
+  className,
+}: {
+  action: (fd: FormData) => void | Promise<void>;
+  message: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <form
+      action={action}
+      className={className}
+      onSubmit={(e) => {
+        if (!window.confirm(message)) e.preventDefault();
+      }}
+    >
+      {children}
+    </form>
+  );
+}
+
 export function FormMessage({ state }: { state?: { ok?: boolean; message?: string } }) {
   if (!state?.message) return null;
   return (

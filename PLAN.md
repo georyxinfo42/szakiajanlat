@@ -6,7 +6,7 @@
 - [x] 1.3 Tradesperson profile (name, company, adószám, address, phone, logo, VAT mode)
 - [x] 1.4 Item catalog with pre-filled Hungarian items per trade, own prices, new items
 - [ ] 1.5 Autószerelő trade + vehicle data on quotes + műszaki vizsga 30-day reminder
-- [ ] 1.6 Customer management
+- [x] 1.6 Customer management
 
 ## Phase 2 – The quote
 - [ ] 2.1 Quote builder (items, qty, unit, material/labor, discount, VAT, total, validity, notes)
