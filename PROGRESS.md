@@ -35,3 +35,32 @@
 - Béta telepítés #3 (R2): logók fájltárolóban, nem data URL-ként a DB-ben. `FileStorage` interfész (lib/storage.ts): fejlesztésben helyi mappa (`.data/uploads`, `UPLOAD_DIR`), Workeren R2 (`UPLOADS` binding) – ugyanaz a build-idejű csere, mint a DB-nél. `User.logoKey` (`logos/<userId>/<véletlen>.png`), kulcsformátum-ellenőrzés minden művelet előtt (nincs `..`/abszolút út). Nyilvános kiszolgálás: `/logo/<userId>/<fájl>` (az ügyféloldalon amúgy is látszik), örök cache, mert minden feltöltés új nevet kap; régi fájl törlése best effort. PDF-hez a bájtokat data URL-lé alakítjuk. Migráció kézzel írva (`ADD/DROP COLUMN`): a Prisma által generált táblaújraépítés `DROP TABLE "User"`-t futtatna, ami D1-en (mindig érvényes idegen kulcsok) kaszkádolva törölné az összes adatot. A régi data URL logók elvesznek (újra kell tölteni). Helyi Workers előnézetben ellenőrizve: feltöltés → R2 → bájtazonos letöltés, ügyféloldalon megjelenik.
 - Béta telepítés #4 (titkok): a teljes git-történet (30 commit, 1 ág, nincs stash) átnézve: **soha nem került be** `.env`, `dev.db`, `test.db`, `.dev.vars` vagy kulcs; az egyetlen ilyen nevű fájl a `.env.example` (értékek nélkül), és a történet tartalmában sincs API-kulcs/token minta. `.gitignore` rendezve (env, `.dev.vars`, `*.db`, `*.sqlite`, `*.pem`, `.wrangler`, `.data`), `test/secrets.test.ts` figyeli, hogy ezek ignorálva maradjanak és ne legyenek követve.
 - Béta telepítés #5 (titkok, környezet): `SESSION_SECRET` (min. 32 karakter, `npm run secret` generál). A munkamenetek eddig is véletlen 256 bites tokenek voltak (a DB-ben csak hash) – most a DB-azonosító HMAC-SHA256(SESSION_SECRET, token), így egy kiszivárgott adatbázis(mentés) a titok nélkül nem párosítható sütikkel. Élesben titok nélkül a bejelentkezés hibával leáll (fail closed), fejlesztésben/tesztben fix tartalékérték. A váltás az összes meglévő munkamenetet kilépteti (egyszeri). Titkok csak Cloudflare-en (`wrangler secret` / dashboard), `keep_vars: true`, hogy egy deploy ne törölje a felületen beállított változókat. **Fontos felfedezés:** az OpenNext build a helyi `.env*` fájlok értékeit beleégeti a Worker kódjába → `scripts/check-worker-env.mjs` a build után leállítja a folyamatot (és törli a kimenetet), ha a `DATABASE_URL`/`UPLOAD_DIR`-en kívül bármi bekerülne. `.dev.vars.example` a helyi előnézethez, `cf-typegen` csak a wrangler.jsonc-ből és a példafájlból dolgozik. Next.js dev indikátor csak a `next dev` fázisban. Ellenőrizve: titok nélkül 500 + egyértelmű log, titokkal belépés működik, hamis kulcs a `.env`-ben → a build leáll.
+- Béta telepítés #6 (Workers-kompatibilitás, méret, CPU) – részletek lent, „Cloudflare Workers: kompatibilitás és csomag” alatt. Röviden: a szerveroldali PDF (react-pdf) nem fut Workeren → a PDF mostantól a böngészőben készül (ugyanaz a dokumentum és betűtípus); a Worker 18,4 MB-ról 2,59 MB-ra (gzip) csökkent; **a Workers Paid csomag ($5/hó) kell** a CPU-idő miatt.
+
+## Cloudflare Workers: kompatibilitás és csomag
+
+### ⚠️ Workers Paid csomag ($5/hó) szükséges
+Az ingyenes csomag kérésenként **10 ms CPU-időt** enged. Ezt az alkalmazás rendszeresen túllépi:
+- **Belépés / regisztráció:** a jelszó-hash (scrypt, N=16384, r=8) önmagában **31–46 ms CPU** (mérve, Node 26 – a Workers ugyanazt a BoringSSL/V8 alapot használja). Gyengíteni nem szabad: már most is az OWASP által ajánlott scrypt-költség alatt van.
+- **Minden dinamikus oldal** (főoldal, ajánlatok, ügyféloldal…) szerveroldali React-renderelés: helyi Workers-előnézetben, helyi D1-gyel (szinte nulla I/O-várakozás) a meleg kérések **~12–47 ms**-ot töltenek a Workerben a statikus fájlok ~8 ms-os alapidején felül, ami nagyrészt CPU.
+- Méret: **2,59 MB gzip** (wrangler `deploy --dry-run`) – az ingyenes 3 MB-os korlát alatt, de csak ~0,4 MB tartalékkal; a fizetős csomag korlátja 10 MB. Indítási CPU (wrangler `check startup`): ~194 ms helyben, a korlát alatt.
+Fizetős csomagon a kérésenkénti CPU-korlát alapból 30 s, havonta 10 millió kérés és 30 millió CPU-ms benne van az árban – egy béta ennek töredékét használja.
+
+### Függőségek
+| Csomag | Workeren | Megjegyzés |
+|---|---|---|
+| next 16.5 + @opennextjs/cloudflare 1.21 | ✅ | Ellenőrizve helyi Workers-előnézetben. A Node.js middleware (proxy.ts) kísérleti → törölve. Windows nem hivatalosan támogatott → éles build a Cloudflare Linux build-szerverén. |
+| react / react-dom 19.3 | ✅ | |
+| @prisma/client 7.10 + @prisma/adapter-d1 | ✅ | `workerd` generátor (előre fordított wasm). Csak a Worker build csomagolja be a Prisma futtatókörnyezetet (`transpilePackages`); különben a nyomkövetés a teljes Prisma CLI-t és minden adatbázis motorját feltöltené (~16 MB). **D1-en nincs tranzakció** (lásd #2). |
+| better-sqlite3 + adapter | ❌ (natív) | Csak fejlesztés/teszt/seed; a Worker buildbe nem kerül (teszt figyeli). |
+| @react-pdf/renderer 4.9 | ❌ szerveren | Három független ok: fájlrendszerből olvasott adatfájlok (unicode-trie, fontok), futásidőben fordított wasm (yoga – Workeren tilos), és a React kliens-belsőségei, amelyek route handlerben (react-server) nincsenek. → **A PDF a böngészőben készül** (`components/pdf-button.tsx`, react-pdf csak kattintásra töltődik, ~0,5 MB). Előny: nulla szerver-CPU a PDF-re. Ellenőrizve: letöltés + új lapon megnyitás, ő/ű/Á helyes, logó benne. |
+| node:crypto (scrypt, randomBytes, createHmac) | ✅ | `nodejs_compat`; belépéssel ellenőrizve. CPU-igényes (lásd fent). |
+| @anthropic-ai/sdk 1.20 | ✅ (várhatóan) | fetch-alapú, a Workers támogatott környezete. **Élőben nem teszteltem** (nincs kulcs); kulcs nélkül a szabályalapú értelmező fut. |
+| zod 4, server-only | ✅ | Tiszta JS / build-idejű jelző. |
+| dotenv, tsx, prisma CLI | – | Csak helyi szkriptek, nem a Workerben. |
+
+### Ismert korlátok a bétára
+- **Brute-force védelem gyengébb:** a `lib/rate-limit.ts` memóriában számol, Workeren izolátumonként (sok, rövid életű példány) → a belépési korlát nem megbízható. Javaslat élesítés előtt: Cloudflare Rate Limiting binding vagy WAF-szabály a `/belepes` POST-ra.
+- **E-mail/SMS** nincs bekötve (a `messaging` csak naplóz; az alkalmazáson belüli értesítés működik). A küldés az ügyfélnek továbbra is a telefon SMS/e-mail appján keresztül megy.
+- **D1 tranzakciók hiánya:** ajánlat tételcseréje hiba esetén félig lefuthat (ritka).
+- A Turbopack wasm-betöltője miatt a Worker build a `node_modules` összes `.wasm` fájlját kizárja a nyomkövetésből (`outputFileTracingExcludes`); ha egy jövőbeli függőség futásidőben wasm-ot töltene a `node_modules`-ból, azt itt kell engedélyezni.

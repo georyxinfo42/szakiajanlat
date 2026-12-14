@@ -1,22 +1,33 @@
-import path from "node:path";
-import { Document, Font, Image, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+// The quote PDF document. Rendered in the browser (components/pdf-button.tsx) – react-pdf cannot run
+// in the Cloudflare Worker – and in Node only by the tests. No server-only imports here.
+import { Document, Font, Image, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import { lineTotals, quoteTotals, vatLabel } from "../calc";
 import { formatDate, formatHuf, formatQty } from "../format";
 
+export const PDF_FONT_FILES = { regular: "Roboto-Regular.ttf", bold: "Roboto-Bold.ttf" } as const;
+
 let fontsRegistered = false;
-function registerFonts() {
+/** Registers Roboto (needed for ő/ű). `src`: URLs in the browser, file paths in Node. Idempotent. */
+export function registerPdfFonts(src: { regular: string; bold: string }) {
   if (fontsRegistered) return;
-  const dir = path.join(process.cwd(), "assets", "fonts");
   Font.register({
     family: "Roboto",
     fonts: [
-      { src: path.join(dir, "Roboto-Regular.ttf"), fontWeight: 400 },
-      { src: path.join(dir, "Roboto-Bold.ttf"), fontWeight: 700 },
+      { src: src.regular, fontWeight: 400 },
+      { src: src.bold, fontWeight: 700 },
     ],
   });
   // never split Hungarian words with hyphens
   Font.registerHyphenationCallback((word) => [word]);
   fontsRegistered = true;
+}
+
+/** Only our own logo URLs (/logo/…, absolute or relative) or PNG/JPEG data URLs are embedded. */
+export function pdfLogoSource(src: string | null | undefined): string | null {
+  if (!src) return null;
+  if (/^data:image\/(png|jpe?g);base64,/.test(src)) return src;
+  if (/^(https?:\/\/[^/\s]+)?\/logo\/[a-z0-9]+\/[A-Za-z0-9_-]+\.(png|jpg)$/.test(src)) return src;
+  return null;
 }
 
 export type PdfQuote = {
@@ -39,7 +50,8 @@ export type PdfQuote = {
     address: string;
     phone: string;
     email: string;
-    logoDataUrl: string | null;
+    /** /logo/… URL (made absolute in the browser) or a data URL */
+    logoUrl: string | null;
   };
 };
 
@@ -118,7 +130,7 @@ export function QuotePdf({ q }: { q: PdfQuote }) {
   const vatRate = q.vatMode === "AAM" ? 0 : q.vatRate;
   const t = quoteTotals(q.items, q.discountPercent, vatRate);
   const sellerTitle = q.seller.companyName || q.seller.name;
-  const logo = q.seller.logoDataUrl && /^data:image\/(png|jpe?g);base64,/.test(q.seller.logoDataUrl) ? q.seller.logoDataUrl : null;
+  const logo = pdfLogoSource(q.seller.logoUrl);
 
   return (
     <Document title={`Árajánlat ${q.number}`} author={sellerTitle} language="hu">
@@ -257,12 +269,3 @@ export function QuotePdf({ q }: { q: PdfQuote }) {
   );
 }
 
-export async function renderQuotePdf(q: PdfQuote): Promise<Buffer> {
-  registerFonts();
-  return renderToBuffer(<QuotePdf q={q} />);
-}
-
-/** "2026/0001" -> "arajanlat-2026-0001.pdf" */
-export function pdfFileName(number: string): string {
-  return `arajanlat-${number.replace(/[^\d]+/g, "-")}.pdf`;
-}

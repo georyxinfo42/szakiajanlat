@@ -4,6 +4,7 @@ import { randomToken } from "./tokens";
 import { formatQuoteNumber } from "./quote-number";
 import { quoteTotals } from "./calc";
 import type { PdfQuote } from "./pdf/quote-pdf";
+import { logoUrl } from "./logo";
 
 /** Next sequence number for the user's quotes in the given year. */
 async function nextSeq(userId: string, year: number): Promise<number> {
@@ -132,10 +133,11 @@ type Seller = {
   address: string;
   phone: string;
   email: string;
+  logoKey: string | null;
 };
 
-/** Maps a DB quote + its owner to the PDF view model. `logoDataUrl`: see logoDataUrl() in lib/logo. */
-export function toPdfQuote(q: FullQuote, seller: Seller, logoDataUrl: string | null = null): PdfQuote {
+/** Maps a DB quote + its owner to the PDF view model (rendered in the browser). */
+export function toPdfQuote(q: FullQuote, seller: Seller): PdfQuote {
   return {
     number: q.number,
     title: q.title,
@@ -172,7 +174,7 @@ export function toPdfQuote(q: FullQuote, seller: Seller, logoDataUrl: string | n
       address: seller.address,
       phone: seller.phone,
       email: seller.email,
-      logoDataUrl,
+      logoUrl: logoUrl(seller.logoKey),
     },
   };
 }

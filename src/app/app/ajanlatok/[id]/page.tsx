@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
-import { getOwnQuote, totalsOf } from "@/lib/quotes";
+import { getOwnQuote, toPdfQuote, totalsOf } from "@/lib/quotes";
+import { pdfFileName } from "@/lib/pdf/file-name";
+import { PdfButton } from "@/components/pdf-button";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { customerLink, getBaseUrl } from "@/lib/url";
 import { quoteReminderMessage, quoteShareMessage } from "@/lib/messages";
@@ -23,6 +25,7 @@ export default async function QuotePage({ params }: PageProps<"/app/ajanlatok/[i
   const { id } = await params;
   const q = await getOwnQuote(user.id, id);
   if (!q) notFound();
+  const pdfQuote = toPdfQuote(q, user);
   const totals = totalsOf(q);
   const link = customerLink(await getBaseUrl(), q.publicToken);
   const seller = user.companyName || user.name;
@@ -48,12 +51,12 @@ export default async function QuotePage({ params }: PageProps<"/app/ajanlatok/[i
         <Link href={`/app/ajanlatok/${q.id}/szerkesztes`} className="btn-secondary">
           Szerkesztés
         </Link>
-        <a href={`/app/ajanlatok/${q.id}/pdf`} target="_blank" rel="noopener" className="btn-secondary">
+        <PdfButton quote={pdfQuote} fileName={pdfFileName(q.number)} mode="open">
           PDF megnyitása
-        </a>
-        <a href={`/app/ajanlatok/${q.id}/pdf?letoltes=1`} className="btn-secondary">
+        </PdfButton>
+        <PdfButton quote={pdfQuote} fileName={pdfFileName(q.number)}>
           PDF letöltése
-        </a>
+        </PdfButton>
         <form action={duplicateQuoteAction}>
           <input type="hidden" name="id" value={q.id} />
           <SubmitButton className="btn-secondary w-full" pendingText="Másolás…">

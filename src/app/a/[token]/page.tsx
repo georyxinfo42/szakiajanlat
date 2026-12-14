@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPublicQuote, isExpired } from "@/lib/public-quote";
-import { totalsOf } from "@/lib/quotes";
+import { toPdfQuote, totalsOf } from "@/lib/quotes";
+import { pdfFileName } from "@/lib/pdf/file-name";
+import { PdfButton } from "@/components/pdf-button";
 import { logoUrl } from "@/lib/logo";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { QuoteItemsList, QuoteTotalsBox, VehicleInfo } from "@/components/quote-document";
@@ -77,9 +79,9 @@ export default async function CustomerQuotePage({ params }: PageProps<"/a/[token
         </section>
       )}
 
-      <a href={`/a/${token}/pdf`} className="btn-secondary w-full">
+      <PdfButton quote={toPdfQuote(q, seller)} fileName={pdfFileName(q.number)} className="btn-secondary w-full">
         PDF letöltése
-      </a>
+      </PdfButton>
 
       {decided ? (
         <section

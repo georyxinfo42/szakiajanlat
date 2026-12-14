@@ -4,7 +4,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { createLocalStorage } from "./storage-runtime";
 import { isValidStorageKey, type FileStorage, type StoredFile } from "./storage";
-import { checkLogoUpload, logoDataUrl, logoKeyFromParams, logoUrl, removeLogo, storeLogo } from "./logo";
+import { checkLogoUpload, logoKeyFromParams, logoUrl, removeLogo, storeLogo } from "./logo";
 
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3]);
 const JPG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
@@ -113,13 +113,5 @@ describe("logo upload", () => {
     expect(storage.files.size).toBe(0);
     const failing = { ...memoryStorage(), delete: async () => Promise.reject(new Error("R2 down")) };
     await expect(removeLogo(failing, key)).resolves.toBeUndefined();
-  });
-
-  it("logoDataUrl gives a data URL for the PDF, null when missing", async () => {
-    const storage = memoryStorage();
-    const key = await storeLogo(storage, "user1", { bytes: PNG, contentType: "image/png" });
-    expect(await logoDataUrl(storage, key)).toBe(`data:image/png;base64,${Buffer.from(PNG).toString("base64")}`);
-    expect(await logoDataUrl(storage, "logos/user1/0123456789abcdef.png")).toBeNull();
-    expect(await logoDataUrl(storage, null)).toBeNull();
   });
 });

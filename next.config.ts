@@ -22,9 +22,22 @@ const baseConfig: NextConfig = {
       },
     ];
   },
-  // Node (dev / tests): keep native and font-loading packages out of the bundle.
+  // Node (dev / tests): keep the native SQLite driver out of the bundle.
   // Worker: everything is bundled; externals would need symlinks and native addons cannot run there.
-  serverExternalPackages: isWorkerBuild ? [] : ["better-sqlite3", "@prisma/adapter-better-sqlite3", "@react-pdf/renderer"],
+  // (PDFs are made in the browser, see components/pdf-button.tsx, so react-pdf is not on the server.)
+  serverExternalPackages: isWorkerBuild ? [] : ["better-sqlite3", "@prisma/adapter-better-sqlite3"],
+  // Worker: bundle Prisma's runtime instead of tracing the whole package. As an external (Next's
+  // default), the trace pulls in the Prisma CLI and the query compilers of every database
+  // (~18 MB gzipped); bundled, only the SQLite compiler the generated D1 client imports ships.
+  transpilePackages: isWorkerBuild ? ["@prisma/client"] : [],
+  // Worker: importing a .wasm module (Prisma's query compiler) makes Turbopack's wasm loader use a
+  // dynamic path, so the file trace matches all of node_modules. JS that is not imported does not end
+  // up in the Worker, but OpenNext ships every traced .wasm file: the Prisma CLI's Postgres engine,
+  // the compilers of every other database, next/og's renderer (~18 MB gzipped together). None of them
+  // is used at runtime; the D1 query compiler comes from src/generated, not node_modules.
+  outputFileTracingExcludes: isWorkerBuild
+    ? { "**": ["node_modules/**/*.wasm", "node_modules/next/dist/compiled/@vercel/og/**"] }
+    : {},
   experimental: {
     // logo uploads (max 500 KB) go through a Server Action
     serverActions: { bodySizeLimit: "2mb" },

@@ -54,16 +54,3 @@ export function logoKeyFromParams(userId: string, file: string): string | null {
   const key = `logos/${userId}/${file}`;
   return isValidStorageKey(key) ? key : null;
 }
-
-/** The logo as a data URL for the PDF renderer (null when missing or unreadable). */
-export async function logoDataUrl(storage: FileStorage, key: string | null | undefined): Promise<string | null> {
-  if (!key || !isValidStorageKey(key)) return null;
-  try {
-    const file = await storage.get(key);
-    if (!file || !(file.contentType in TYPES)) return null;
-    return `data:${file.contentType};base64,${Buffer.from(file.bytes).toString("base64")}`;
-  } catch (e) {
-    console.error("logo read failed", key, e);
-    return null;
-  }
-}
