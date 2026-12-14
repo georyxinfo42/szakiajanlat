@@ -58,3 +58,7 @@ test.db*
 
 # local uploads (logos) in development
 /.data/
+
+# playwright
+/test-results/
+/playwright-report/

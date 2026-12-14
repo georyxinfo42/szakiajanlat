@@ -23,7 +23,8 @@
     "db:seed:d1": "node scripts/d1-seed.mjs && wrangler d1 execute DB --remote --file .wrangler/seed-d1.sql",
     "db:seed:d1:local": "node scripts/d1-seed.mjs && wrangler d1 execute DB --local --file .wrangler/seed-d1.sql",
     "secret": "node scripts/generate-secret.mjs",
-    "deploy:ci": "node scripts/check-deploy-config.mjs && node scripts/opennext.mjs deploy"
+    "deploy:ci": "node scripts/check-deploy-config.mjs && node scripts/opennext.mjs deploy",
+    "test:e2e": "npm run build:worker && playwright test"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
@@ -40,6 +41,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.53.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^24.19.5",
