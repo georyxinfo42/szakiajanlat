@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "szakiajanlat",
   "main": ".open-next/worker.js",
+  // keep the https://szakiajanlat.<account>.workers.dev address on every deploy
+  "workers_dev": true,
   "compatibility_date": "2026-12-01",
   "compatibility_flags": [
     // Node.js APIs (node:crypto scrypt, Buffer, zlib for PDF compression …)

@@ -14,6 +14,10 @@ describe("check-deploy-config", () => {
     expect(problems.every((p) => p.includes("minta D1 azonosító"))).toBe(true);
   });
 
+  it("deploys keep the workers.dev address", () => {
+    expect(fs.readFileSync("wrangler.jsonc", "utf8")).toMatch(/^\s*"workers_dev":\s*true,/m);
+  });
+
   it("every real deploy script runs the check first", () => {
     const { scripts } = JSON.parse(fs.readFileSync("package.json", "utf8"));
     for (const k of ["deploy", "deploy:ci", "upload"]) expect(scripts[k]).toMatch(/^node scripts\/check-deploy-config\.mjs && /);
