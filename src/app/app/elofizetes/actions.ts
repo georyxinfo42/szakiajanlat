@@ -5,9 +5,11 @@ import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
 import { getPaymentProvider, PRICE_HUF } from "@/lib/payments";
 import { getBaseUrl } from "@/lib/url";
+import { BETA } from "@/lib/beta";
 
 export async function startCheckout() {
   const user = await requireUser();
+  if (BETA) redirect("/app/elofizetes"); // free during the beta: nothing to buy
   const base = await getBaseUrl();
   const { redirectUrl } = await getPaymentProvider().createCheckout({
     userId: user.id,

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckIcon, MicIcon } from "@/components/icons";
-import { MONTHLY_PRICE_HUF, TRIAL_DAYS } from "@/lib/subscription";
+import { MONTHLY_PRICE_HUF } from "@/lib/subscription";
+import { BetaBadge } from "@/components/beta-badge";
 import { formatHuf } from "@/lib/format";
 import { TRADES } from "@/lib/trades";
 
 export const metadata: Metadata = {
   title: "SzakiAjánlat – Profi árajánlat 2 perc alatt, telefonról",
   description:
-    "Burkolóknak, festőknek, villanyszerelőknek, autószerelőknek: diktáld be a munkát, és kész a tételes árajánlat PDF-ben és linken. 14 napig ingyen.",
+    "Burkolóknak, festőknek, villanyszerelőknek, autószerelőknek: diktáld be a munkát, és kész a tételes árajánlat PDF-ben és linken. A nyilvános béta alatt ingyenes.",
 };
 
 const FAQ = [
@@ -29,8 +30,8 @@ const FAQ = [
     a: "Egy linket küldesz neki SMS-ben, e-mailben vagy Viberen. Megnyitja, átnézi, és egy gombbal elfogadja vagy elutasítja. Te azonnal értesítést kapsz.",
   },
   {
-    q: "Mi történik a 14 napos próbaidő után?",
-    a: `Ha tetszik, havi ${formatHuf(MONTHLY_PRICE_HUF)}-ért használhatod tovább. Ha nem fizetsz elő, nem vonunk le semmit – bankkártya a próbaidőhöz nem kell.`,
+    q: "Mennyibe kerül? Mi az a béta?",
+    a: `A SzakiAjánlat most nyilvános bétában van: minden funkció ingyenes, bankkártya nélkül. Közben még javítunk rajta – ha hibát találsz, szólj nyugodtan. A béta után várhatóan havi ${formatHuf(MONTHLY_PRICE_HUF)} + ÁFA lesz; erről előre szólunk, és semmit nem vonunk le automatikusan.`,
   },
   {
     q: "Autószerelőként is használhatom?",
@@ -42,15 +43,21 @@ export default function Home() {
   return (
     <div className="flex flex-1 flex-col bg-white">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4">
-        <span className="text-xl font-extrabold">
-          Szaki<span className="text-brand-600">Ajánlat</span>
+        <span className="flex items-center gap-2 text-xl font-extrabold">
+          <span>
+            Szaki<span className="text-brand-600">Ajánlat</span>
+          </span>
+          <BetaBadge />
         </span>
         <nav className="flex items-center gap-2">
           <Link href="/belepes" className="btn-ghost px-4">
             Belépés
           </Link>
-          <Link href="/regisztracio" className="btn-primary hidden px-4 sm:inline-flex">
-            Ingyenes próba
+          <Link
+            href="/regisztracio"
+            className="btn-primary hidden px-4 sm:inline-flex"
+          >
+            Kipróbálom ingyen
           </Link>
         </nav>
       </header>
@@ -63,21 +70,33 @@ export default function Home() {
               Szakembereknek, telefonra tervezve
             </p>
             <h1 className="text-4xl leading-tight font-extrabold tracking-tight md:text-5xl">
-              Mondd el a munkát. <span className="text-brand-600">Az árajánlat 2 perc múlva kész.</span>
+              Mondd el a munkát.{" "}
+              <span className="text-brand-600">
+                Az árajánlat 2 perc múlva kész.
+              </span>
             </h1>
             <p className="text-lg text-ink-700">
-              Nincs több esti Excel-gyötrés. A SzakiAjánlat a saját áraidból tételes, profi árajánlatot készít – PDF-ben és
-              linken, amit az ügyfél egy gombbal elfogad.
+              Nincs több esti Excel-gyötrés. A SzakiAjánlat a saját áraidból
+              tételes, profi árajánlatot készít – PDF-ben és linken, amit az
+              ügyfél egy gombbal elfogad.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/regisztracio" className="btn-primary min-h-14 px-8 text-lg">
-                Kipróbálom ingyen {TRIAL_DAYS} napig
+              <Link
+                href="/regisztracio"
+                className="btn-primary min-h-14 px-8 text-lg"
+              >
+                Próbáld ki ingyen a béta alatt
               </Link>
-              <Link href="/belepes?demo=1" className="btn-secondary min-h-14 px-8 text-lg">
+              <Link
+                href="/belepes?demo=1"
+                className="btn-secondary min-h-14 px-8 text-lg"
+              >
                 Demó megnézése
               </Link>
             </div>
-            <p className="text-sm text-ink-500">Bankkártya nélkül. Utána {formatHuf(MONTHLY_PRICE_HUF)}/hó, bármikor lemondható.</p>
+            <p className="text-sm text-ink-500">
+              Nyilvános béta: minden funkció ingyenes, bankkártya nélkül.
+            </p>
           </div>
 
           <PhoneMockup />
@@ -89,11 +108,23 @@ export default function Home() {
             <h2 className="max-w-2xl text-3xl font-bold">Ismerős?</h2>
             <ul className="mt-8 grid gap-4 md:grid-cols-3">
               {[
-                ["Este, fáradtan írod az ajánlatokat", "Napközben dolgozol, az ajánlat meg marad estére – vagy hétvégére."],
-                ["Az ügyfél nem vár", "Aki gyorsabban küld árat, azé a munka. A lassú ajánlat elvesztett megrendelés."],
-                ["Papíron, fejben, Excelben", "Mennyi volt a fuga múltkor? Benne volt az anyag? Ki fogadta el? Káosz."],
+                [
+                  "Este, fáradtan írod az ajánlatokat",
+                  "Napközben dolgozol, az ajánlat meg marad estére – vagy hétvégére.",
+                ],
+                [
+                  "Az ügyfél nem vár",
+                  "Aki gyorsabban küld árat, azé a munka. A lassú ajánlat elvesztett megrendelés.",
+                ],
+                [
+                  "Papíron, fejben, Excelben",
+                  "Mennyi volt a fuga múltkor? Benne volt az anyag? Ki fogadta el? Káosz.",
+                ],
               ].map(([t, d]) => (
-                <li key={t} className="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
+                <li
+                  key={t}
+                  className="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10"
+                >
                   <p className="text-lg font-semibold">{t}</p>
                   <p className="mt-2 text-white/70">{d}</p>
                 </li>
@@ -111,8 +142,14 @@ export default function Home() {
                 "Diktáld be",
                 "„Tizenkét négyzetméter padlóburkolás, huszonöt négyzetméter csempézés, nyolc méter lábazat.” A helyszínen, telefonba mondva.",
               ],
-              ["Ellenőrizd", "A program a saját árlistádból összerakja a tételeket. Egy koppintással jóváhagyod vagy javítod."],
-              ["Küldd el", "PDF és link SMS-ben, e-mailben vagy Viberen. Az ügyfél elfogadja, te azonnal értesítést kapsz."],
+              [
+                "Ellenőrizd",
+                "A program a saját árlistádból összerakja a tételeket. Egy koppintással jóváhagyod vagy javítod.",
+              ],
+              [
+                "Küldd el",
+                "PDF és link SMS-ben, e-mailben vagy Viberen. Az ügyfél elfogadja, te azonnal értesítést kapsz.",
+              ],
             ].map(([t, d], i) => (
               <li key={t} className="card relative p-6">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-lg font-bold text-white">
@@ -150,7 +187,10 @@ export default function Home() {
             <h2 className="text-2xl font-bold">Kész árlistával indulsz</h2>
             <ul className="mt-5 flex flex-wrap gap-2">
               {TRADES.map((t) => (
-                <li key={t.id} className="rounded-full bg-white px-4 py-2 text-base font-medium ring-1 ring-brand-100">
+                <li
+                  key={t.id}
+                  className="rounded-full bg-white px-4 py-2 text-base font-medium ring-1 ring-brand-100"
+                >
                   {t.label}
                 </li>
               ))}
@@ -161,26 +201,42 @@ export default function Home() {
         {/* Pricing */}
         <section className="mx-auto max-w-6xl px-5 py-16" id="arak">
           <h2 className="text-3xl font-bold">Egyszerű ár</h2>
+          <p className="mt-2 text-lg text-ink-700">
+            A nyilvános béta alatt ingyenes.
+          </p>
           <div className="mt-8 max-w-md rounded-3xl border-2 border-brand-600 bg-white p-8 shadow-lg">
-            <p className="text-lg font-semibold text-brand-700">SzakiAjánlat</p>
-            <p className="mt-2 flex items-baseline gap-2">
-              <span className="text-5xl font-extrabold">{formatHuf(MONTHLY_PRICE_HUF)}</span>
-              <span className="text-ink-500">/ hó + ÁFA</span>
+            <p className="flex items-center gap-2 text-lg font-semibold text-brand-700">
+              SzakiAjánlat <BetaBadge />
             </p>
-            <p className="mt-2 text-ink-700">Korlátlan ajánlat, ügyfél és PDF. {TRIAL_DAYS} nap ingyenes próba.</p>
+            <p className="mt-2 flex items-baseline gap-2">
+              <span className="text-5xl font-extrabold">0 Ft</span>
+              <span className="text-ink-500">a béta alatt</span>
+            </p>
+            <p className="mt-2 text-ink-700">
+              Korlátlan ajánlat, ügyfél és PDF. A béta után várhatóan{" "}
+              {formatHuf(MONTHLY_PRICE_HUF)}/hó + ÁFA – előre szólunk.
+            </p>
             <ul className="mt-6 space-y-2">
-              {["Diktálás és automatikus tételek", "Ügyfél-link elfogadás gombbal", "PDF a logóddal", "Értesítések és emlékeztetők"].map(
-                (f) => (
-                  <li key={f} className="flex gap-2">
-                    <CheckIcon className="h-5 w-5 text-green-700" /> {f}
-                  </li>
-                ),
-              )}
+              {[
+                "Diktálás és automatikus tételek",
+                "Ügyfél-link elfogadás gombbal",
+                "PDF a logóddal",
+                "Értesítések és emlékeztetők",
+              ].map((f) => (
+                <li key={f} className="flex gap-2">
+                  <CheckIcon className="h-5 w-5 text-green-700" /> {f}
+                </li>
+              ))}
             </ul>
-            <Link href="/regisztracio" className="btn-primary mt-8 w-full text-lg">
-              Kezdem az ingyenes próbát
+            <Link
+              href="/regisztracio"
+              className="btn-primary mt-8 w-full text-center text-base sm:text-lg"
+            >
+              Próbáld ki ingyen a béta alatt
             </Link>
-            <p className="mt-3 text-center text-sm text-ink-500">Egy elnyert munka bőven kifizeti az egész évet.</p>
+            <p className="mt-3 text-center text-sm text-ink-500">
+              Bankkártya nem kell, nincs automatikus terhelés.
+            </p>
           </div>
         </section>
 
@@ -192,7 +248,10 @@ export default function Home() {
               <details key={f.q} className="group p-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
                   {f.q}
-                  <span className="text-2xl text-brand-600 transition group-open:rotate-45" aria-hidden>
+                  <span
+                    className="text-2xl text-brand-600 transition group-open:rotate-45"
+                    aria-hidden
+                  >
                     +
                   </span>
                 </summary>
@@ -205,9 +264,16 @@ export default function Home() {
         {/* Final CTA */}
         <section className="bg-brand-600 py-16 text-white">
           <div className="mx-auto max-w-3xl px-5 text-center">
-            <h2 className="text-3xl font-bold">A következő ajánlatod már 2 perc legyen.</h2>
-            <p className="mt-3 text-lg text-white/90">Regisztrálj, válaszd ki a szakmád, és már küldheted is.</p>
-            <Link href="/regisztracio" className="btn mt-8 min-h-14 bg-white px-8 text-lg text-brand-700 hover:bg-brand-50">
+            <h2 className="text-3xl font-bold">
+              A következő ajánlatod már 2 perc legyen.
+            </h2>
+            <p className="mt-3 text-lg text-white/90">
+              Regisztrálj, válaszd ki a szakmád, és már küldheted is.
+            </p>
+            <Link
+              href="/regisztracio"
+              className="btn mt-8 min-h-14 bg-white px-8 text-lg text-brand-700 hover:bg-brand-50"
+            >
               Ingyenes regisztráció
             </Link>
           </div>
@@ -215,7 +281,8 @@ export default function Home() {
       </main>
 
       <footer className="mx-auto w-full max-w-6xl px-5 py-8 text-sm text-ink-500">
-        © {new Date().getFullYear()} SzakiAjánlat · Árajánlat-készítő magyar szakembereknek
+        © {new Date().getFullYear()} SzakiAjánlat · Árajánlat-készítő magyar
+        szakembereknek
       </footer>
     </div>
   );
@@ -236,7 +303,9 @@ function PhoneMockup() {
             „12 négyzetméter padló, 25 csempe…”
           </div>
           <div className="rounded-xl bg-white p-3 shadow-sm">
-            <p className="text-xs font-semibold text-brand-700">ÁRAJÁNLAT · 2026/0042</p>
+            <p className="text-xs font-semibold text-brand-700">
+              ÁRAJÁNLAT · 2026/0042
+            </p>
             <p className="font-bold">Fürdőszoba felújítás</p>
             <ul className="mt-2 divide-y divide-slate-100 text-xs">
               {rows.map(([n, q, p]) => (
@@ -255,8 +324,12 @@ function PhoneMockup() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
-            <span className="rounded-lg bg-green-700 py-2 text-center text-white">✓ Elfogadom</span>
-            <span className="rounded-lg border border-slate-300 bg-white py-2 text-center">Elutasítom</span>
+            <span className="rounded-lg bg-green-700 py-2 text-center text-white">
+              ✓ Elfogadom
+            </span>
+            <span className="rounded-lg border border-slate-300 bg-white py-2 text-center">
+              Elutasítom
+            </span>
           </div>
         </div>
       </div>
