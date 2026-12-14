@@ -8,7 +8,7 @@ A végén lesz egy működő címed (pl. `https://szakiajanlat.valami.workers.de
 1. Előkészíted a gépedet (egyszer).
 2. Feltöltöd a kódot egy **privát** GitHub tárolóba.
 3. Cloudflare-en létrehozod az adatbázist (D1).
-4. Létrehozod a logók tárhelyét (R2).
+4. (Kihagyható) A logók tárhelye (R2): a bétában nincs bekapcsolva.
 5. Összekötöd a Cloudflare-t a GitHubbal, és beállítod a titkos kulcsot. Innentől minden GitHubra feltöltés után magától frissül az oldal.
 6. A saját gépedről létrehozod az adatbázis tábláit és a demó adatokat.
 7. Ellenőrzöd, hogy minden működik.
@@ -19,7 +19,7 @@ Számolj kb. 45–60 perccel. Ha valahol elakadsz, nézd meg a végén a **Hibae
 > kérésenként csak 10 ms számítási időt enged. Ennyi idő alatt a belépés (a jelszó biztonságos ellenőrzése egyedül
 > 30–45 ms) és az oldalak előállítása nem fér bele, ezért az oldal ingyenes csomagon rendszeresen hibát adna.
 > Részletek a `PROGRESS.md` „Cloudflare Workers: kompatibilitás és csomag” részében. A csomagban benne van havi
-> 10 millió kérés, ami egy bétához bőven elég. Az adatbázis (D1) és a tárhely (R2) ingyenes kerete is bőven elég.
+> 10 millió kérés, ami egy bétához bőven elég. Az adatbázis (D1) ingyenes kerete is bőven elég.
 
 ---
 
@@ -124,13 +124,20 @@ git pull
 
 ---
 
-## 4. lépés – Tárhely a logóknak (R2)
+## 4. lépés – Tárhely a logóknak (R2) – a bétában KIHAGYHATÓ
+
+**A béta R2 nélkül fut:** a logó feltöltése ki van kapcsolva, a Profil oldalon „Logó feltöltés hamarosan” felirat látszik,
+az ajánlatokon és a PDF-en pedig a cégnév áll a logó helyén. Ehhez nem kell semmit beállítani: hagyd ki ezt a lépést.
+
+Ha később be szeretnéd kapcsolni a logó feltöltést:
 
 1. Bal oldali menü: **Storage & databases** → **R2 object storage**.
 2. Ha először jársz itt, a Cloudflare kérheti, hogy kapcsold be az R2-t. Ehhez fizetési adat kell, de a havi ingyenes keret (10 GB) bőven elég.
 3. **Create bucket**.
 4. **Bucket name:** `szakiajanlat-uploads` (pontosan így).
 5. A többi beállítás maradhat alapértéken (**Location: Automatic**, **Default storage class: Standard**) → **Create bucket**.
+
+6. A `wrangler.jsonc` fájlban vedd ki a megjegyzésjelet (`//`) az `"r2_buckets"` sor elől (a fájlban le van írva), és töltsd fel a változást a GitHubra.
 
 **Ne** kapcsold be a „Public access” lehetőséget: a logókat az alkalmazás maga szolgálja ki.
 
@@ -244,13 +251,12 @@ Nyisd meg, és nézd végig:
 | 3 | Nyiss meg egy ajánlatot → **PDF letöltése** | Letölt egy PDF-et ékezetes betűkkel (ő, ű) és helyes összegekkel |
 | 4 | Az ajánlatnál másold ki az **ügyfél-linket**, és nyisd meg egy privát (inkognitó) ablakban | Megjelenik az ügyfélnek szóló oldal, az **Elfogadom** gombbal |
 | 5 | Lépj ki → **Regisztráció** egy saját e-mail címmel | Létrejön a fiók, be tudsz lépni vele |
-| 6 | **Profil** → tölts fel egy logót (PNG/JPG) → mentés | A logó megjelenik a profilban és a PDF-en |
+| 6 | **Profil** | A Logó résznél: „Logó feltöltés hamarosan”; a PDF-en a cégnév áll a logó helyén (R2 nélkül) |
 | 7 | Készíts egy új ajánlatot | Elmenthető, megjelenik a listában |
 
 **Ellenőrzés a Cloudflare felületén:**
 
 - **D1** → `szakiajanlat` → **Console** fül → írd be: `SELECT COUNT(*) FROM "User";` → **Execute**. Legalább 2-t (a demó fiókok), regisztráció után többet kell mutatnia.
-- **R2** → `szakiajanlat-uploads`: a logó feltöltése után megjelenik egy `logos/...` mappa.
 - **Workers & Pages** → `szakiajanlat` → **Observability** / **Logs**: itt látod a hibákat, ha valami nem működik.
 
 Ha mind a 7 pont rendben van, az oldal kész a bétára. 🎉
@@ -293,7 +299,7 @@ Ha egy frissítés **adatbázis-változást** is tartalmaz, előtte futtasd a 6.
 | Az oldal „Internal Server Error”-t ad, a **Logs** alatt: `SESSION_SECRET nincs beállítva` | Az 5.3 lépés hiányzik, vagy a mentés után nem volt **Deploy**. |
 | A **Logs** alatt: `no such table` | A 6.2 lépés (migráció) kimaradt. |
 | A demó gombok nem léptetnek be | A 6.3 lépés (demó adatok) kimaradt. |
-| A logó feltöltése hibát ad | Ellenőrizd, hogy az R2 tárhely neve pontosan `szakiajanlat-uploads` (4. lépés). |
+| A logó feltöltése hibát ad (ha bekapcsoltad) | Ellenőrizd, hogy az R2 tárhely neve pontosan `szakiajanlat-uploads`, és a `wrangler.jsonc`-ben az `r2_buckets` sor nincs kikommentelve (4. lépés). |
 | Az oldal lassú vagy időnként hibát ad, a **Logs** alatt: `Exceeded CPU` / `exceeded resource limits` | Nincs bekapcsolva a Workers Paid csomag (3.1 lépés). |
 | `npx wrangler login` után `Not authenticated` | Futtasd újra a `npx wrangler login`-t, és a böngészőben kattints az **Allow** gombra. |
 

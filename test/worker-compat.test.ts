@@ -42,6 +42,15 @@ describe("Worker compatibility", () => {
     expect(offenders.map(rel)).toEqual([]);
   });
 
+  it("runtime modules are imported only by their alias (the Worker build swaps that exact name)", () => {
+    const offenders = files.filter((f) =>
+      /from\s+["'](\.{1,2}\/[^"']*|@\/lib\/)(db|storage)-runtime\.?\w*["']/.test(
+        fs.readFileSync(f, "utf8").replace(/from\s+["']@\/lib\/(db|storage)-runtime["']/g, ""),
+      ),
+    );
+    expect(offenders.map(rel)).toEqual([]);
+  });
+
   it("every Node-only runtime module has a Worker counterpart wired in next.config.ts", () => {
     const config = fs.readFileSync("next.config.ts", "utf8");
     for (const name of ["db-runtime", "storage-runtime"]) {

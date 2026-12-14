@@ -1,4 +1,5 @@
-// File storage for the Cloudflare Worker: the R2 bucket bound as UPLOADS (wrangler.jsonc).
+// File storage for the Cloudflare Worker: the R2 bucket bound as UPLOADS (wrangler.jsonc), if any.
+// The beta runs without R2: then getStorage() returns null and logo upload is switched off.
 // Replaces storage-runtime.ts in the Worker build (DEPLOY_TARGET=cloudflare, see next.config.ts).
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { assertValidStorageKey, type FileStorage } from "./storage";
@@ -15,7 +16,8 @@ export function createR2Storage(bucket: R2Bucket): FileStorage {
       if (!obj) return null;
       return {
         bytes: new Uint8Array(await obj.arrayBuffer()),
-        contentType: obj.httpMetadata?.contentType ?? "application/octet-stream",
+        contentType:
+          obj.httpMetadata?.contentType ?? "application/octet-stream",
       };
     },
     async delete(key) {
@@ -25,8 +27,8 @@ export function createR2Storage(bucket: R2Bucket): FileStorage {
   };
 }
 
-export function getStorage(): FileStorage {
-  const { env } = getCloudflareContext();
-  if (!env.UPLOADS) throw new Error("Az UPLOADS (R2) binding hiányzik – lásd wrangler.jsonc és DEPLOY.md.");
-  return createR2Storage(env.UPLOADS);
+/** null when no R2 bucket is bound (see the r2_buckets note in wrangler.jsonc). */
+export function getStorage(): FileStorage | null {
+  const { UPLOADS } = getCloudflareContext().env as { UPLOADS?: R2Bucket };
+  return UPLOADS ? createR2Storage(UPLOADS) : null;
 }

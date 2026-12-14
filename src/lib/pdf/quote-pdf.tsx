@@ -1,10 +1,21 @@
 // The quote PDF document. Rendered in the browser (components/pdf-button.tsx) – react-pdf cannot run
 // in the Cloudflare Worker – and in Node only by the tests. No server-only imports here.
-import { Document, Font, Image, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
+import {
+  Document,
+  Font,
+  Image,
+  Page,
+  StyleSheet,
+  Text,
+  View,
+} from "@react-pdf/renderer";
 import { lineTotals, quoteTotals, vatLabel } from "../calc";
 import { formatDate, formatHuf, formatQty } from "../format";
 
-export const PDF_FONT_FILES = { regular: "Roboto-Regular.ttf", bold: "Roboto-Bold.ttf" } as const;
+export const PDF_FONT_FILES = {
+  regular: "Roboto-Regular.ttf",
+  bold: "Roboto-Bold.ttf",
+} as const;
 
 let fontsRegistered = false;
 /** Registers Roboto (needed for ő/ű). `src`: URLs in the browser, file paths in Node. Idempotent. */
@@ -26,7 +37,12 @@ export function registerPdfFonts(src: { regular: string; bold: string }) {
 export function pdfLogoSource(src: string | null | undefined): string | null {
   if (!src) return null;
   if (/^data:image\/(png|jpe?g);base64,/.test(src)) return src;
-  if (/^(https?:\/\/[^/\s]+)?\/logo\/[a-z0-9]+\/[A-Za-z0-9_-]+\.(png|jpg)$/.test(src)) return src;
+  if (
+    /^(https?:\/\/[^/\s]+)?\/logo\/[a-z0-9]+\/[A-Za-z0-9_-]+\.(png|jpg)$/.test(
+      src,
+    )
+  )
+    return src;
   return null;
 }
 
@@ -40,9 +56,26 @@ export type PdfQuote = {
   vatMode: string;
   vatRate: number;
   odometerKm: number | null;
-  items: { name: string; unit: string; quantity: number; materialUnitPrice: number; laborUnitPrice: number }[];
-  customer: { name: string; phone: string; email: string; address: string } | null;
-  vehicle: { plate: string; make: string; model: string; year: number | null; inspectionExpiry: Date | null } | null;
+  items: {
+    name: string;
+    unit: string;
+    quantity: number;
+    materialUnitPrice: number;
+    laborUnitPrice: number;
+  }[];
+  customer: {
+    name: string;
+    phone: string;
+    email: string;
+    address: string;
+  } | null;
+  vehicle: {
+    plate: string;
+    make: string;
+    model: string;
+    year: number | null;
+    inspectionExpiry: Date | null;
+  } | null;
   seller: {
     name: string;
     companyName: string;
@@ -61,9 +94,23 @@ const MUTED = "#6b7587";
 const LINE = "#e2e8f0";
 
 const s = StyleSheet.create({
-  page: { fontFamily: "Roboto", fontSize: 9.5, color: INK, paddingTop: 36, paddingBottom: 56, paddingHorizontal: 40 },
-  header: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 18 },
+  page: {
+    fontFamily: "Roboto",
+    fontSize: 9.5,
+    color: INK,
+    paddingTop: 36,
+    paddingBottom: 56,
+    paddingHorizontal: 40,
+  },
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    marginBottom: 18,
+  },
   logo: { width: 90, height: 60, objectFit: "contain" },
+  // stands in for the logo when there is none
+  wordmark: { maxWidth: 220, fontSize: 18, fontWeight: 700, color: BRAND },
   sellerBox: { alignItems: "flex-end", maxWidth: 260 },
   sellerName: { fontSize: 13, fontWeight: 700 },
   muted: { color: MUTED },
@@ -79,8 +126,20 @@ const s = StyleSheet.create({
   title: { fontSize: 22, fontWeight: 700, color: BRAND, letterSpacing: 1 },
   meta: { alignItems: "flex-end" },
   twoCol: { flexDirection: "row", gap: 16, marginBottom: 14 },
-  box: { flex: 1, borderWidth: 1, borderColor: LINE, borderRadius: 4, padding: 8 },
-  boxLabel: { fontSize: 8, color: MUTED, textTransform: "uppercase", marginBottom: 3, fontWeight: 700 },
+  box: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: LINE,
+    borderRadius: 4,
+    padding: 8,
+  },
+  boxLabel: {
+    fontSize: 8,
+    color: MUTED,
+    textTransform: "uppercase",
+    marginBottom: 3,
+    fontWeight: 700,
+  },
   bold: { fontWeight: 700 },
   workTitle: { fontSize: 12, fontWeight: 700, marginBottom: 8 },
   th: {
@@ -91,7 +150,13 @@ const s = StyleSheet.create({
     fontWeight: 700,
     fontSize: 8.5,
   },
-  tr: { flexDirection: "row", paddingVertical: 5, paddingHorizontal: 4, borderBottomWidth: 1, borderBottomColor: LINE },
+  tr: {
+    flexDirection: "row",
+    paddingVertical: 5,
+    paddingHorizontal: 4,
+    borderBottomWidth: 1,
+    borderBottomColor: LINE,
+  },
   cNo: { width: 18 },
   cName: { flex: 1, paddingRight: 6 },
   cQty: { width: 50, textAlign: "right" },
@@ -100,7 +165,11 @@ const s = StyleSheet.create({
   cLab: { width: 66, textAlign: "right" },
   cTot: { width: 74, textAlign: "right" },
   totals: { marginTop: 12, marginLeft: "auto", width: 250 },
-  totRow: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 2.5 },
+  totRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingVertical: 2.5,
+  },
   grand: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -111,9 +180,25 @@ const s = StyleSheet.create({
   },
   grandText: { fontSize: 13, fontWeight: 700 },
   grandValue: { fontSize: 13, fontWeight: 700, color: BRAND },
-  notes: { marginTop: 18, padding: 8, backgroundColor: "#f8fafc", borderRadius: 4 },
-  signRow: { flexDirection: "row", justifyContent: "space-between", marginTop: 40 },
-  signLine: { width: 180, borderTopWidth: 1, borderTopColor: MUTED, paddingTop: 4, textAlign: "center", color: MUTED },
+  notes: {
+    marginTop: 18,
+    padding: 8,
+    backgroundColor: "#f8fafc",
+    borderRadius: 4,
+  },
+  signRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 40,
+  },
+  signLine: {
+    width: 180,
+    borderTopWidth: 1,
+    borderTopColor: MUTED,
+    paddingTop: 4,
+    textAlign: "center",
+    color: MUTED,
+  },
   footer: {
     position: "absolute",
     bottom: 24,
@@ -133,20 +218,28 @@ export function QuotePdf({ q }: { q: PdfQuote }) {
   const logo = pdfLogoSource(q.seller.logoUrl);
 
   return (
-    <Document title={`Árajánlat ${q.number}`} author={sellerTitle} language="hu">
+    <Document
+      title={`Árajánlat ${q.number}`}
+      author={sellerTitle}
+      language="hu"
+    >
       <Page size="A4" style={s.page}>
         <View style={s.header}>
           {logo ? (
             // eslint-disable-next-line jsx-a11y/alt-text
             <Image src={logo} style={s.logo} />
           ) : (
-            <View />
+            <Text style={s.wordmark}>{sellerTitle}</Text>
           )}
           <View style={s.sellerBox}>
             <Text style={s.sellerName}>{sellerTitle}</Text>
-            {q.seller.companyName && q.seller.name ? <Text>{q.seller.name}</Text> : null}
+            {q.seller.companyName && q.seller.name ? (
+              <Text>{q.seller.name}</Text>
+            ) : null}
             {q.seller.address ? <Text>{q.seller.address}</Text> : null}
-            {q.seller.taxNumber ? <Text>Adószám: {q.seller.taxNumber}</Text> : null}
+            {q.seller.taxNumber ? (
+              <Text>Adószám: {q.seller.taxNumber}</Text>
+            ) : null}
             {q.seller.phone ? <Text>Tel.: {q.seller.phone}</Text> : null}
             {q.seller.email ? <Text>{q.seller.email}</Text> : null}
           </View>
@@ -157,7 +250,9 @@ export function QuotePdf({ q }: { q: PdfQuote }) {
           <View style={s.meta}>
             <Text style={s.bold}>Szám: {q.number}</Text>
             <Text>Kelt: {formatDate(q.createdAt)}</Text>
-            {q.validUntil ? <Text>Érvényes: {formatDate(q.validUntil)}</Text> : null}
+            {q.validUntil ? (
+              <Text>Érvényes: {formatDate(q.validUntil)}</Text>
+            ) : null}
           </View>
         </View>
 
@@ -185,8 +280,14 @@ export function QuotePdf({ q }: { q: PdfQuote }) {
                   {q.vehicle.year ? ` (${q.vehicle.year})` : ""}
                 </Text>
               ) : null}
-              {q.odometerKm != null ? <Text>Km-óra állás: {formatQty(q.odometerKm)} km</Text> : null}
-              {q.vehicle.inspectionExpiry ? <Text>Műszaki vizsga: {formatDate(q.vehicle.inspectionExpiry)}</Text> : null}
+              {q.odometerKm != null ? (
+                <Text>Km-óra állás: {formatQty(q.odometerKm)} km</Text>
+              ) : null}
+              {q.vehicle.inspectionExpiry ? (
+                <Text>
+                  Műszaki vizsga: {formatDate(q.vehicle.inspectionExpiry)}
+                </Text>
+              ) : null}
             </View>
           ) : null}
         </View>
@@ -208,8 +309,12 @@ export function QuotePdf({ q }: { q: PdfQuote }) {
             <Text style={s.cName}>{it.name}</Text>
             <Text style={s.cQty}>{formatQty(it.quantity)}</Text>
             <Text style={s.cUnit}>{it.unit}</Text>
-            <Text style={s.cMat}>{it.materialUnitPrice ? formatHuf(it.materialUnitPrice) : "–"}</Text>
-            <Text style={s.cLab}>{it.laborUnitPrice ? formatHuf(it.laborUnitPrice) : "–"}</Text>
+            <Text style={s.cMat}>
+              {it.materialUnitPrice ? formatHuf(it.materialUnitPrice) : "–"}
+            </Text>
+            <Text style={s.cLab}>
+              {it.laborUnitPrice ? formatHuf(it.laborUnitPrice) : "–"}
+            </Text>
             <Text style={s.cTot}>{formatHuf(lineTotals(it).total)}</Text>
           </View>
         ))}
@@ -225,7 +330,9 @@ export function QuotePdf({ q }: { q: PdfQuote }) {
           </View>
           {t.discount > 0 ? (
             <View style={s.totRow}>
-              <Text>Kedvezmény ({String(t.discountPercent).replace(".", ",")}%)</Text>
+              <Text>
+                Kedvezmény ({String(t.discountPercent).replace(".", ",")}%)
+              </Text>
               <Text>−{formatHuf(t.discount)}</Text>
             </View>
           ) : null}
@@ -234,7 +341,9 @@ export function QuotePdf({ q }: { q: PdfQuote }) {
             <Text style={s.bold}>{formatHuf(t.net)}</Text>
           </View>
           <View style={s.totRow}>
-            <Text>{q.vatMode === "AAM" ? "ÁFA" : vatLabel(q.vatMode, vatRate)}</Text>
+            <Text>
+              {q.vatMode === "AAM" ? "ÁFA" : vatLabel(q.vatMode, vatRate)}
+            </Text>
             <Text>{q.vatMode === "AAM" ? "–" : formatHuf(t.vat)}</Text>
           </View>
           <View style={s.grand}>
@@ -242,7 +351,9 @@ export function QuotePdf({ q }: { q: PdfQuote }) {
             <Text style={s.grandValue}>{formatHuf(t.gross)}</Text>
           </View>
           {q.vatMode === "AAM" ? (
-            <Text style={[s.muted, { marginTop: 4, fontSize: 8 }]}>Alanyi adómentes – az ár ÁFÁ-t nem tartalmaz.</Text>
+            <Text style={[s.muted, { marginTop: 4, fontSize: 8 }]}>
+              Alanyi adómentes – az ár ÁFÁ-t nem tartalmaz.
+            </Text>
           ) : null}
         </View>
 
@@ -262,10 +373,13 @@ export function QuotePdf({ q }: { q: PdfQuote }) {
           <Text>
             {sellerTitle} · Árajánlat {q.number}
           </Text>
-          <Text render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages} oldal`} />
+          <Text
+            render={({ pageNumber, totalPages }) =>
+              `${pageNumber} / ${totalPages} oldal`
+            }
+          />
         </View>
       </Page>
     </Document>
   );
 }
-

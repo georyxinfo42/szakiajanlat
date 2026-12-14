@@ -4,7 +4,7 @@ import { randomToken } from "./tokens";
 import { formatQuoteNumber } from "./quote-number";
 import { quoteTotals } from "./calc";
 import type { PdfQuote } from "./pdf/quote-pdf";
-import { logoUrl } from "./logo";
+import { shownLogoUrl } from "./logo-runtime";
 
 /** Next sequence number for the user's quotes in the given year. */
 async function nextSeq(userId: string, year: number): Promise<number> {
@@ -46,7 +46,11 @@ export type QuoteData = {
  * took the same number, the insert fails and we retry with the next one. The quote and its
  * items are written by a single nested create.
  */
-export async function createQuote(userId: string, data: QuoteData, now = new Date()) {
+export async function createQuote(
+  userId: string,
+  data: QuoteData,
+  now = new Date(),
+) {
   const year = now.getFullYear();
   for (let attempt = 0; ; attempt++) {
     const seq = await nextSeq(userId, year);
@@ -67,7 +71,9 @@ export async function createQuote(userId: string, data: QuoteData, now = new Dat
           notes: data.notes,
           vatMode: data.vatMode,
           vatRate: data.vatRate,
-          items: { create: data.items.map((it, i) => ({ ...it, sortOrder: i })) },
+          items: {
+            create: data.items.map((it, i) => ({ ...it, sortOrder: i })),
+          },
         },
       });
     } catch (e) {
@@ -81,8 +87,15 @@ export async function createQuote(userId: string, data: QuoteData, now = new Dat
  * The update itself also filters on userId, so it can never touch another user's quote; the old
  * items are replaced in the same nested update. (No transaction: D1 does not support them.)
  */
-export async function updateQuote(userId: string, quoteId: string, data: QuoteData) {
-  const own = await db.quote.findFirst({ where: { id: quoteId, userId }, select: { id: true } });
+export async function updateQuote(
+  userId: string,
+  quoteId: string,
+  data: QuoteData,
+) {
+  const own = await db.quote.findFirst({
+    where: { id: quoteId, userId },
+    select: { id: true },
+  });
   if (!own) return null;
   return db.quote.update({
     where: { id: quoteId, userId },
@@ -117,12 +130,20 @@ export async function getOwnQuote(userId: string, id: string) {
 }
 
 export function totalsOf(q: {
-  items: { quantity: number; materialUnitPrice: number; laborUnitPrice: number }[];
+  items: {
+    quantity: number;
+    materialUnitPrice: number;
+    laborUnitPrice: number;
+  }[];
   discountPercent: number;
   vatRate: number;
   vatMode: string;
 }) {
-  return quoteTotals(q.items, q.discountPercent, q.vatMode === "AAM" ? 0 : q.vatRate);
+  return quoteTotals(
+    q.items,
+    q.discountPercent,
+    q.vatMode === "AAM" ? 0 : q.vatRate,
+  );
 }
 
 type FullQuote = NonNullable<Awaited<ReturnType<typeof getOwnQuote>>>;
@@ -156,7 +177,12 @@ export function toPdfQuote(q: FullQuote, seller: Seller): PdfQuote {
       laborUnitPrice: i.laborUnitPrice,
     })),
     customer: q.customer
-      ? { name: q.customer.name, phone: q.customer.phone, email: q.customer.email, address: q.customer.address }
+      ? {
+          name: q.customer.name,
+          phone: q.customer.phone,
+          email: q.customer.email,
+          address: q.customer.address,
+        }
       : null,
     vehicle: q.vehicle
       ? {
@@ -174,13 +200,17 @@ export function toPdfQuote(q: FullQuote, seller: Seller): PdfQuote {
       address: seller.address,
       phone: seller.phone,
       email: seller.email,
-      logoUrl: logoUrl(seller.logoKey),
+      logoUrl: shownLogoUrl(seller.logoKey),
     },
   };
 }
 
 /** Copies an own quote into a new DRAFT (new number, new token, validity +30 days). */
-export async function duplicateQuote(userId: string, quoteId: string, now = new Date()) {
+export async function duplicateQuote(
+  userId: string,
+  quoteId: string,
+  now = new Date(),
+) {
   const q = await getOwnQuote(userId, quoteId);
   if (!q) return null;
   const validUntil = new Date(now);

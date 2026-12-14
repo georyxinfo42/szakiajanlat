@@ -11,17 +11,30 @@ import type { PdfQuote } from "@/lib/pdf/quote-pdf";
 type Mode = "download" | "open";
 
 async function makePdf(quote: PdfQuote): Promise<Blob> {
-  const [{ pdf }, { QuotePdf, registerPdfFonts, PDF_FONT_FILES }] = await Promise.all([
-    import("@react-pdf/renderer"),
-    import("@/lib/pdf/quote-pdf"),
-  ]);
+  const [{ pdf }, { QuotePdf, registerPdfFonts, PDF_FONT_FILES }] =
+    await Promise.all([
+      import("@react-pdf/renderer"),
+      import("@/lib/pdf/quote-pdf"),
+    ]);
   const origin = window.location.origin;
   registerPdfFonts({
     regular: `${origin}/fonts/${PDF_FONT_FILES.regular}`,
     bold: `${origin}/fonts/${PDF_FONT_FILES.bold}`,
   });
-  const logoUrl = quote.seller.logoUrl?.startsWith("/") ? origin + quote.seller.logoUrl : quote.seller.logoUrl;
-  return pdf(<QuotePdf q={{ ...quote, seller: { ...quote.seller, logoUrl } }} />).toBlob();
+  const logoUrl = quote.seller.logoUrl?.startsWith("/")
+    ? origin + quote.seller.logoUrl
+    : quote.seller.logoUrl;
+  try {
+    return await pdf(
+      <QuotePdf q={{ ...quote, seller: { ...quote.seller, logoUrl } }} />,
+    ).toBlob();
+  } catch (e) {
+    if (!logoUrl) throw e;
+    // the logo could not be loaded (deleted, storage switched off): the company name stands in for it
+    return pdf(
+      <QuotePdf q={{ ...quote, seller: { ...quote.seller, logoUrl: null } }} />,
+    ).toBlob();
+  }
 }
 
 function download(blob: Blob, fileName: string) {
@@ -71,7 +84,13 @@ export default function PdfButtonImpl({
 
   return (
     <div className="contents">
-      <button type="button" className={className} onClick={onClick} disabled={busy} aria-busy={busy}>
+      <button
+        type="button"
+        className={className}
+        onClick={onClick}
+        disabled={busy}
+        aria-busy={busy}
+      >
         {busy ? (
           <>
             <Spinner /> PDF készül…

@@ -4,7 +4,10 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { assertValidStorageKey, type FileStorage } from "./storage";
 
-const CONTENT_TYPES: Record<string, string> = { ".png": "image/png", ".jpg": "image/jpeg" };
+const CONTENT_TYPES: Record<string, string> = {
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+};
 
 export function createLocalStorage(dir: string): FileStorage {
   const fileOf = (key: string) => {
@@ -20,7 +23,11 @@ export function createLocalStorage(dir: string): FileStorage {
     async get(key) {
       try {
         const bytes = new Uint8Array(await fs.readFile(fileOf(key)));
-        return { bytes, contentType: CONTENT_TYPES[path.extname(key)] ?? "application/octet-stream" };
+        return {
+          bytes,
+          contentType:
+            CONTENT_TYPES[path.extname(key)] ?? "application/octet-stream",
+        };
       } catch (e) {
         if ((e as NodeJS.ErrnoException).code === "ENOENT") return null;
         throw e;
@@ -32,6 +39,12 @@ export function createLocalStorage(dir: string): FileStorage {
   };
 }
 
-export function getStorage(): FileStorage {
-  return createLocalStorage(path.resolve(process.env.UPLOAD_DIR || ".data/uploads"));
+/**
+ * Always available in Node. Typed as nullable because the Worker build swaps in
+ * storage-runtime.workerd.ts, where it is null without an R2 bucket: callers must handle that.
+ */
+export function getStorage(): FileStorage | null {
+  return createLocalStorage(
+    path.resolve(process.env.UPLOAD_DIR || ".data/uploads"),
+  );
 }
