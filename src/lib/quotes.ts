@@ -132,11 +132,10 @@ type Seller = {
   address: string;
   phone: string;
   email: string;
-  logoDataUrl: string | null;
 };
 
-/** Maps a DB quote + its owner to the PDF/customer-page view model. */
-export function toPdfQuote(q: FullQuote, seller: Seller): PdfQuote {
+/** Maps a DB quote + its owner to the PDF view model. `logoDataUrl`: see logoDataUrl() in lib/logo. */
+export function toPdfQuote(q: FullQuote, seller: Seller, logoDataUrl: string | null = null): PdfQuote {
   return {
     number: q.number,
     title: q.title,
@@ -173,7 +172,7 @@ export function toPdfQuote(q: FullQuote, seller: Seller): PdfQuote {
       address: seller.address,
       phone: seller.phone,
       email: seller.email,
-      logoDataUrl: seller.logoDataUrl,
+      logoDataUrl,
     },
   };
 }

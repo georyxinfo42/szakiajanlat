@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { logout } from "@/app/(auth)/actions";
 import { ProfileForm } from "./profile-form";
+import { logoUrl } from "@/lib/logo";
 
 export const metadata: Metadata = { title: "Profil" };
 
@@ -22,7 +23,7 @@ export default async function ProfilePage() {
           vatMode: user.vatMode,
           vatRate: user.vatRate,
           trade: user.trade,
-          logoDataUrl: user.logoDataUrl,
+          logoUrl: logoUrl(user.logoKey),
           email: user.email,
         }}
       />

@@ -8,9 +8,9 @@ import { fieldErrors, str, type FormState } from "@/lib/form";
 import { isValidPhone, normalizeTaxNumber, vatRateFor } from "@/lib/validation";
 import { TRADE_IDS } from "@/lib/trades";
 import { seedCatalogForUser } from "@/lib/catalog";
+import { checkLogoUpload, removeLogo, storeLogo } from "@/lib/logo";
+import { getStorage } from "@/lib/storage-runtime";
 
-const MAX_LOGO_BYTES = 500 * 1024;
-const LOGO_TYPES = ["image/png", "image/jpeg"]; // react-pdf cannot embed WEBP
 
 const schema = z
   .object({
@@ -45,20 +45,17 @@ export async function saveProfile(_prev: FormState, fd: FormData): Promise<FormS
   if (!parsed.success) return { errors: fieldErrors(parsed.error), message: "Kérjük, javítsd a hibás mezőket." };
   const d = parsed.data;
 
-  let logoDataUrl: string | null | undefined = undefined;
-  const logo = fd.get("logo");
-  if (logo instanceof File && logo.size > 0) {
-    if (!LOGO_TYPES.includes(logo.type))
-      return { errors: { logo: "Csak PNG vagy JPG kép tölthető fel." } };
-    if (logo.size > MAX_LOGO_BYTES) return { errors: { logo: "A logó legfeljebb 500 KB lehet." } };
-    const buf = Buffer.from(await logo.arrayBuffer());
-    const isPng = buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
-    const isJpeg = buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
-    if (!(logo.type === "image/png" ? isPng : isJpeg))
-      return { errors: { logo: "A fájl nem érvényes PNG vagy JPG kép." } };
-    logoDataUrl = `data:${logo.type};base64,${buf.toString("base64")}`;
+  // logo: undefined = unchanged, null = removed, string = new storage key
+  let logoKey: string | null | undefined = undefined;
+  const storage = getStorage();
+  const upload = fd.get("logo");
+  if (upload instanceof File && upload.size > 0) {
+    const checked = await checkLogoUpload(upload);
+    if ("error" in checked) return { errors: { logo: checked.error } };
+    logoKey = await storeLogo(storage, user.id, checked.logo);
+  } else if (fd.get("removeLogo") === "1") {
+    logoKey = null;
   }
-  if (fd.get("removeLogo") === "1") logoDataUrl = null;
 
   await db.user.update({
     where: { id: user.id },
@@ -71,9 +68,10 @@ export async function saveProfile(_prev: FormState, fd: FormData): Promise<FormS
       vatMode: d.vatMode,
       vatRate: vatRateFor(d.vatMode, d.vatRate),
       trade: d.trade,
-      ...(logoDataUrl !== undefined ? { logoDataUrl } : {}),
+      ...(logoKey !== undefined ? { logoKey } : {}),
     },
   });
+  if (logoKey !== undefined) await removeLogo(storage, user.logoKey);
   if (d.trade !== user.trade) await seedCatalogForUser(user.id, d.trade);
   revalidatePath("/app", "layout");
   return { ok: true, message: "Profil elmentve." };

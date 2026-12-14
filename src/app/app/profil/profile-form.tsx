@@ -15,14 +15,14 @@ type ProfileUser = {
   vatMode: string;
   vatRate: number;
   trade: string;
-  logoDataUrl: string | null;
+  logoUrl: string | null;
   email: string;
 };
 
 export function ProfileForm({ user }: { user: ProfileUser }) {
   const [state, action] = useActionState(saveProfile, undefined);
   const [vatMode, setVatMode] = useState(user.vatMode);
-  const [preview, setPreview] = useState<string | null>(user.logoDataUrl);
+  const [preview, setPreview] = useState<string | null>(user.logoUrl);
   const [removeLogo, setRemoveLogo] = useState(false);
   const e = state?.errors ?? {};
 
@@ -118,7 +118,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
             }}
           />
         </div>
-        {user.logoDataUrl && (
+        {user.logoUrl && (
           <label className="mt-2 flex items-center gap-2 text-sm">
             <input
               type="checkbox"

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPublicQuote, isExpired } from "@/lib/public-quote";
 import { totalsOf } from "@/lib/quotes";
+import { logoUrl } from "@/lib/logo";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { QuoteItemsList, QuoteTotalsBox, VehicleInfo } from "@/components/quote-document";
 import { DecisionPanel } from "./decision-panel";
@@ -20,6 +21,7 @@ export default async function CustomerQuotePage({ params }: PageProps<"/a/[token
   const seller = q.user;
   const sellerName = seller.companyName || seller.name;
   const totals = totalsOf(q);
+  const logo = logoUrl(seller.logoKey);
   const expired = isExpired(q.validUntil);
   const decided = q.status === "ACCEPTED" || q.status === "REJECTED";
 
@@ -27,9 +29,9 @@ export default async function CustomerQuotePage({ params }: PageProps<"/a/[token
     <main className="mx-auto w-full max-w-2xl flex-1 space-y-4 px-4 py-6">
       <OpenTracker token={token} />
       <header className="card flex items-center gap-4">
-        {seller.logoDataUrl ? (
+        {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={seller.logoDataUrl} alt="" className="h-14 w-14 shrink-0 rounded-lg object-contain" />
+          <img src={logo} alt="" className="h-14 w-14 shrink-0 rounded-lg object-contain" />
         ) : null}
         <div className="min-w-0 flex-1">
           <p className="truncate text-lg font-bold">{sellerName}</p>

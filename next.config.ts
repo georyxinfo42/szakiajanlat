@@ -33,6 +33,7 @@ const nextConfig: NextConfig = {
     resolveAlias: isWorkerBuild
       ? {
           "@/lib/db-runtime": "./src/lib/db-runtime.workerd.ts",
+          "@/lib/storage-runtime": "./src/lib/storage-runtime.workerd.ts",
         }
       : {},
     rules: {

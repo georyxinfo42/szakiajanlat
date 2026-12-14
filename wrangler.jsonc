@@ -31,6 +31,13 @@
       "migrations_dir": "migrations"
     }
   ],
+  "r2_buckets": [
+    {
+      // uploaded logos (src/lib/storage-runtime.workerd.ts); create the bucket before deploying
+      "binding": "UPLOADS",
+      "bucket_name": "szakiajanlat-uploads"
+    }
+  ],
   // logs in the Cloudflare dashboard (Workers → szakiajanlat → Logs)
   "observability": { "enabled": true }
 }

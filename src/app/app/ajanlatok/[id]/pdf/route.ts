@@ -1,5 +1,7 @@
 import { getCurrentUser } from "@/lib/auth";
 import { getOwnQuote, toPdfQuote } from "@/lib/quotes";
+import { logoDataUrl } from "@/lib/logo";
+import { getStorage } from "@/lib/storage-runtime";
 import { pdfFileName, renderQuotePdf } from "@/lib/pdf/quote-pdf";
 
 export async function GET(req: Request, ctx: RouteContext<"/app/ajanlatok/[id]/pdf">) {
@@ -9,7 +11,8 @@ export async function GET(req: Request, ctx: RouteContext<"/app/ajanlatok/[id]/p
   const q = await getOwnQuote(user.id, id);
   if (!q) return new Response("Az ajánlat nem található.", { status: 404 });
 
-  const pdf = await renderQuotePdf(toPdfQuote(q, user));
+  const logo = await logoDataUrl(getStorage(), user.logoKey);
+  const pdf = await renderQuotePdf(toPdfQuote(q, user, logo));
   const download = new URL(req.url).searchParams.has("letoltes");
   return new Response(new Uint8Array(pdf), {
     headers: {
