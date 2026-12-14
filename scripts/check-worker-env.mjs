@@ -6,7 +6,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 // development-only settings that are harmless (and unused) in the Worker
-const ALLOWED = new Set(["DATABASE_URL", "UPLOAD_DIR", "NEXTJS_ENV"]);
+const ALLOWED = new Set(["DATABASE_URL", "NEXTJS_ENV"]);
 
 const file = path.resolve(import.meta.dirname, "../.open-next/cloudflare/next-env.mjs");
 if (!fs.existsSync(file)) {

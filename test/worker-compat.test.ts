@@ -31,7 +31,7 @@ describe("Worker compatibility", () => {
   });
 
   it("the native SQLite driver and node:fs stay in Node-only modules", () => {
-    const nodeOnly = new Set(["src/lib/db-runtime.ts", "src/lib/storage-runtime.ts"]);
+    const nodeOnly = new Set(["src/lib/db-runtime.ts"]);
     const offenders = files.filter((f) => {
       const src = fs.readFileSync(f, "utf8");
       return (
@@ -53,7 +53,7 @@ describe("Worker compatibility", () => {
 
   it("every Node-only runtime module has a Worker counterpart wired in next.config.ts", () => {
     const config = fs.readFileSync("next.config.ts", "utf8");
-    for (const name of ["db-runtime", "storage-runtime"]) {
+    for (const name of ["db-runtime"]) {
       expect(fs.existsSync(`src/lib/${name}.workerd.ts`)).toBe(true);
       expect(config).toContain(`"@/lib/${name}": "./src/lib/${name}.workerd.ts"`);
     }

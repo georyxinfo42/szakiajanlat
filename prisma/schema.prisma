@@ -47,6 +47,7 @@ model User {
   vehicles      Vehicle[]
   quotes        Quote[]
   notifications Notification[]
+  uploads       Upload[]
 }
 
 model Session {
@@ -186,4 +187,17 @@ model Notification {
 
   @@unique([userId, key])
   @@index([userId, readAt])
+}
+
+// Uploaded files (company logos), kept in the database itself: a logo is resized in the browser
+// to max 400 px and under 100 KB, far below D1's 2 MB row limit. Key: logos/<userId>/<random>.png
+model Upload {
+  key         String   @id
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bytes       Bytes
+  contentType String
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
 }

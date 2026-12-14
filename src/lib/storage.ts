@@ -1,6 +1,5 @@
-// File storage for user uploads (logos). Get it with getStorage() from "@/lib/storage-runtime":
-//   Node (dev, tests): local folder, see storage-runtime.ts
-//   Cloudflare Worker: R2 bucket, see storage-runtime.workerd.ts (swapped in by next.config.ts)
+// File storage for user uploads (logos): the Upload table of the database (SQLite in development,
+// D1 on Cloudflare), so the app needs no separate file store such as R2.
 export type StoredFile = { bytes: Uint8Array; contentType: string };
 
 export interface FileStorage {
@@ -22,5 +21,12 @@ export function isValidStorageKey(key: string): boolean {
 }
 
 export function assertValidStorageKey(key: string): void {
-  if (!isValidStorageKey(key)) throw new Error(`invalid storage key: ${JSON.stringify(key)}`);
+  if (!isValidStorageKey(key))
+    throw new Error(`invalid storage key: ${JSON.stringify(key)}`);
+}
+
+/** Key -> owning user: logos/<userId>/<file> */
+export function storageKeyOwner(key: string): string {
+  assertValidStorageKey(key);
+  return key.split("/")[1];
 }

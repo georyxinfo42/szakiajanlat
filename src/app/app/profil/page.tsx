@@ -3,8 +3,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { logout } from "@/app/(auth)/actions";
 import { ProfileForm } from "./profile-form";
-import { shownLogoUrl } from "@/lib/logo-runtime";
-import { getStorage } from "@/lib/storage-runtime";
+import { logoUrl } from "@/lib/logo";
 
 export const metadata: Metadata = { title: "Profil" };
 
@@ -26,10 +25,9 @@ export default async function ProfilePage() {
           vatMode: user.vatMode,
           vatRate: user.vatRate,
           trade: user.trade,
-          logoUrl: shownLogoUrl(user.logoKey),
+          logoUrl: logoUrl(user.logoKey),
           email: user.email,
         }}
-        logoUploadEnabled={getStorage() !== null}
       />
       <div className="grid gap-3 sm:grid-cols-2">
         <Link href="/app/elofizetes" className="btn-secondary">

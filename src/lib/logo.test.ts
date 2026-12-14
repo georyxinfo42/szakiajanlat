@@ -1,26 +1,27 @@
-import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
-import { createLocalStorage } from "./storage-runtime";
-import { isValidStorageKey, type FileStorage, type StoredFile } from "./storage";
-import { checkLogoUpload, logoKeyFromParams, logoUrl, removeLogo, storeLogo } from "./logo";
+import { describe, expect, it } from "vitest";
+import { db } from "./db";
+import { dbStorage } from "./storage-db";
+import {
+  isValidStorageKey,
+  type FileStorage,
+  type StoredFile,
+} from "./storage";
+import {
+  checkLogoUpload,
+  logoKeyFromParams,
+  logoUrl,
+  removeLogo,
+  storeLogo,
+} from "./logo";
 
-const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3]);
+const PNG = new Uint8Array([
+  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3,
+]);
 const JPG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
-const file = (bytes: Uint8Array, type: string, name = "logo") => new File([bytes as BlobPart], name, { type });
+const file = (bytes: Uint8Array, type: string, name = "logo") =>
+  new File([bytes as BlobPart], name, { type });
 
-const dirs: string[] = [];
-function tmpStorage() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "szaki-storage-"));
-  dirs.push(dir);
-  return { dir, storage: createLocalStorage(dir) };
-}
-afterEach(() => {
-  for (const d of dirs.splice(0)) fs.rmSync(d, { recursive: true, force: true });
-});
-
-/** In-memory FileStorage, the same contract the R2 implementation fulfils. */
+/** In-memory FileStorage, the same contract the database implementation fulfils. */
 function memoryStorage(): FileStorage & { files: Map<string, StoredFile> } {
   const files = new Map<string, StoredFile>();
   return {
@@ -54,46 +55,93 @@ describe("storage keys", () => {
   });
 });
 
-describe("local file storage", () => {
+describe("database file storage (Upload table)", () => {
   it("stores, reads back with content type, deletes; missing keys are null", async () => {
-    const { dir, storage } = tmpStorage();
-    const key = "logos/user1/0123456789abcdef.png";
-    await storage.put(key, PNG, "image/png");
-    expect(fs.existsSync(path.join(dir, "logos", "user1", "0123456789abcdef.png"))).toBe(true);
-    const got = await storage.get(key);
+    const user = await db.user.create({
+      data: {
+        email: `logo${Date.now()}@t.hu`,
+        passwordHash: "x",
+        trialEndsAt: new Date(),
+      },
+    });
+    const key = `logos/${user.id}/0123456789abcdef.png`;
+    await dbStorage.put(key, PNG, "image/png");
+    const got = await dbStorage.get(key);
     expect(got?.contentType).toBe("image/png");
     expect(Array.from(got!.bytes)).toEqual(Array.from(PNG));
-    await storage.delete(key);
-    expect(await storage.get(key)).toBeNull();
-    await storage.delete(key); // no error when already gone
+    await dbStorage.delete(key);
+    expect(await dbStorage.get(key)).toBeNull();
+    await dbStorage.delete(key); // no error when already gone
+  });
+
+  it("a user's logos are deleted with the user", async () => {
+    const user = await db.user.create({
+      data: {
+        email: `logo2${Date.now()}@t.hu`,
+        passwordHash: "x",
+        trialEndsAt: new Date(),
+      },
+    });
+    const key = `logos/${user.id}/abcdef0123456789.jpg`;
+    await dbStorage.put(key, JPG, "image/jpeg");
+    await db.user.delete({ where: { id: user.id } });
+    expect(await dbStorage.get(key)).toBeNull();
   });
 
   it("refuses invalid keys", async () => {
-    const { storage } = tmpStorage();
-    await expect(storage.put("logos/../x.png", PNG, "image/png")).rejects.toThrow(/invalid storage key/);
-    await expect(storage.get("../../secret.png")).rejects.toThrow(/invalid storage key/);
+    await expect(
+      dbStorage.put("logos/../x.png", PNG, "image/png"),
+    ).rejects.toThrow(/invalid storage key/);
+    await expect(dbStorage.get("../../secret.png")).rejects.toThrow(
+      /invalid storage key/,
+    );
   });
 });
 
 describe("logo upload", () => {
   it("accepts real PNG and JPG", async () => {
-    expect(await checkLogoUpload(file(PNG, "image/png"))).toHaveProperty("logo.contentType", "image/png");
-    expect(await checkLogoUpload(file(JPG, "image/jpeg"))).toHaveProperty("logo.contentType", "image/jpeg");
+    expect(await checkLogoUpload(file(PNG, "image/png"))).toHaveProperty(
+      "logo.contentType",
+      "image/png",
+    );
+    expect(await checkLogoUpload(file(JPG, "image/jpeg"))).toHaveProperty(
+      "logo.contentType",
+      "image/jpeg",
+    );
   });
 
   it("rejects other types, oversize files and mismatched signatures", async () => {
-    expect(await checkLogoUpload(file(PNG, "image/webp"))).toEqual({ error: "Csak PNG vagy JPG kép tölthető fel." });
-    expect(await checkLogoUpload(file(new Uint8Array(500 * 1024 + 1), "image/png"))).toEqual({
-      error: "A logó legfeljebb 500 KB lehet.",
+    expect(await checkLogoUpload(file(PNG, "image/webp"))).toEqual({
+      error: "Csak PNG, JPG vagy WebP kép tölthető fel.",
     });
-    expect(await checkLogoUpload(file(JPG, "image/png"))).toEqual({ error: "A fájl nem érvényes PNG vagy JPG kép." });
-    expect(await checkLogoUpload(file(new TextEncoder().encode("<svg>"), "image/jpeg"))).toHaveProperty("error");
+    expect(
+      await checkLogoUpload(
+        file(new TextEncoder().encode("<svg/>"), "image/svg+xml"),
+      ),
+    ).toHaveProperty("error");
+    expect(
+      await checkLogoUpload(file(new Uint8Array(100 * 1024 + 1), "image/png")),
+    ).toHaveProperty("error", expect.stringMatching(/legfeljebb 100 KB/));
+    expect(await checkLogoUpload(file(JPG, "image/png"))).toEqual({
+      error: "A fájl nem érvényes PNG vagy JPG kép.",
+    });
+    expect(
+      await checkLogoUpload(
+        file(new TextEncoder().encode("<svg>"), "image/jpeg"),
+      ),
+    ).toHaveProperty("error");
   });
 
   it("stores under a fresh random key per upload, maps to a public URL and back", async () => {
     const storage = memoryStorage();
-    const a = await storeLogo(storage, "user1", { bytes: PNG, contentType: "image/png" });
-    const b = await storeLogo(storage, "user1", { bytes: JPG, contentType: "image/jpeg" });
+    const a = await storeLogo(storage, "user1", {
+      bytes: PNG,
+      contentType: "image/png",
+    });
+    const b = await storeLogo(storage, "user1", {
+      bytes: JPG,
+      contentType: "image/jpeg",
+    });
     expect(a).toMatch(/^logos\/user1\/[A-Za-z0-9_-]+\.png$/);
     expect(b).toMatch(/\.jpg$/);
     expect(a).not.toBe(b);
@@ -107,11 +155,17 @@ describe("logo upload", () => {
 
   it("removeLogo deletes, ignores empty keys and never throws", async () => {
     const storage = memoryStorage();
-    const key = await storeLogo(storage, "user1", { bytes: PNG, contentType: "image/png" });
+    const key = await storeLogo(storage, "user1", {
+      bytes: PNG,
+      contentType: "image/png",
+    });
     await removeLogo(storage, null);
     await removeLogo(storage, key);
     expect(storage.files.size).toBe(0);
-    const failing = { ...memoryStorage(), delete: async () => Promise.reject(new Error("R2 down")) };
+    const failing = {
+      ...memoryStorage(),
+      delete: async () => Promise.reject(new Error("database down")),
+    };
     await expect(removeLogo(failing, key)).resolves.toBeUndefined();
   });
 });

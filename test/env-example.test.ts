@@ -39,7 +39,7 @@ describe(".env.example", () => {
   const doc = documented(".env.example");
 
   it("lists every variable the app reads, each with a Hungarian comment", () => {
-    expect(used.size).toBeGreaterThan(3);
+    expect(used.size).toBeGreaterThanOrEqual(3);
     for (const k of used) {
       expect(doc.has(k), `${k} hiányzik a .env.example-ből`).toBe(true);
       expect(doc.get(k)!.length, `${k}: nincs megjegyzés`).toBeGreaterThan(20);

@@ -9,16 +9,24 @@ export function SubmitButton({
   className = "btn-primary w-full",
   name,
   value,
+  disabled = false,
 }: {
   children: ReactNode;
   pendingText?: string;
   className?: string;
   name?: string;
   value?: string;
+  disabled?: boolean;
 }) {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" className={className} disabled={pending} name={name} value={value}>
+    <button
+      type="submit"
+      className={className}
+      disabled={pending || disabled}
+      name={name}
+      value={value}
+    >
       {pending ? (
         <>
           <Spinner /> {pendingText}
@@ -32,9 +40,26 @@ export function SubmitButton({
 
 export function Spinner({ className = "h-5 w-5" }: { className?: string }) {
   return (
-    <svg className={`animate-spin ${className}`} viewBox="0 0 24 24" fill="none" aria-hidden>
-      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" className="opacity-25" />
-      <path d="M4 12a8 8 0 018-8" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+    <svg
+      className={`animate-spin ${className}`}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden
+    >
+      <circle
+        cx="12"
+        cy="12"
+        r="10"
+        stroke="currentColor"
+        strokeWidth="4"
+        className="opacity-25"
+      />
+      <path
+        d="M4 12a8 8 0 018-8"
+        stroke="currentColor"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -93,7 +118,11 @@ export function ConfirmForm({
   );
 }
 
-export function FormMessage({ state }: { state?: { ok?: boolean; message?: string } }) {
+export function FormMessage({
+  state,
+}: {
+  state?: { ok?: boolean; message?: string };
+}) {
   if (!state?.message) return null;
   return (
     <div

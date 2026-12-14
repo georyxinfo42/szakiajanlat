@@ -39,7 +39,7 @@ const baseConfig: NextConfig = {
     ? { "**": ["node_modules/**/*.wasm", "node_modules/next/dist/compiled/@vercel/og/**"] }
     : {},
   experimental: {
-    // logo uploads (max 500 KB) go through a Server Action
+    // logo uploads (resized in the browser to < 100 KB) go through a Server Action
     serverActions: { bodySizeLimit: "2mb" },
   },
   turbopack: {
@@ -47,7 +47,6 @@ const baseConfig: NextConfig = {
     resolveAlias: isWorkerBuild
       ? {
           "@/lib/db-runtime": "./src/lib/db-runtime.workerd.ts",
-          "@/lib/storage-runtime": "./src/lib/storage-runtime.workerd.ts",
         }
       : {},
     rules: {

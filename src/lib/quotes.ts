@@ -4,7 +4,7 @@ import { randomToken } from "./tokens";
 import { formatQuoteNumber } from "./quote-number";
 import { quoteTotals } from "./calc";
 import type { PdfQuote } from "./pdf/quote-pdf";
-import { shownLogoUrl } from "./logo-runtime";
+import { logoUrl } from "./logo";
 
 /** Next sequence number for the user's quotes in the given year. */
 async function nextSeq(userId: string, year: number): Promise<number> {
@@ -200,7 +200,7 @@ export function toPdfQuote(q: FullQuote, seller: Seller): PdfQuote {
       address: seller.address,
       phone: seller.phone,
       email: seller.email,
-      logoUrl: shownLogoUrl(seller.logoKey),
+      logoUrl: logoUrl(seller.logoKey),
     },
   };
 }

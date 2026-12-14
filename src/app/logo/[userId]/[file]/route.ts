@@ -1,5 +1,5 @@
 import { logoKeyFromParams } from "@/lib/logo";
-import { getStorage } from "@/lib/storage-runtime";
+import { getStorage } from "@/lib/storage-db";
 
 // Public: logos are shown on the customer's quote page. The file name is random and changes on
 // every upload, so the response can be cached for good.
@@ -10,7 +10,7 @@ export async function GET(
   const { userId, file } = await ctx.params;
   const key = logoKeyFromParams(userId, file);
   if (!key) return new Response("Nem található.", { status: 404 });
-  const stored = await getStorage()?.get(key);
+  const stored = await getStorage().get(key);
   if (!stored) return new Response("Nem található.", { status: 404 });
   return new Response(stored.bytes as BodyInit, {
     headers: {

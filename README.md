@@ -46,7 +46,7 @@ A seed újrafuttatása visszaállítja a demó fiókokat (más felhasználók ad
 
 ## Élesítés (Cloudflare Workers)
 
-Nyilvános béta: Cloudflare Workers (OpenNext), D1 adatbázis, R2 tárhely a logóknak.
+Nyilvános béta: Cloudflare Workers (OpenNext), D1 adatbázis (a logók is ebben vannak).
 Lépésről lépésre, programozói tudás nélkül: **[DEPLOY.md](DEPLOY.md)**.
 Kompatibilitás, méret és a fizetős csomag (Workers Paid, 5 USD/hó) indoklása: `PROGRESS.md`.
 
@@ -55,7 +55,7 @@ Kompatibilitás, méret és a fizetős csomag (Workers Paid, 5 USD/hó) indoklá
 - `ANTHROPIC_API_KEY` – opcionális; ha be van állítva, a diktált szöveget a Claude API értelmezi, különben a beépített szabályalapú magyar értelmező.
 - `APP_URL` – a nyilvános alap-URL az ügyfél-linkekhez.
 - `SESSION_SECRET` – élesben kötelező (min. 32 karakter, `npm run secret`); fejlesztésben nem kell.
-- `UPLOAD_DIR` – helyi logó-tárhely (alapértelmezés: `.data/uploads`); élesben R2.
+- A logók az adatbázisban vannak (`Upload` tábla), külön fájltárhely (R2) nem kell.
 
 Minden változó magyarázattal: `.env.example` (fejlesztés) és `.dev.vars.example` (Worker-előnézet).
 Élesben a titkokat a Cloudflare felületén kell beállítani, nem fájlban.

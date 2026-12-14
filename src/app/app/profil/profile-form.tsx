@@ -6,7 +6,7 @@ import { saveProfile } from "./actions";
 import { Field, FormMessage, SubmitButton } from "@/components/ui";
 import { TRADES } from "@/lib/trades";
 import { VAT_MODES } from "@/lib/validation";
-import { LOGO_UPLOAD_SOON } from "@/lib/logo-text";
+import { ACCEPTED_LOGO_TYPES, resizeLogo } from "@/lib/logo-resize";
 
 type ProfileUser = {
   name: string;
@@ -21,18 +21,14 @@ type ProfileUser = {
   email: string;
 };
 
-export function ProfileForm({
-  user,
-  logoUploadEnabled = true,
-}: {
-  user: ProfileUser;
-  logoUploadEnabled?: boolean;
-}) {
+export function ProfileForm({ user }: { user: ProfileUser }) {
   const [state, action] = useActionState(saveProfile, undefined);
   const keepValues = useKeepFormValues(state);
   const [vatMode, setVatMode] = useState(user.vatMode);
   const [preview, setPreview] = useState<string | null>(user.logoUrl);
   const [removeLogo, setRemoveLogo] = useState(false);
+  const [logoError, setLogoError] = useState<string | null>(null);
+  const [resizing, setResizing] = useState(false);
   const e = state?.errors ?? {};
 
   return (
@@ -159,65 +155,75 @@ export function ProfileForm({
         )}
       </fieldset>
 
-      {!logoUploadEnabled ? (
-        <div>
-          <p className="label">Logó</p>
-          <p className="mt-1 rounded-xl bg-slate-100 px-4 py-3 text-sm text-ink-700">
-            {LOGO_UPLOAD_SOON}
-          </p>
-        </div>
-      ) : (
-        <Field
-          label="Logó"
-          name="logo"
-          error={e.logo}
-          hint="PNG vagy JPG, max. 500 KB."
-        >
-          <div className="flex items-center gap-4">
-            {preview && !removeLogo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={preview}
-                alt="Logó előnézet"
-                className="h-16 w-16 rounded-lg border border-slate-200 object-contain"
-              />
-            ) : (
-              <div className="flex h-16 w-16 items-center justify-center rounded-lg border border-dashed border-slate-300 text-xs text-ink-500">
-                nincs
-              </div>
-            )}
-            <input
-              id="logo"
-              name="logo"
-              type="file"
-              accept="image/png,image/jpeg"
-              className="block w-full text-sm file:mr-3 file:min-h-11 file:rounded-lg file:border-0 file:bg-slate-100 file:px-4 file:font-semibold"
-              onChange={(ev) => {
-                const f = ev.target.files?.[0];
-                if (f) {
-                  setRemoveLogo(false);
-                  setPreview(URL.createObjectURL(f));
-                }
-              }}
+      <Field
+        label="Logó"
+        name="logo"
+        error={logoError ?? e.logo}
+        hint="PNG, JPG vagy WebP. Feltöltés előtt automatikusan kicsinyítjük."
+      >
+        <div className="flex items-center gap-4">
+          {preview && !removeLogo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={preview}
+              alt="Logó előnézet"
+              className="h-16 w-16 rounded-lg border border-slate-200 object-contain"
             />
-          </div>
-          {user.logoUrl && (
-            <label className="mt-2 flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                name="removeLogo"
-                value="1"
-                checked={removeLogo}
-                onChange={(ev) => setRemoveLogo(ev.target.checked)}
-                className="h-5 w-5"
-              />
-              Logó törlése
-            </label>
+          ) : (
+            <div className="flex h-16 w-16 items-center justify-center rounded-lg border border-dashed border-slate-300 text-xs text-ink-500">
+              nincs
+            </div>
           )}
-        </Field>
-      )}
+          <input
+            id="logo"
+            name="logo"
+            type="file"
+            accept={ACCEPTED_LOGO_TYPES.join(",")}
+            className="block w-full text-sm file:mr-3 file:min-h-11 file:rounded-lg file:border-0 file:bg-slate-100 file:px-4 file:font-semibold"
+            onChange={async (ev) => {
+              const input = ev.currentTarget;
+              const f = input.files?.[0];
+              setLogoError(null);
+              if (!f) return;
+              // never send the original: the input stays empty until the small version is ready
+              input.value = "";
+              setResizing(true);
+              const res = await resizeLogo(f);
+              setResizing(false);
+              if ("error" in res) {
+                setLogoError(res.error);
+                return;
+              }
+              // send the small version instead of the original
+              const dt = new DataTransfer();
+              dt.items.add(res.file);
+              input.files = dt.files;
+              setRemoveLogo(false);
+              setPreview(URL.createObjectURL(res.file));
+            }}
+          />
+        </div>
+        {resizing && (
+          <p className="mt-1 text-sm text-ink-600" role="status">
+            Kép kicsinyítése…
+          </p>
+        )}
+        {user.logoUrl && (
+          <label className="mt-2 flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              name="removeLogo"
+              value="1"
+              checked={removeLogo}
+              onChange={(ev) => setRemoveLogo(ev.target.checked)}
+              className="h-5 w-5"
+            />
+            Logó törlése
+          </label>
+        )}
+      </Field>
 
-      <SubmitButton>Mentés</SubmitButton>
+      <SubmitButton disabled={resizing}>Mentés</SubmitButton>
     </form>
   );
 }

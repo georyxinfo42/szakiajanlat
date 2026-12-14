@@ -9,8 +9,7 @@ import { isValidPhone, normalizeTaxNumber, vatRateFor } from "@/lib/validation";
 import { TRADE_IDS } from "@/lib/trades";
 import { seedCatalogForUser } from "@/lib/catalog";
 import { checkLogoUpload, removeLogo, storeLogo } from "@/lib/logo";
-import { LOGO_UPLOAD_SOON } from "@/lib/logo-text";
-import { getStorage } from "@/lib/storage-runtime";
+import { getStorage } from "@/lib/storage-db";
 
 const schema = z
   .object({
@@ -68,7 +67,6 @@ export async function saveProfile(
   const storage = getStorage();
   const upload = fd.get("logo");
   if (upload instanceof File && upload.size > 0) {
-    if (!storage) return { errors: { logo: LOGO_UPLOAD_SOON } };
     const checked = await checkLogoUpload(upload);
     if ("error" in checked) return { errors: { logo: checked.error } };
     logoKey = await storeLogo(storage, user.id, checked.logo);
@@ -90,7 +88,7 @@ export async function saveProfile(
       ...(logoKey !== undefined ? { logoKey } : {}),
     },
   });
-  if (logoKey !== undefined && storage) await removeLogo(storage, user.logoKey);
+  if (logoKey !== undefined) await removeLogo(storage, user.logoKey);
   if (d.trade !== user.trade) await seedCatalogForUser(user.id, d.trade);
   revalidatePath("/app", "layout");
   return { ok: true, message: "Profil elmentve." };

@@ -33,10 +33,7 @@
       "migrations_dir": "migrations"
     }
   ],
-  // Logo uploads (R2) are off for the beta: without an UPLOADS binding the profile shows
-  // "Logó feltöltés hamarosan" (src/lib/storage-runtime.workerd.ts). To switch them on, enable R2,
-  // create the bucket (`npx wrangler r2 bucket create szakiajanlat-uploads`) and add:
-  //   "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "szakiajanlat-uploads" }],
+  // No R2: company logos are stored in D1 (Upload table, src/lib/storage-db.ts).
   // Secrets (SESSION_SECRET, ANTHROPIC_API_KEY) and APP_URL are set in the Cloudflare dashboard or
   // with `wrangler secret put` – never here. keep_vars: a deploy must not wipe what was set there.
   "keep_vars": true,

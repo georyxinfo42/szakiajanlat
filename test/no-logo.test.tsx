@@ -1,14 +1,9 @@
-// Without file storage (beta Worker, no R2) quotes and PDFs must work and show the company name.
+// Without an uploaded logo, quotes and PDFs must work and show the company name in its place.
 import path from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { isValidElement } from "react";
 import { renderToBuffer, Text } from "@react-pdf/renderer";
 
-const storage = vi.hoisted(() => ({ value: null as object | null }));
-vi.mock("server-only", () => ({}));
-vi.mock("@/lib/storage-runtime", () => ({ getStorage: () => storage.value }));
-
-import { shownLogoUrl } from "@/lib/logo-runtime";
 import {
   PDF_FONT_FILES,
   QuotePdf,
@@ -16,17 +11,7 @@ import {
   type PdfQuote,
 } from "@/lib/pdf/quote-pdf";
 
-const KEY = "logos/cmabc123/AbCdEfGh12.png";
-
-describe("no file storage", () => {
-  it("hands out no logo URL, so nothing points at a missing file", () => {
-    storage.value = null;
-    expect(shownLogoUrl(KEY)).toBeNull();
-    storage.value = {};
-    expect(shownLogoUrl(KEY)).toBe("/logo/cmabc123/AbCdEfGh12.png");
-    expect(shownLogoUrl(null)).toBeNull();
-  });
-
+describe("no logo", () => {
   it("the PDF renders without a logo and shows the company name in its place", async () => {
     const dir = path.join(process.cwd(), "public", "fonts");
     registerPdfFonts({

@@ -5,7 +5,7 @@ import { getPublicQuote, isExpired } from "@/lib/public-quote";
 import { toPdfQuote, totalsOf } from "@/lib/quotes";
 import { pdfFileName } from "@/lib/pdf/file-name";
 import { PdfButton } from "@/components/pdf-button";
-import { shownLogoUrl } from "@/lib/logo-runtime";
+import { logoUrl } from "@/lib/logo";
 import { formatDate, formatDateTime } from "@/lib/format";
 import {
   QuoteItemsList,
@@ -30,7 +30,7 @@ export default async function CustomerQuotePage({
   const seller = q.user;
   const sellerName = seller.companyName || seller.name;
   const totals = totalsOf(q);
-  const logo = shownLogoUrl(seller.logoKey);
+  const logo = logoUrl(seller.logoKey);
   const expired = isExpired(q.validUntil);
   const decided = q.status === "ACCEPTED" || q.status === "REJECTED";
 
@@ -42,7 +42,7 @@ export default async function CustomerQuotePage({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={logo}
-            alt=""
+            alt={`${sellerName} logója`}
             className="h-14 w-14 shrink-0 rounded-lg object-contain"
           />
         ) : null}
