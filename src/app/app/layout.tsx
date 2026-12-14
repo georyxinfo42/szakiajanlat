@@ -15,7 +15,7 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
   const sub = subscriptionState(user);
   const subBanner =
     sub.status === "EXPIRED"
-      ? "Lejárt az előfizetésed – új ajánlathoz fizess elő."
+      ? "Lejárt az előfizetésed. Új ajánlathoz fizess elő."
       : sub.status === "TRIAL" && sub.daysLeft <= 3
         ? `Még ${sub.daysLeft} nap van a próbaidőből.`
         : null;

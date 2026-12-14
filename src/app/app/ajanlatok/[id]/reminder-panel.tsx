@@ -40,7 +40,7 @@ export function ReminderPanel({
   return (
     <section className="card space-y-3 border-amber-300 bg-amber-50" aria-labelledby="rem-h">
       <h2 id="rem-h" className="text-lg font-semibold text-amber-900">
-        {daysWaiting} napja nincs válasz – küldj emlékeztetőt!
+        {daysWaiting} napja nincs válasz, küldj emlékeztetőt!
       </h2>
       <p className="text-sm text-amber-900">„{message}”</p>
       <div className="grid grid-cols-2 gap-2">

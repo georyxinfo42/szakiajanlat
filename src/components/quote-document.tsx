@@ -40,7 +40,7 @@ export function QuoteTotalsBox({ totals, vatMode }: { totals: QuoteTotals; vatMo
       {totals.discount > 0 &&
         row(`Kedvezmény (${String(totals.discountPercent).replace(".", ",")}%)`, `−${formatHuf(totals.discount)}`)}
       {row("Nettó összesen", formatHuf(totals.net))}
-      {row(vatLabel(vatMode, totals.vatRate), vatMode === "AAM" ? "–" : formatHuf(totals.vat))}
+      {row(vatLabel(vatMode, totals.vatRate), vatMode === "AAM" ? "nincs" : formatHuf(totals.vat))}
       <div className="mt-2 flex items-baseline justify-between border-t border-slate-200 pt-2">
         <span className="text-lg font-semibold">Fizetendő</span>
         <span className="text-2xl font-extrabold text-brand-700">{formatHuf(totals.gross)}</span>

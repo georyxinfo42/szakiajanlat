@@ -196,7 +196,7 @@ export function DictationPanel({ onAccept }: { onAccept: (items: SuggestedItem[]
 
       {suggestions && suggestions.length > 0 && (
         <div className="space-y-2">
-          <p className="text-base font-semibold">Javasolt tételek – ellenőrizd, és add hozzá:</p>
+          <p className="text-base font-semibold">Javasolt tételek. Ellenőrizd, és add hozzá őket:</p>
           <ul className="space-y-2">
             {suggestions.map((s) => (
               <li
@@ -220,7 +220,7 @@ export function DictationPanel({ onAccept }: { onAccept: (items: SuggestedItem[]
                   </button>
                   <div className="min-w-0 flex-1">
                     <p className="text-base font-semibold">{s.name}</p>
-                    {!s.catalogItemId && <p className="text-sm text-amber-700">Nincs az árlistádban – add meg az árat.</p>}
+                    {!s.catalogItemId && <p className="text-sm text-amber-700">Nincs az árlistádban, add meg az árat.</p>}
                     <p className="truncate text-sm text-ink-500">„{s.sourceText}”</p>
                     <div className="mt-2 flex items-center gap-2">
                       <label className="sr-only" htmlFor={`${s.key}-q`}>

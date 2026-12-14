@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "SzakiAjánlat – Árajánlat percek alatt",
+    default: "SzakiAjánlat: árajánlat percek alatt",
     template: "%s | SzakiAjánlat",
   },
   description:

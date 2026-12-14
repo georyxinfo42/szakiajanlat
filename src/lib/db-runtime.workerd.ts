@@ -15,7 +15,7 @@ export function getDb(): PrismaClient {
   const { env, ctx } = getCloudflareContext();
   let client = perRequest.get(ctx);
   if (!client) {
-    if (!env.DB) throw new Error("A DB (D1) binding hiányzik – lásd wrangler.jsonc és DEPLOY.md.");
+    if (!env.DB) throw new Error("A DB (D1) binding hiányzik. Lásd wrangler.jsonc és DEPLOY.md.");
     // Both clients are generated from the same schema and have the same API;
     // only how they load the query compiler differs.
     client = new WorkerdPrismaClient({ adapter: new PrismaD1(env.DB) }) as unknown as PrismaClient;

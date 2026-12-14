@@ -207,7 +207,7 @@ export function QuoteBuilder({
               value={state.customerId}
               onChange={(e) => set("customerId", e.target.value)}
             >
-              <option value="">– válassz ügyfelet –</option>
+              <option value="">Válassz ügyfelet…</option>
               {customers.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
@@ -242,7 +242,7 @@ export function QuoteBuilder({
                 Jármű
               </label>
               <select id="vehicle" className="input" value={state.vehicleId} onChange={(e) => onVehicleChange(e.target.value)}>
-                <option value="">– nincs –</option>
+                <option value="">Nincs</option>
                 {vehicles.map((v) => (
                   <option key={v.id} value={v.id}>
                     {v.label}
@@ -453,7 +453,7 @@ export function QuoteBuilder({
         <Row label="Munkadíj" value={formatHuf(totals.laborTotal)} />
         {totals.discount > 0 && <Row label={`Kedvezmény (${totals.discountPercent}%)`} value={`−${formatHuf(totals.discount)}`} />}
         <Row label="Nettó összesen" value={formatHuf(totals.net)} />
-        <Row label={vatLabel(vat.mode, vat.rate)} value={vat.mode === "AAM" ? "–" : formatHuf(totals.vat)} />
+        <Row label={vatLabel(vat.mode, vat.rate)} value={vat.mode === "AAM" ? "nincs" : formatHuf(totals.vat)} />
         <div className="mt-2 flex items-baseline justify-between border-t border-slate-200 pt-2">
           <span className="text-lg font-semibold">Fizetendő</span>
           <span className="text-2xl font-extrabold text-brand-700">{formatHuf(totals.gross)}</span>

@@ -29,7 +29,7 @@ const payloadSchema = z.object({
   customerId: z.string().max(64).nullable(),
   vehicleId: z.string().max(64).nullable(),
   odometerKm: z.number().int().min(0).max(3_000_000).nullable(),
-  discountPercent: z.number().min(0, "0–100%").max(100, "0–100%"),
+  discountPercent: z.number().min(0, "0 és 100% között.").max(100, "0 és 100% között."),
   validUntil: z.string().max(10), // yyyy-mm-dd or ""
   notes: z.string().max(5000),
   items: z.array(itemSchema).min(1, "Adj hozzá legalább egy tételt.").max(200),

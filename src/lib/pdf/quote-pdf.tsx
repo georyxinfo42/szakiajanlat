@@ -267,7 +267,7 @@ export function QuotePdf({ q }: { q: PdfQuote }) {
                 {q.customer.email ? <Text>{q.customer.email}</Text> : null}
               </>
             ) : (
-              <Text style={s.muted}>–</Text>
+              <Text style={s.muted}>Nincs megadva</Text>
             )}
           </View>
           {q.vehicle ? (
@@ -310,10 +310,10 @@ export function QuotePdf({ q }: { q: PdfQuote }) {
             <Text style={s.cQty}>{formatQty(it.quantity)}</Text>
             <Text style={s.cUnit}>{it.unit}</Text>
             <Text style={s.cMat}>
-              {it.materialUnitPrice ? formatHuf(it.materialUnitPrice) : "–"}
+              {it.materialUnitPrice ? formatHuf(it.materialUnitPrice) : "-"}
             </Text>
             <Text style={s.cLab}>
-              {it.laborUnitPrice ? formatHuf(it.laborUnitPrice) : "–"}
+              {it.laborUnitPrice ? formatHuf(it.laborUnitPrice) : "-"}
             </Text>
             <Text style={s.cTot}>{formatHuf(lineTotals(it).total)}</Text>
           </View>
@@ -344,7 +344,7 @@ export function QuotePdf({ q }: { q: PdfQuote }) {
             <Text>
               {q.vatMode === "AAM" ? "ÁFA" : vatLabel(q.vatMode, vatRate)}
             </Text>
-            <Text>{q.vatMode === "AAM" ? "–" : formatHuf(t.vat)}</Text>
+            <Text>{q.vatMode === "AAM" ? "nincs" : formatHuf(t.vat)}</Text>
           </View>
           <View style={s.grand}>
             <Text style={s.grandText}>Fizetendő</Text>
@@ -352,7 +352,7 @@ export function QuotePdf({ q }: { q: PdfQuote }) {
           </View>
           {q.vatMode === "AAM" ? (
             <Text style={[s.muted, { marginTop: 4, fontSize: 8 }]}>
-              Alanyi adómentes – az ár ÁFÁ-t nem tartalmaz.
+              Alanyi adómentes, az ár ÁFÁ-t nem tartalmaz.
             </Text>
           ) : null}
         </View>

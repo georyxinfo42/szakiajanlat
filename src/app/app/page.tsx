@@ -116,7 +116,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
           <Stat label="Elfogadott" value={String(stats.accepted)} />
           <Stat
             label="Elfogadási arány"
-            value={stats.acceptanceRate == null ? "–" : `${stats.acceptanceRate}%`}
+            value={stats.acceptanceRate == null ? "Még nincs" : `${stats.acceptanceRate}%`}
             hint={stats.pending ? `${stats.pending} válaszra vár` : undefined}
           />
           <Stat label="Elfogadott érték" value={formatHuf(stats.acceptedValue)} accent />
@@ -155,7 +155,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
       ) : (
         <section className="card space-y-2 text-center">
           <p className="text-lg font-semibold">Még nincs ajánlatod.</p>
-          <p className="text-ink-700">Kezdd az elsővel – diktáld be a munkát, és 2 perc alatt kész.</p>
+          <p className="text-ink-700">Kezdd az elsővel: diktáld be a munkát, és pár perc alatt kész.</p>
         </section>
       )}
 

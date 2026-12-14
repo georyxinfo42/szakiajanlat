@@ -23,7 +23,7 @@ class TestPaymentProvider implements PaymentProvider {
   readonly name = "Teszt fizetés";
   readonly isTest = true;
   async createCheckout(args: { userId: string; amountHuf: number; returnUrl: string }) {
-    console.log(`[payments:test] ${args.amountHuf} Ft – előfizetés aktiválva (teszt, nincs valódi terhelés)`);
+    console.log(`[payments:test] ${args.amountHuf} Ft: előfizetés aktiválva (teszt, nincs valódi terhelés)`);
     await activateSubscription(args.userId);
     return { redirectUrl: args.returnUrl };
   }

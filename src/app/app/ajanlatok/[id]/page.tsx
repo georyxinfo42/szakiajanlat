@@ -123,7 +123,7 @@ export default async function QuotePage({
       <SendPanel
         quoteId={q.id}
         link={link}
-        subject={`Árajánlat ${q.number}${q.title ? ` – ${q.title}` : ""}`}
+        subject={`Árajánlat ${q.number}${q.title ? `: ${q.title}` : ""}`}
         message={quoteShareMessage({
           customerName: q.customer?.name,
           title: q.title,

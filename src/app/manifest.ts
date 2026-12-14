@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "SzakiAjánlat – Árajánlat percek alatt",
+    name: "SzakiAjánlat: árajánlat percek alatt",
     short_name: "SzakiAjánlat",
     description: "Profi árajánlat szakembereknek telefonról: diktáld be a munkát, és kész a PDF és az ügyfél-link.",
     id: "/app",

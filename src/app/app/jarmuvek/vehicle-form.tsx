@@ -115,7 +115,7 @@ export function VehicleForm({
           defaultValue={vehicle?.customerId ?? defaultCustomerId ?? ""}
           className="input"
         >
-          <option value="">– nincs –</option>
+          <option value="">Nincs</option>
           {customers.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}

@@ -69,7 +69,7 @@ export async function createVehicleQuick(input: {
   const p = await parse(fd, user.id);
   if (!p.success) return { ok: false, errors: p.errors };
   const dup = await db.vehicle.findUnique({ where: { userId_plate: { userId: user.id, plate: p.data.plate } } });
-  if (dup) return { ok: false, errors: { plate: "Ez a rendszám már szerepel a listádban – válaszd ki a listából." } };
+  if (dup) return { ok: false, errors: { plate: "Ez a rendszám már szerepel a listádban. Válaszd ki a listából." } };
   const v = await db.vehicle.create({ data: { ...p.data, userId: user.id } });
   revalidatePath("/app/jarmuvek");
   return {
