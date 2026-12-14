@@ -1,15 +1,17 @@
-import { PrismaClient } from "@/generated/prisma/client";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import type { PrismaClient } from "@/generated/prisma/client";
+// Node: local SQLite (db-runtime.ts). Worker build: D1, one client per request (db-runtime.workerd.ts).
+import { getDb } from "@/lib/db-runtime";
 
-const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
+export { getDb };
 
-function createClient() {
-  const adapter = new PrismaBetterSqlite3({
-    url: process.env.DATABASE_URL ?? "file:./dev.db",
-  });
-  return new PrismaClient({ adapter });
-}
-
-export const db = globalForPrisma.prisma ?? createClient();
-
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = db;
+/**
+ * The Prisma client for the current request. Every property access is forwarded to `getDb()`,
+ * so on Cloudflare each request uses its own D1-backed client while callers keep writing `db.user…`.
+ */
+export const db: PrismaClient = new Proxy({} as PrismaClient, {
+  get(_target, prop) {
+    const client = getDb();
+    const value = Reflect.get(client, prop, client);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});

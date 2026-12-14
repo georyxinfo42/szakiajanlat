@@ -29,6 +29,12 @@ const nextConfig: NextConfig = {
     serverActions: { bodySizeLimit: "2mb" },
   },
   turbopack: {
+    // Worker build: swap Node-only modules for their Cloudflare counterparts.
+    resolveAlias: isWorkerBuild
+      ? {
+          "@/lib/db-runtime": "./src/lib/db-runtime.workerd.ts",
+        }
+      : {},
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

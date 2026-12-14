@@ -16,7 +16,12 @@
     "deploy": "node scripts/opennext.mjs build && node scripts/opennext.mjs deploy",
     "upload": "node scripts/opennext.mjs build && node scripts/opennext.mjs upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "build:worker": "node scripts/opennext.mjs build"
+    "build:worker": "node scripts/opennext.mjs build",
+    "db:d1:sync": "node scripts/d1-migrations.mjs",
+    "db:migrate:d1": "node scripts/d1-migrations.mjs --check && wrangler d1 migrations apply DB --remote",
+    "db:migrate:d1:local": "node scripts/d1-migrations.mjs --check && wrangler d1 migrations apply DB --local",
+    "db:seed:d1": "node scripts/d1-seed.mjs && wrangler d1 execute DB --remote --file .wrangler/seed-d1.sql",
+    "db:seed:d1:local": "node scripts/d1-seed.mjs && wrangler d1 execute DB --local --file .wrangler/seed-d1.sql"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

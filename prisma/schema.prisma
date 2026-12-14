@@ -1,6 +1,15 @@
+// Node.js client: development server, tests, seed (better-sqlite3 driver adapter)
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
+}
+
+// Cloudflare Workers client: production on D1 (loads its query compiler as a precompiled
+// wasm module, which Workers requires). Selected by the Worker build, see src/lib/db.ts.
+generator workerd {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma-workerd"
+  runtime  = "workerd"
 }
 
 datasource db {

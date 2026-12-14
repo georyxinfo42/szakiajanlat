@@ -20,6 +20,17 @@
       "service": "szakiajanlat"
     }
   ],
+  "d1_databases": [
+    {
+      // Prisma reads it as env.DB (src/lib/db-runtime.workerd.ts)
+      "binding": "DB",
+      "database_name": "szakiajanlat",
+      // DEPLOY.md: paste the "Database ID" of the D1 database you created here
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      // generated from prisma/migrations by `npm run db:d1:sync` (do not edit by hand)
+      "migrations_dir": "migrations"
+    }
+  ],
   // logs in the Cloudflare dashboard (Workers → szakiajanlat → Logs)
   "observability": { "enabled": true }
 }

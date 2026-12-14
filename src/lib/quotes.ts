@@ -5,11 +5,9 @@ import { formatQuoteNumber } from "./quote-number";
 import { quoteTotals } from "./calc";
 import type { PdfQuote } from "./pdf/quote-pdf";
 
-type Tx = Parameters<Parameters<typeof db.$transaction>[0]>[0];
-
-/** Next sequence number for the user's quotes in the given year. Must run inside a transaction. */
-async function nextSeq(tx: Tx, userId: string, year: number): Promise<number> {
-  const last = await tx.quote.findFirst({
+/** Next sequence number for the user's quotes in the given year. */
+async function nextSeq(userId: string, year: number): Promise<number> {
+  const last = await db.quote.findFirst({
     where: { userId, year },
     orderBy: { seq: "desc" },
     select: { seq: true },
@@ -39,61 +37,69 @@ export type QuoteData = {
   items: QuoteItemData[];
 };
 
-/** Creates a quote with the next number (2026/0001 …) and a fresh public token. Retries on number collision. */
+/**
+ * Creates a quote with the next number (2026/0001 …) and a fresh public token.
+ *
+ * No transaction: Cloudflare D1 does not support them (Prisma runs the statements one by one).
+ * The unique (userId, year, seq) index is what keeps numbers unique: when a concurrent create
+ * took the same number, the insert fails and we retry with the next one. The quote and its
+ * items are written by a single nested create.
+ */
 export async function createQuote(userId: string, data: QuoteData, now = new Date()) {
   const year = now.getFullYear();
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; ; attempt++) {
+    const seq = await nextSeq(userId, year);
     try {
-      return await db.$transaction(async (tx) => {
-        const seq = await nextSeq(tx, userId, year);
-        return tx.quote.create({
-          data: {
-            userId,
-            year,
-            seq,
-            number: formatQuoteNumber(year, seq),
-            publicToken: randomToken(24),
-            title: data.title,
-            customerId: data.customerId,
-            vehicleId: data.vehicleId,
-            odometerKm: data.odometerKm,
-            discountPercent: data.discountPercent,
-            validUntil: data.validUntil,
-            notes: data.notes,
-            vatMode: data.vatMode,
-            vatRate: data.vatRate,
-            items: { create: data.items.map((it, i) => ({ ...it, sortOrder: i })) },
-          },
-        });
+      return await db.quote.create({
+        data: {
+          userId,
+          year,
+          seq,
+          number: formatQuoteNumber(year, seq),
+          publicToken: randomToken(24),
+          title: data.title,
+          customerId: data.customerId,
+          vehicleId: data.vehicleId,
+          odometerKm: data.odometerKm,
+          discountPercent: data.discountPercent,
+          validUntil: data.validUntil,
+          notes: data.notes,
+          vatMode: data.vatMode,
+          vatRate: data.vatRate,
+          items: { create: data.items.map((it, i) => ({ ...it, sortOrder: i })) },
+        },
       });
     } catch (e) {
-      // unique (userId, year, seq) violated by a concurrent create -> retry
       if (attempt === 2) throw e;
     }
   }
-  throw new Error("unreachable");
 }
 
+/**
+ * Replaces the quote's fields and items. Returns null when the quote is not the user's.
+ * The update itself also filters on userId, so it can never touch another user's quote; the old
+ * items are replaced in the same nested update. (No transaction: D1 does not support them.)
+ */
 export async function updateQuote(userId: string, quoteId: string, data: QuoteData) {
-  return db.$transaction(async (tx) => {
-    const own = await tx.quote.findFirst({ where: { id: quoteId, userId }, select: { id: true } });
-    if (!own) return null;
-    await tx.quoteItem.deleteMany({ where: { quoteId } });
-    return tx.quote.update({
-      where: { id: quoteId },
-      data: {
-        title: data.title,
-        customerId: data.customerId,
-        vehicleId: data.vehicleId,
-        odometerKm: data.odometerKm,
-        discountPercent: data.discountPercent,
-        validUntil: data.validUntil,
-        notes: data.notes,
-        vatMode: data.vatMode,
-        vatRate: data.vatRate,
-        items: { create: data.items.map((it, i) => ({ ...it, sortOrder: i })) },
+  const own = await db.quote.findFirst({ where: { id: quoteId, userId }, select: { id: true } });
+  if (!own) return null;
+  return db.quote.update({
+    where: { id: quoteId, userId },
+    data: {
+      title: data.title,
+      customerId: data.customerId,
+      vehicleId: data.vehicleId,
+      odometerKm: data.odometerKm,
+      discountPercent: data.discountPercent,
+      validUntil: data.validUntil,
+      notes: data.notes,
+      vatMode: data.vatMode,
+      vatRate: data.vatRate,
+      items: {
+        deleteMany: {},
+        create: data.items.map((it, i) => ({ ...it, sortOrder: i })),
       },
-    });
+    },
   });
 }
 
