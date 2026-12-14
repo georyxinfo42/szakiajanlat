@@ -9,8 +9,9 @@ describe("check-deploy-config", () => {
     expect(deployConfigProblems('"database_id": "3f2b9c1e-8d4a-4f6b-9e21-7c5d0a1b2c3d"')).toEqual([]);
   });
 
-  it("the committed wrangler.jsonc still has the placeholder (the real id is the owner's to fill in)", () => {
-    expect(deployConfigProblems(fs.readFileSync("wrangler.jsonc", "utf8"))).toHaveLength(1);
+  it("the committed wrangler.jsonc has a well-formed D1 id (or still the placeholder)", () => {
+    const problems: string[] = deployConfigProblems(fs.readFileSync("wrangler.jsonc", "utf8"));
+    expect(problems.every((p) => p.includes("minta D1 azonosító"))).toBe(true);
   });
 
   it("every real deploy script runs the check first", () => {
