@@ -8,9 +8,9 @@ import { formatHuf } from "@/lib/format";
 import { TRADES } from "@/lib/trades";
 
 export const metadata: Metadata = {
-  title: "SzakiAjánlat – Profi árajánlat 2 perc alatt, telefonról",
+  title: "SzakiAjánlat: profi árajánlat, még mielőtt hazaérsz",
   description:
-    "Burkolóknak, festőknek, villanyszerelőknek, autószerelőknek: diktáld be a munkát, és kész a tételes árajánlat PDF-ben és linken. A nyilvános béta alatt ingyenes.",
+    "Burkolóknak, festőknek, villanyszerelőknek, autószerelőknek: bemondod a munkát a telefonnak, és kész a tételes árajánlat PDF-ben és linken. Amíg tart a béta, ingyenes.",
 };
 
 const FAQ = [
@@ -20,7 +20,7 @@ const FAQ = [
   },
   {
     q: "Honnan tudja a program az áraimat?",
-    a: "A szakmádhoz tartozó kész árlistával indulsz (pl. hidegburkolás m²-re, konnektor darabra, olajcsere munkaórára). Ezeket egyszer átírod a saját áraidra, és onnantól minden ajánlat ezekből készül.",
+    a: "A szakmádhoz kapsz egy kész árlistát (például hidegburkolás négyzetméterre, konnektor darabra, olajcsere munkaórára). Ezeket egyszer átírod a saját áraidra, és onnantól minden ajánlat ezekből készül.",
   },
   {
     q: "Mi van, ha alanyi adómentes vagyok?",
@@ -28,15 +28,15 @@ const FAQ = [
   },
   {
     q: "Hogyan kapja meg az ügyfél az ajánlatot?",
-    a: "Egy linket küldesz neki SMS-ben, e-mailben vagy Viberen. Megnyitja, átnézi, és egy gombbal elfogadja vagy elutasítja. Te azonnal értesítést kapsz.",
+    a: "Küldesz neki egy linket SMS-ben, e-mailben vagy Viberen. Megnyitja, átnézi, és egy gombbal elfogadja vagy elutasítja. Te rögtön látod, mit döntött.",
   },
   {
     q: "Mennyibe kerül? Mi az a béta?",
-    a: `A SzakiAjánlat most nyilvános bétában van: minden funkció ingyenes, bankkártya nélkül. Közben még javítunk rajta – ha hibát találsz, szólj nyugodtan. A béta után várhatóan havi ${formatHuf(MONTHLY_PRICE_HUF)} + ÁFA lesz; erről előre szólunk, és semmit nem vonunk le automatikusan.`,
+    a: `A SzakiAjánlat most nyilvános bétában van, addig minden ingyenes, bankkártya sem kell. Közben még csiszolunk rajta, úgyhogy ha hibát találsz, szólj nyugodtan. A béta után várhatóan havi ${formatHuf(MONTHLY_PRICE_HUF)} + ÁFA lesz. Erről előre szólunk, és semmit nem vonunk le automatikusan.`,
   },
   {
     q: "Autószerelőként is használhatom?",
-    a: "Igen. Az ajánlathoz rendszámot, típust, km-óra állást is rögzíthetsz, és 30 nappal a műszaki vizsga lejárta előtt szólunk, hogy küldj emlékeztetőt az ügyfélnek.",
+    a: "Igen. Az ajánlathoz felírhatod a rendszámot, a típust és a km-óra állást, és 30 nappal a műszaki vizsga lejárta előtt szólunk, hogy küldj emlékeztetőt az ügyfélnek.",
   },
 ];
 
@@ -68,18 +68,16 @@ export default function Home() {
         <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pt-6 pb-16 md:grid-cols-2 md:pt-12">
           <div className="space-y-6">
             <p className="inline-block rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700">
-              Szakembereknek, telefonra tervezve
+              Szakiknak, akik a helyszínen dolgoznak
             </p>
             <h1 className="text-4xl leading-tight font-extrabold tracking-tight md:text-5xl">
-              Mondd el a munkát.{" "}
-              <span className="text-brand-600">
-                Az árajánlat 2 perc múlva kész.
-              </span>
+              Profi árajánlat,{" "}
+              <span className="text-brand-600">még mielőtt hazaérsz.</span>
             </h1>
             <p className="text-lg text-ink-700">
               Nincs több esti Excel-gyötrés. A SzakiAjánlat a saját áraidból
-              tételes, profi árajánlatot készít – PDF-ben és linken, amit az
-              ügyfél egy gombbal elfogad.
+              tételes, profi árajánlatot készít PDF-ben és linken, az ügyfél
+              pedig egy gombbal elfogadja.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
@@ -96,7 +94,7 @@ export default function Home() {
               </Link>
             </div>
             <p className="text-sm text-ink-500">
-              Nyilvános béta: minden funkció ingyenes, bankkártya nélkül.
+              Amíg tart a béta, minden ingyenes. Bankkártya nem kell.
             </p>
           </div>
 
@@ -111,15 +109,15 @@ export default function Home() {
               {[
                 [
                   "Este, fáradtan írod az ajánlatokat",
-                  "Napközben dolgozol, az ajánlat meg marad estére – vagy hétvégére.",
+                  "Napközben dolgozol, az ajánlatírás marad estére vagy hétvégére.",
                 ],
                 [
                   "Az ügyfél nem vár",
-                  "Aki gyorsabban küld árat, azé a munka. A lassú ajánlat elvesztett megrendelés.",
+                  "Aki előbb küld árat, általában azé a munka. Amíg te este írod, más már elküldte.",
                 ],
                 [
                   "Papíron, fejben, Excelben",
-                  "Mennyi volt a fuga múltkor? Benne volt az anyag? Ki fogadta el? Káosz.",
+                  "Mennyit kértél a fugázásért legutóbb? Benne volt az anyag? Ki mondott rá igent? Ezt fejben tartani nem lehet.",
                 ],
               ].map(([t, d]) => (
                 <li
@@ -136,20 +134,20 @@ export default function Home() {
 
         {/* Solution / 3 steps */}
         <section className="mx-auto max-w-6xl px-5 py-16">
-          <h2 className="text-3xl font-bold">Így működik – 3 lépés</h2>
+          <h2 className="text-3xl font-bold">Így megy, három lépésben</h2>
           <ol className="mt-8 grid gap-6 md:grid-cols-3">
             {[
               [
-                "Diktáld be",
-                "„Tizenkét négyzetméter padlóburkolás, huszonöt négyzetméter csempézés, nyolc méter lábazat.” A helyszínen, telefonba mondva.",
+                "Bemondod",
+                "Ott a helyszínen beszélsz a telefonba: „Tizenkét négyzetméter padlóburkolás, huszonöt négyzetméter csempézés, nyolc méter lábazat.”",
               ],
               [
-                "Ellenőrizd",
-                "A program a saját árlistádból összerakja a tételeket. Egy koppintással jóváhagyod vagy javítod.",
+                "Átnézed",
+                "A tételek és az árak a saját árlistádból jönnek. Ha valami nem stimmel, egy koppintással javítod.",
               ],
               [
-                "Küldd el",
-                "PDF és link SMS-ben, e-mailben vagy Viberen. Az ügyfél elfogadja, te azonnal értesítést kapsz.",
+                "Elküldöd",
+                "Mehet SMS-ben, e-mailben vagy Viberen, PDF-ben és linken. Amint az ügyfél elfogadja, értesítést kapsz.",
               ],
             ].map(([t, d], i) => (
               <li key={t} className="card relative p-6">
@@ -167,12 +165,12 @@ export default function Home() {
               "Anyag és munkadíj külön soron",
               "27% ÁFA, alanyi adómentes vagy egyéb kulcs",
               "Kedvezmény, érvényességi idő, megjegyzés",
-              "Profi PDF a logóddal",
+              "Rendes PDF a logóddal",
               "Értesítés, ha megnyitják vagy elfogadják",
               "Emlékeztető, ha 3 napja nincs válasz",
               "Autószerelőknek: rendszám, km-óra, műszaki vizsga figyelő",
               "Ügyféllista, ajánlatok másolása, számozás",
-              "Telefonra telepíthető, mint egy alkalmazás",
+              "Kiteheted a telefon kezdőképernyőjére, mint egy appot",
             ].map((f) => (
               <p key={f} className="flex items-start gap-3 text-base">
                 <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-green-700" />
@@ -201,9 +199,9 @@ export default function Home() {
 
         {/* Pricing */}
         <section className="mx-auto max-w-6xl px-5 py-16" id="arak">
-          <h2 className="text-3xl font-bold">Egyszerű ár</h2>
+          <h2 className="text-3xl font-bold">Mennyibe kerül?</h2>
           <p className="mt-2 text-lg text-ink-700">
-            A nyilvános béta alatt ingyenes.
+            Amíg tart a béta, semmibe.
           </p>
           <div className="mt-8 max-w-md rounded-3xl border-2 border-brand-600 bg-white p-8 shadow-lg">
             <p className="flex items-center gap-2 text-lg font-semibold text-brand-700">
@@ -215,11 +213,11 @@ export default function Home() {
             </p>
             <p className="mt-2 text-ink-700">
               Korlátlan ajánlat, ügyfél és PDF. A béta után várhatóan{" "}
-              {formatHuf(MONTHLY_PRICE_HUF)}/hó + ÁFA – előre szólunk.
+              {formatHuf(MONTHLY_PRICE_HUF)}/hó + ÁFA lesz, erről előre szólunk.
             </p>
             <ul className="mt-6 space-y-2">
               {[
-                "Diktálás és automatikus tételek",
+                "Diktálás, a tételek maguktól összeállnak",
                 "Ügyfél-link elfogadás gombbal",
                 "PDF a logóddal",
                 "Értesítések és emlékeztetők",
@@ -266,10 +264,11 @@ export default function Home() {
         <section className="bg-brand-600 py-16 text-white">
           <div className="mx-auto max-w-3xl px-5 text-center">
             <h2 className="text-3xl font-bold">
-              A következő ajánlatod már 2 perc legyen.
+              A következő ajánlatot már ne este írd.
             </h2>
             <p className="mt-3 text-lg text-white/90">
-              Regisztrálj, válaszd ki a szakmád, és már küldheted is.
+              Regisztrálsz, kiválasztod a szakmád, és már küldheted is az első
+              ajánlatot.
             </p>
             <Link
               href="/regisztracio"
