@@ -1,0 +1,433 @@
+{
+ "trade": "klimaszerelo",
+ "categories": [
+  {
+   "name": "Telepítés",
+   "items": [
+    {
+     "name": "Split klíma telepítése (3,5 kW)",
+     "unit": "db",
+     "material": 0,
+     "labor": 65000,
+     "keywords": [
+      "klíma",
+      "split",
+      "telepít",
+      "felszerel"
+     ]
+    },
+    {
+     "name": "Split klíma telepítése (5 kW)",
+     "unit": "db",
+     "material": 0,
+     "labor": 75000,
+     "keywords": [
+      "5 kw",
+      "nagyobb klíma"
+     ]
+    },
+    {
+     "name": "Multi split klíma telepítése (2 beltéri egység)",
+     "unit": "db",
+     "material": 0,
+     "labor": 110000,
+     "keywords": [
+      "multi"
+     ]
+    },
+    {
+     "name": "Nehezített telepítés (magasban, tetőn, felár)",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 25000,
+     "keywords": [
+      "nehezített",
+      "magasban",
+      "tetőn"
+     ]
+    },
+    {
+     "name": "Klíma készülék (2,5 kW)",
+     "unit": "db",
+     "material": 230000,
+     "labor": 0,
+     "keywords": [
+      "2.5 kw",
+      "kisebb klíma"
+     ]
+    },
+    {
+     "name": "Klíma készülék (3,5 kW)",
+     "unit": "db",
+     "material": 280000,
+     "labor": 0,
+     "keywords": [
+      "készülék",
+      "beltéri",
+      "kültéri"
+     ]
+    },
+    {
+     "name": "Klíma készülék (5 kW)",
+     "unit": "db",
+     "material": 380000,
+     "labor": 0,
+     "keywords": [
+      "5 kw készülék"
+     ]
+    },
+    {
+     "name": "Hőszivattyú (levegő-víz) telepítése",
+     "unit": "db",
+     "material": 0,
+     "labor": 350000,
+     "keywords": [
+      "hőszivattyú",
+      "levegő-víz"
+     ]
+    },
+    {
+     "name": "Hővisszanyerős szellőző telepítése",
+     "unit": "db",
+     "material": 120000,
+     "labor": 45000,
+     "keywords": [
+      "hővisszanyer",
+      "szellőző"
+     ]
+    },
+    {
+     "name": "Beüzemelés, garanciális regisztráció",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 5000,
+     "keywords": [
+      "beüzemel",
+      "regisztráció"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Szerelés",
+   "items": [
+    {
+     "name": "Rézcső szerelés szigeteléssel",
+     "unit": "fm",
+     "material": 4500,
+     "labor": 2500,
+     "keywords": [
+      "rézcső",
+      "cső",
+      "csövez"
+     ]
+    },
+    {
+     "name": "Kondenzvíz-elvezetés",
+     "unit": "fm",
+     "material": 600,
+     "labor": 1200,
+     "keywords": [
+      "kondenz"
+     ]
+    },
+    {
+     "name": "Kondenzvíz-szivattyú beépítése",
+     "unit": "db",
+     "material": 22000,
+     "labor": 9000,
+     "keywords": [
+      "kondenzszivattyú",
+      "kondenzvíz szivattyú"
+     ]
+    },
+    {
+     "name": "Fali konzol kültéri egységhez",
+     "unit": "db",
+     "material": 8000,
+     "labor": 4000,
+     "keywords": [
+      "konzol"
+     ]
+    },
+    {
+     "name": "Talpas állvány, tetőkonzol",
+     "unit": "db",
+     "material": 15000,
+     "labor": 8000,
+     "keywords": [
+      "talpas",
+      "tetőkonzol"
+     ]
+    },
+    {
+     "name": "Kábelcsatorna (takaró)",
+     "unit": "fm",
+     "material": 1500,
+     "labor": 1200,
+     "keywords": [
+      "kábelcsatorna",
+      "takaró"
+     ]
+    },
+    {
+     "name": "Falátfúrás",
+     "unit": "db",
+     "material": 0,
+     "labor": 6000,
+     "keywords": [
+      "átfúr",
+      "fúrás",
+      "falátfúr"
+     ]
+    },
+    {
+     "name": "Magfúrás betonba",
+     "unit": "db",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "magfúr",
+      "betonba"
+     ]
+    },
+    {
+     "name": "Elektromos bekötés (külön kör)",
+     "unit": "db",
+     "material": 6000,
+     "labor": 18000,
+     "keywords": [
+      "elektromos",
+      "külön kör"
+     ]
+    },
+    {
+     "name": "Vákuumozás, nyomáspróba",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 8000,
+     "keywords": [
+      "vákuum",
+      "nyomáspróba"
+     ]
+    },
+    {
+     "name": "Klíma leszerelése",
+     "unit": "db",
+     "material": 0,
+     "labor": 25000,
+     "keywords": [
+      "leszerel"
+     ]
+    },
+    {
+     "name": "Klíma áthelyezése",
+     "unit": "db",
+     "material": 0,
+     "labor": 55000,
+     "keywords": [
+      "áthelyez"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Karbantartás, javítás",
+   "items": [
+    {
+     "name": "Klíma tisztítása, fertőtlenítése",
+     "unit": "db",
+     "material": 2000,
+     "labor": 15000,
+     "keywords": [
+      "tisztít",
+      "fertőtlenít",
+      "karbantart"
+     ]
+    },
+    {
+     "name": "Kültéri egység tisztítása",
+     "unit": "db",
+     "material": 1000,
+     "labor": 8000,
+     "keywords": [
+      "kültéri tisztít",
+      "lamella"
+     ]
+    },
+    {
+     "name": "Éves karbantartás (garanciához)",
+     "unit": "db",
+     "material": 2000,
+     "labor": 18000,
+     "keywords": [
+      "éves karbantartás",
+      "garanci"
+     ]
+    },
+    {
+     "name": "Hibakeresés, javítás",
+     "unit": "óra",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "hibakeres",
+      "nem hűt",
+      "nem fűt",
+      "hibakód"
+     ]
+    },
+    {
+     "name": "Szivárgáskeresés",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 25000,
+     "keywords": [
+      "szivárg"
+     ]
+    },
+    {
+     "name": "Hűtőközeg pótlása (R32)",
+     "unit": "alkalom",
+     "material": 15000,
+     "labor": 10000,
+     "keywords": [
+      "gázpótl",
+      "utántölt",
+      "hűtőközeg"
+     ]
+    },
+    {
+     "name": "Ventilátormotor cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "ventilátor"
+     ]
+    },
+    {
+     "name": "Vezérlőpanel cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 18000,
+     "keywords": [
+      "panel",
+      "elektronika"
+     ]
+    },
+    {
+     "name": "Távirányító pótlása",
+     "unit": "db",
+     "material": 9000,
+     "labor": 0,
+     "keywords": [
+      "távirányító"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kiszállás, egyéb",
+   "items": [
+    {
+     "name": "Kiszállás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 10000,
+     "keywords": [
+      "kiszáll"
+     ]
+    },
+    {
+     "name": "Helyszíni felmérés",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 0,
+     "keywords": [
+      "felmér"
+     ]
+    },
+    {
+     "name": "Emelőkosár bérlése",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 30000,
+     "keywords": [
+      "emelőkosár"
+     ]
+    },
+    {
+     "name": "Munkaóra",
+     "unit": "óra",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "munkaóra",
+      "óradíj"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Anyagok",
+   "items": [
+    {
+     "name": "Rézcsőpár (1/4\" és 3/8\", anyag)",
+     "unit": "fm",
+     "material": 4000,
+     "labor": 0,
+     "keywords": [
+      "rézcső anyag"
+     ]
+    },
+    {
+     "name": "Szigetelő- és ragasztószalag",
+     "unit": "klt",
+     "material": 3000,
+     "labor": 0,
+     "keywords": [
+      "szigetelőszalag"
+     ]
+    },
+    {
+     "name": "Kondenzcső (anyag)",
+     "unit": "fm",
+     "material": 300,
+     "labor": 0,
+     "keywords": [
+      "kondenzcső"
+     ]
+    },
+    {
+     "name": "Elektromos kábel (5×1,5 mm²)",
+     "unit": "fm",
+     "material": 700,
+     "labor": 0,
+     "keywords": [
+      "kábel"
+     ]
+    },
+    {
+     "name": "Rezgéscsillapító gumibak",
+     "unit": "klt",
+     "material": 4000,
+     "labor": 0,
+     "keywords": [
+      "gumibak",
+      "rezgés"
+     ]
+    },
+    {
+     "name": "Hűtőközeg R32 (anyag)",
+     "unit": "kg",
+     "material": 15000,
+     "labor": 0,
+     "keywords": [
+      "r32"
+     ]
+    }
+   ]
+  }
+ ]
+}

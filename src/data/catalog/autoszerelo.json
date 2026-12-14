@@ -1,0 +1,833 @@
+{
+ "trade": "autoszerelo",
+ "categories": [
+  {
+   "name": "Karbantartás",
+   "items": [
+    {
+     "name": "Olajcsere (szűrővel)",
+     "unit": "óra",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "olajcser",
+      "olaj"
+     ]
+    },
+    {
+     "name": "Kis szerviz (olaj, szűrők, átvizsgálás)",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 25000,
+     "keywords": [
+      "kis szerviz",
+      "kisszerviz"
+     ]
+    },
+    {
+     "name": "Nagy szerviz (vezérlés nélkül)",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 45000,
+     "keywords": [
+      "nagy szerviz",
+      "nagyszerviz"
+     ]
+    },
+    {
+     "name": "Levegőszűrő cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 4000,
+     "keywords": [
+      "levegőszűrő cser"
+     ]
+    },
+    {
+     "name": "Pollenszűrő cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 4000,
+     "keywords": [
+      "pollenszűrő cser",
+      "utastérszűrő"
+     ]
+    },
+    {
+     "name": "Üzemanyagszűrő cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 9000,
+     "keywords": [
+      "üzemanyagszűrő cser",
+      "gázolajszűrő"
+     ]
+    },
+    {
+     "name": "Gyújtógyertya cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 3000,
+     "keywords": [
+      "gyertya cser",
+      "gyertyacser"
+     ]
+    },
+    {
+     "name": "Izzítógyertya cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 6000,
+     "keywords": [
+      "izzító"
+     ]
+    },
+    {
+     "name": "Fékfolyadék cseréje",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "fékfolyadék cser",
+      "fékfolyadék"
+     ]
+    },
+    {
+     "name": "Hűtőfolyadék cseréje",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "hűtőfolyadék cser",
+      "hűtőfolyadék"
+     ]
+    },
+    {
+     "name": "Váltóolaj cseréje (manuális)",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "váltóolaj"
+     ]
+    },
+    {
+     "name": "Automata váltó olajcseréje",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 35000,
+     "keywords": [
+      "automata váltó"
+     ]
+    },
+    {
+     "name": "Szervizintervallum nullázása",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 4000,
+     "keywords": [
+      "nullázás",
+      "szervizintervall",
+      "szervizlámpa"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fék",
+   "items": [
+    {
+     "name": "Fékbetét csere (tengelyenként)",
+     "unit": "óra",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "fékbetét",
+      "betét",
+      "fék"
+     ]
+    },
+    {
+     "name": "Féktárcsa csere (tengelyenként)",
+     "unit": "óra",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "féktárcsa",
+      "tárcsa"
+     ]
+    },
+    {
+     "name": "Fékpofa csere (dobfék, tengelyenként)",
+     "unit": "óra",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "fékpofa",
+      "dobfék"
+     ]
+    },
+    {
+     "name": "Féknyereg felújítása",
+     "unit": "db",
+     "material": 0,
+     "labor": 18000,
+     "keywords": [
+      "féknyereg",
+      "nyereg"
+     ]
+    },
+    {
+     "name": "Kézifék beállítása",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 8000,
+     "keywords": [
+      "kézifék"
+     ]
+    },
+    {
+     "name": "Fékcső cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "fékcső"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Futómű",
+   "items": [
+    {
+     "name": "Lengéscsillapító csere (tengelyenként)",
+     "unit": "óra",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "lengéscsillapító",
+      "lengéscsill"
+     ]
+    },
+    {
+     "name": "Futómű-beállítás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 18000,
+     "keywords": [
+      "futómű",
+      "futómű-beáll",
+      "kerékbeáll"
+     ]
+    },
+    {
+     "name": "Gömbfej cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "gömbfej"
+     ]
+    },
+    {
+     "name": "Kormányösszekötő cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "összekötő"
+     ]
+    },
+    {
+     "name": "Lengőkar cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "lengőkar",
+      "keresztlengőkar"
+     ]
+    },
+    {
+     "name": "Stabilizátor pálca cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 8000,
+     "keywords": [
+      "stabilizátor",
+      "stabpálca",
+      "stabrúd"
+     ]
+    },
+    {
+     "name": "Kerékcsapágy cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 22000,
+     "keywords": [
+      "csapágy"
+     ]
+    },
+    {
+     "name": "Rugó csere (tengelyenként)",
+     "unit": "óra",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "rugó"
+     ]
+    },
+    {
+     "name": "Féltengely, gumiharang cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 22000,
+     "keywords": [
+      "féltengely",
+      "gumiharang",
+      "homokinetikus"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Motor",
+   "items": [
+    {
+     "name": "Vezérlés csere",
+     "unit": "óra",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "vezérlés",
+      "vezérműszíj"
+     ]
+    },
+    {
+     "name": "Vízpumpa cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 25000,
+     "keywords": [
+      "vízpumpa"
+     ]
+    },
+    {
+     "name": "Hosszbordás szíj cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 9000,
+     "keywords": [
+      "ékszíj",
+      "hosszbordás",
+      "generátorszíj"
+     ]
+    },
+    {
+     "name": "Kuplung cseréje",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 85000,
+     "keywords": [
+      "kuplung"
+     ]
+    },
+    {
+     "name": "Kettős tömegű lendkerék cseréje",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 95000,
+     "keywords": [
+      "kettős tömegű",
+      "lendkerék"
+     ]
+    },
+    {
+     "name": "Turbó cseréje",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 60000,
+     "keywords": [
+      "turbó"
+     ]
+    },
+    {
+     "name": "Hengerfejtömítés cseréje",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 120000,
+     "keywords": [
+      "hengerfej"
+     ]
+    },
+    {
+     "name": "Önindító cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 18000,
+     "keywords": [
+      "önindító"
+     ]
+    },
+    {
+     "name": "Generátor cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 20000,
+     "keywords": [
+      "generátor"
+     ]
+    },
+    {
+     "name": "EGR-szelep tisztítása, cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 25000,
+     "keywords": [
+      "egr"
+     ]
+    },
+    {
+     "name": "Részecskeszűrő (DPF) tisztítása",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 45000,
+     "keywords": [
+      "dpf",
+      "részecskeszűrő"
+     ]
+    },
+    {
+     "name": "Kipufogó javítása",
+     "unit": "db",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "kipufogó"
+     ]
+    },
+    {
+     "name": "Lambdaszonda cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 9000,
+     "keywords": [
+      "lambda"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Elektromos, diagnosztika",
+   "items": [
+    {
+     "name": "Diagnosztika (hibakód-olvasás)",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "diagnosztik",
+      "hibakód",
+      "bevizsgál"
+     ]
+    },
+    {
+     "name": "Elektromos hibakeresés",
+     "unit": "óra",
+     "material": 0,
+     "labor": 18000,
+     "keywords": [
+      "elektromos hiba",
+      "hibakeres",
+      "zárlat"
+     ]
+    },
+    {
+     "name": "Akkumulátor csere",
+     "unit": "db",
+     "material": 0,
+     "labor": 5000,
+     "keywords": [
+      "akkumulátor",
+      "akku"
+     ]
+    },
+    {
+     "name": "Akkumulátor töltése, bevizsgálása",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 5000,
+     "keywords": [
+      "akku töltés",
+      "akkumulátor töltés",
+      "akku bevizsgál"
+     ]
+    },
+    {
+     "name": "Izzócsere",
+     "unit": "db",
+     "material": 0,
+     "labor": 2500,
+     "keywords": [
+      "izzócser",
+      "izzó cser"
+     ]
+    },
+    {
+     "name": "Fényszóró beállítása",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 6000,
+     "keywords": [
+      "fényszóró beáll"
+     ]
+    },
+    {
+     "name": "Fényszóró polírozása",
+     "unit": "db",
+     "material": 2000,
+     "labor": 9000,
+     "keywords": [
+      "polír"
+     ]
+    },
+    {
+     "name": "Ablakemelő javítása",
+     "unit": "db",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "ablakemelő"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Klíma, gumi",
+   "items": [
+    {
+     "name": "Klímatöltés",
+     "unit": "alkalom",
+     "material": 6000,
+     "labor": 12000,
+     "keywords": [
+      "klíma",
+      "klímatölt"
+     ]
+    },
+    {
+     "name": "Klíma fertőtlenítése",
+     "unit": "alkalom",
+     "material": 3000,
+     "labor": 8000,
+     "keywords": [
+      "klíma fertőtlenít",
+      "ózon"
+     ]
+    },
+    {
+     "name": "Gumicsere (4 kerék, centírozással)",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 16000,
+     "keywords": [
+      "gumicser",
+      "kerékcser",
+      "gumi"
+     ]
+    },
+    {
+     "name": "Kerék centírozása",
+     "unit": "db",
+     "material": 300,
+     "labor": 2000,
+     "keywords": [
+      "centíroz"
+     ]
+    },
+    {
+     "name": "Defektjavítás",
+     "unit": "db",
+     "material": 1000,
+     "labor": 4000,
+     "keywords": [
+      "defekt"
+     ]
+    },
+    {
+     "name": "Gumitárolás (szezonra)",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "gumitárol",
+      "tárolás"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Műszaki vizsga",
+   "items": [
+    {
+     "name": "Műszaki vizsgára felkészítés",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 20000,
+     "keywords": [
+      "műszaki",
+      "vizsga",
+      "műszakiz"
+     ]
+    },
+    {
+     "name": "Műszaki vizsga ügyintézése (vizsgadíjjal)",
+     "unit": "alkalom",
+     "material": 25000,
+     "labor": 10000,
+     "keywords": [
+      "vizsgadíj",
+      "ügyintéz"
+     ]
+    },
+    {
+     "name": "Eredetiségvizsgálat ügyintézése",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 8000,
+     "keywords": [
+      "eredetiség"
+     ]
+    },
+    {
+     "name": "Átvizsgálás vásárlás előtt",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 20000,
+     "keywords": [
+      "vásárlás előtt",
+      "átvizsgál",
+      "használtautó"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kiszállás, egyéb",
+   "items": [
+    {
+     "name": "Szerelési munkaóra",
+     "unit": "óra",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "munkaóra",
+      "óradíj"
+     ]
+    },
+    {
+     "name": "Helyszíni kiszállás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "kiszáll",
+      "helyszín"
+     ]
+    },
+    {
+     "name": "Autómentés, trélerezés",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 25000,
+     "keywords": [
+      "tréler",
+      "autómentés",
+      "vontat"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Alkatrészek",
+   "items": [
+    {
+     "name": "Motorolaj",
+     "unit": "l",
+     "material": 3500,
+     "labor": 0,
+     "keywords": [
+      "motorolaj"
+     ]
+    },
+    {
+     "name": "Olajszűrő",
+     "unit": "db",
+     "material": 3500,
+     "labor": 0,
+     "keywords": [
+      "olajszűrő"
+     ]
+    },
+    {
+     "name": "Levegőszűrő",
+     "unit": "db",
+     "material": 5000,
+     "labor": 0,
+     "keywords": [
+      "levegőszűrő"
+     ]
+    },
+    {
+     "name": "Pollenszűrő",
+     "unit": "db",
+     "material": 4500,
+     "labor": 0,
+     "keywords": [
+      "pollenszűrő"
+     ]
+    },
+    {
+     "name": "Üzemanyagszűrő",
+     "unit": "db",
+     "material": 7000,
+     "labor": 0,
+     "keywords": [
+      "üzemanyagszűrő"
+     ]
+    },
+    {
+     "name": "Gyújtógyertya",
+     "unit": "db",
+     "material": 3000,
+     "labor": 0,
+     "keywords": [
+      "gyújtógyertya"
+     ]
+    },
+    {
+     "name": "Fékbetét garnitúra (első)",
+     "unit": "klt",
+     "material": 16000,
+     "labor": 0,
+     "keywords": [
+      "betét garnitúra",
+      "fékbetét alkatrész"
+     ]
+    },
+    {
+     "name": "Féktárcsa (darab)",
+     "unit": "db",
+     "material": 14000,
+     "labor": 0,
+     "keywords": [
+      "féktárcsa alkatrész",
+      "tárcsa alkatrész"
+     ]
+    },
+    {
+     "name": "Akkumulátor (60 Ah)",
+     "unit": "db",
+     "material": 38000,
+     "labor": 0,
+     "keywords": [
+      "új akkumulátor",
+      "új akku",
+      "60 ah"
+     ]
+    },
+    {
+     "name": "Lengéscsillapító (darab)",
+     "unit": "db",
+     "material": 22000,
+     "labor": 0,
+     "keywords": [
+      "lengéscsillapító alkatrész",
+      "új lengéscsillapító"
+     ]
+    },
+    {
+     "name": "Vezérlés készlet (vízpumpával)",
+     "unit": "klt",
+     "material": 55000,
+     "labor": 0,
+     "keywords": [
+      "vezérlés készlet",
+      "vezérlés szett"
+     ]
+    },
+    {
+     "name": "Kuplungszett",
+     "unit": "klt",
+     "material": 75000,
+     "labor": 0,
+     "keywords": [
+      "kuplungszett",
+      "kuplung készlet"
+     ]
+    },
+    {
+     "name": "Hosszbordás szíj (anyag)",
+     "unit": "db",
+     "material": 6000,
+     "labor": 0,
+     "keywords": [
+      "szíj anyag",
+      "ékszíj alkatrész"
+     ]
+    },
+    {
+     "name": "Ablaktörlő lapát (pár)",
+     "unit": "klt",
+     "material": 7000,
+     "labor": 1000,
+     "keywords": [
+      "ablaktörlő",
+      "törlőlapát"
+     ]
+    },
+    {
+     "name": "Izzó H7",
+     "unit": "db",
+     "material": 2500,
+     "labor": 0,
+     "keywords": [
+      "h7"
+     ]
+    },
+    {
+     "name": "Hűtőfolyadék (anyag)",
+     "unit": "l",
+     "material": 1500,
+     "labor": 0,
+     "keywords": [
+      "fagyálló folyadék",
+      "hűtőfolyadék anyag"
+     ]
+    },
+    {
+     "name": "Fékfolyadék DOT4 (anyag)",
+     "unit": "l",
+     "material": 3000,
+     "labor": 0,
+     "keywords": [
+      "dot4",
+      "dot 4"
+     ]
+    },
+    {
+     "name": "Apróanyag, tisztítószer",
+     "unit": "klt",
+     "material": 2500,
+     "labor": 0,
+     "keywords": [
+      "apróanyag",
+      "apró anyag",
+      "segédanyag"
+     ]
+    }
+   ]
+  }
+ ]
+}

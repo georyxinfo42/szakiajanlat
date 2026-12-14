@@ -1,10 +1,15 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import { createCatalogItem, deleteCatalogItem, updateCatalogItem } from "./actions";
+import {
+  addDefaultItems,
+  createCatalogItem,
+  deleteCatalogItem,
+  updateCatalogItem,
+} from "./actions";
 import { Field, FormMessage, SubmitButton } from "@/components/ui";
 import { formatHuf } from "@/lib/format";
-import { UNITS } from "@/lib/catalog-defaults";
+import { UNITS } from "@/lib/units";
 import type { FormState } from "@/lib/form";
 
 type Item = {
@@ -17,11 +22,24 @@ type Item = {
   trade: string;
 };
 
-function ItemFields({ item, errors, prefix }: { item?: Partial<Item>; errors: Record<string, string>; prefix: string }) {
+function ItemFields({
+  item,
+  errors,
+  prefix,
+}: {
+  item?: Partial<Item>;
+  errors: Record<string, string>;
+  prefix: string;
+}) {
   return (
     <>
       <Field label="Tétel neve" name={`${prefix}-name`} error={errors.name}>
-        <input id={`${prefix}-name`} name="name" defaultValue={item?.name} className="input" />
+        <input
+          id={`${prefix}-name`}
+          name="name"
+          defaultValue={item?.name}
+          className="input"
+        />
       </Field>
       <div className="grid grid-cols-3 gap-2">
         <Field label="Egység" name={`${prefix}-unit`} error={errors.unit}>
@@ -33,7 +51,11 @@ function ItemFields({ item, errors, prefix }: { item?: Partial<Item>; errors: Re
             className="input"
           />
         </Field>
-        <Field label="Anyag (Ft)" name={`${prefix}-mat`} error={errors.materialPrice}>
+        <Field
+          label="Anyag (Ft)"
+          name={`${prefix}-mat`}
+          error={errors.materialPrice}
+        >
           <input
             id={`${prefix}-mat`}
             name="materialPrice"
@@ -42,7 +64,11 @@ function ItemFields({ item, errors, prefix }: { item?: Partial<Item>; errors: Re
             className="input"
           />
         </Field>
-        <Field label="Munkadíj (Ft)" name={`${prefix}-lab`} error={errors.laborPrice}>
+        <Field
+          label="Munkadíj (Ft)"
+          name={`${prefix}-lab`}
+          error={errors.laborPrice}
+        >
           <input
             id={`${prefix}-lab`}
             name="laborPrice"
@@ -58,7 +84,12 @@ function ItemFields({ item, errors, prefix }: { item?: Partial<Item>; errors: Re
         error={errors.keywords}
         hint="Vesszővel elválasztva, pl.: csempe, csempézés"
       >
-        <input id={`${prefix}-kw`} name="keywords" defaultValue={item?.keywords} className="input" />
+        <input
+          id={`${prefix}-kw`}
+          name="keywords"
+          defaultValue={item?.keywords}
+          className="input"
+        />
       </Field>
       <datalist id="units">
         {UNITS.map((u) => (
@@ -79,7 +110,11 @@ export function NewCatalogItem({ trade }: { trade: string }) {
 
   if (!open) {
     return (
-      <button type="button" className="btn-secondary w-full" onClick={() => setOpen(true)}>
+      <button
+        type="button"
+        className="btn-secondary w-full"
+        onClick={() => setOpen(true)}
+      >
         + Új tétel hozzáadása
       </button>
     );
@@ -91,7 +126,11 @@ export function NewCatalogItem({ trade }: { trade: string }) {
       <input type="hidden" name="trade" value={trade} />
       <ItemFields errors={state?.errors ?? {}} prefix="new" />
       <div className="grid grid-cols-2 gap-2">
-        <button type="button" className="btn-secondary" onClick={() => setOpen(false)}>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={() => setOpen(false)}
+        >
           Bezár
         </button>
         <SubmitButton className="btn-primary">Hozzáadás</SubmitButton>
@@ -102,11 +141,14 @@ export function NewCatalogItem({ trade }: { trade: string }) {
 
 export function CatalogItemRow({ item }: { item: Item }) {
   const [editing, setEditing] = useState(false);
-  const [state, action] = useActionState(async (prev: FormState, fd: FormData) => {
-    const res = await updateCatalogItem(prev, fd);
-    if (res?.ok) setEditing(false);
-    return res;
-  }, undefined);
+  const [state, action] = useActionState(
+    async (prev: FormState, fd: FormData) => {
+      const res = await updateCatalogItem(prev, fd);
+      if (res?.ok) setEditing(false);
+      return res;
+    },
+    undefined,
+  );
 
   if (!editing) {
     return (
@@ -118,11 +160,14 @@ export function CatalogItemRow({ item }: { item: Item }) {
         <span>
           <span className="block text-base font-semibold">{item.name}</span>
           <span className="block text-sm text-ink-500">
-            Anyag: {formatHuf(item.materialPrice)} · Munka: {formatHuf(item.laborPrice)}
+            Anyag: {formatHuf(item.materialPrice)} · Munka:{" "}
+            {formatHuf(item.laborPrice)}
           </span>
         </span>
         <span className="shrink-0 text-right">
-          <span className="block text-base font-bold">{formatHuf(item.materialPrice + item.laborPrice)}</span>
+          <span className="block text-base font-bold">
+            {formatHuf(item.materialPrice + item.laborPrice)}
+          </span>
           <span className="block text-sm text-ink-500">/ {item.unit}</span>
         </span>
       </button>
@@ -136,7 +181,11 @@ export function CatalogItemRow({ item }: { item: Item }) {
         <input type="hidden" name="trade" value={item.trade} />
         <ItemFields item={item} errors={state?.errors ?? {}} prefix={item.id} />
         <div className="grid grid-cols-2 gap-2">
-          <button type="button" className="btn-secondary" onClick={() => setEditing(false)}>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => setEditing(false)}
+          >
             Mégse
           </button>
           <SubmitButton className="btn-primary">Mentés</SubmitButton>
@@ -154,5 +203,23 @@ export function CatalogItemRow({ item }: { item: Item }) {
         </SubmitButton>
       </form>
     </div>
+  );
+}
+
+/** Existing users: adds the default items they do not have yet, never touching their own prices. */
+export function AddDefaultItems({ trade }: { trade: string }) {
+  const [state, action] = useActionState(addDefaultItems, undefined);
+  return (
+    <form action={action} className="card space-y-2">
+      <input type="hidden" name="trade" value={trade} />
+      <p className="text-sm text-ink-700">
+        Hiányzik néhány gyakori tétel? Ez csak azokat adja hozzá, amelyek még
+        nincsenek meg. A saját áraid nem változnak.
+      </p>
+      <SubmitButton className="btn-secondary" pendingText="Hozzáadás…">
+        Alap tételek hozzáadása
+      </SubmitButton>
+      <FormMessage state={state} />
+    </form>
   );
 }

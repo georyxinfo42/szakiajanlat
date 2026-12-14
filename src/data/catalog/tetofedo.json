@@ -1,0 +1,458 @@
+{
+ "trade": "tetofedo",
+ "categories": [
+  {
+   "name": "Bontás, előkészítés",
+   "items": [
+    {
+     "name": "Régi tetőfedés bontása",
+     "unit": "m²",
+     "material": 0,
+     "labor": 2500,
+     "keywords": [
+      "bont",
+      "régi tető"
+     ]
+    },
+    {
+     "name": "Bádogozás bontása",
+     "unit": "fm",
+     "material": 0,
+     "labor": 1200,
+     "keywords": [
+      "bádog bont"
+     ]
+    },
+    {
+     "name": "Állványozás",
+     "unit": "m²",
+     "material": 0,
+     "labor": 1500,
+     "keywords": [
+      "állvány"
+     ]
+    },
+    {
+     "name": "Daru, anyagmozgatás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 45000,
+     "keywords": [
+      "daru",
+      "anyagmozgat"
+     ]
+    },
+    {
+     "name": "Sittszállítás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 35000,
+     "keywords": [
+      "sitt",
+      "konténer"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fedés",
+   "items": [
+    {
+     "name": "Cserépfedés (betoncserép)",
+     "unit": "m²",
+     "material": 4500,
+     "labor": 5500,
+     "keywords": [
+      "cserép",
+      "fedés",
+      "tetőfed"
+     ]
+    },
+    {
+     "name": "Cserépfedés (kerámia cserép)",
+     "unit": "m²",
+     "material": 7500,
+     "labor": 6000,
+     "keywords": [
+      "kerámia"
+     ]
+    },
+    {
+     "name": "Cserepes lemezfedés",
+     "unit": "m²",
+     "material": 5500,
+     "labor": 4500,
+     "keywords": [
+      "cserepes lemez",
+      "cserepeslemez",
+      "lemezfed"
+     ]
+    },
+    {
+     "name": "Állókorcos lemezfedés",
+     "unit": "m²",
+     "material": 12000,
+     "labor": 9000,
+     "keywords": [
+      "állókorc",
+      "korcolt"
+     ]
+    },
+    {
+     "name": "Bitumenes zsindelyfedés",
+     "unit": "m²",
+     "material": 5500,
+     "labor": 5000,
+     "keywords": [
+      "zsindely"
+     ]
+    },
+    {
+     "name": "Lapostető szigetelése (bitumenes lemez, 2 réteg)",
+     "unit": "m²",
+     "material": 4500,
+     "labor": 4500,
+     "keywords": [
+      "lapostető",
+      "bitumenes",
+      "vastaglemez"
+     ]
+    },
+    {
+     "name": "Lapostető PVC lemezzel",
+     "unit": "m²",
+     "material": 7000,
+     "labor": 5000,
+     "keywords": [
+      "pvc"
+     ]
+    },
+    {
+     "name": "Lécezés, ellenlécezés",
+     "unit": "m²",
+     "material": 1200,
+     "labor": 1800,
+     "keywords": [
+      "lécez",
+      "léc"
+     ]
+    },
+    {
+     "name": "Tetőfólia elhelyezése",
+     "unit": "m²",
+     "material": 900,
+     "labor": 700,
+     "keywords": [
+      "fólia",
+      "páraáteresztő"
+     ]
+    },
+    {
+     "name": "Teljes deszkázás",
+     "unit": "m²",
+     "material": 4500,
+     "labor": 3500,
+     "keywords": [
+      "deszkáz"
+     ]
+    },
+    {
+     "name": "Tetőszigetelés szarufák között (20 cm)",
+     "unit": "m²",
+     "material": 6500,
+     "labor": 3000,
+     "keywords": [
+      "szarufák között",
+      "tetőszigetel"
+     ]
+    },
+    {
+     "name": "Gerinc kialakítása (szellőző gerinc)",
+     "unit": "fm",
+     "material": 3500,
+     "labor": 3500,
+     "keywords": [
+      "gerinc",
+      "kúpcserép"
+     ]
+    },
+    {
+     "name": "Élgerinc kialakítása",
+     "unit": "fm",
+     "material": 3500,
+     "labor": 4000,
+     "keywords": [
+      "élgerinc"
+     ]
+    },
+    {
+     "name": "Vápa kialakítása",
+     "unit": "fm",
+     "material": 4000,
+     "labor": 4500,
+     "keywords": [
+      "vápa"
+     ]
+    },
+    {
+     "name": "Hófogó elhelyezése",
+     "unit": "fm",
+     "material": 2500,
+     "labor": 1500,
+     "keywords": [
+      "hófogó"
+     ]
+    },
+    {
+     "name": "Tetőkibúvó, járórács",
+     "unit": "db",
+     "material": 18000,
+     "labor": 8000,
+     "keywords": [
+      "kibúvó",
+      "járórács"
+     ]
+    },
+    {
+     "name": "Szellőzőcserép beépítése",
+     "unit": "db",
+     "material": 2500,
+     "labor": 2000,
+     "keywords": [
+      "szellőző"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bádogozás",
+   "items": [
+    {
+     "name": "Ereszcsatorna szerelése",
+     "unit": "fm",
+     "material": 4500,
+     "labor": 3500,
+     "keywords": [
+      "eresz",
+      "csatorna",
+      "ereszcsatorna"
+     ]
+    },
+    {
+     "name": "Lefolyócső szerelése",
+     "unit": "fm",
+     "material": 4000,
+     "labor": 3000,
+     "keywords": [
+      "lefolyó",
+      "lefolyócső"
+     ]
+    },
+    {
+     "name": "Kémény körüli bádogozás",
+     "unit": "db",
+     "material": 12000,
+     "labor": 25000,
+     "keywords": [
+      "kémény",
+      "bádog"
+     ]
+    },
+    {
+     "name": "Ereszszegély, szegélylemez",
+     "unit": "fm",
+     "material": 2500,
+     "labor": 2000,
+     "keywords": [
+      "szegélylemez",
+      "ereszszegély"
+     ]
+    },
+    {
+     "name": "Fali szegély bádogozása",
+     "unit": "fm",
+     "material": 3000,
+     "labor": 3000,
+     "keywords": [
+      "fali szegély",
+      "falszegély"
+     ]
+    },
+    {
+     "name": "Ereszcsatorna tisztítása",
+     "unit": "fm",
+     "material": 0,
+     "labor": 600,
+     "keywords": [
+      "eresz tisztít",
+      "csatorna tisztít",
+      "csatornatisztít"
+     ]
+    },
+    {
+     "name": "Lombfogó rács",
+     "unit": "fm",
+     "material": 1500,
+     "labor": 800,
+     "keywords": [
+      "lombfogó"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Tetőablak",
+   "items": [
+    {
+     "name": "Tetőablak beépítése",
+     "unit": "db",
+     "material": 0,
+     "labor": 45000,
+     "keywords": [
+      "tetőablak",
+      "velux"
+     ]
+    },
+    {
+     "name": "Tetőablak burkolókeret, szigetelés",
+     "unit": "db",
+     "material": 25000,
+     "labor": 15000,
+     "keywords": [
+      "burkolókeret"
+     ]
+    },
+    {
+     "name": "Tetőablak cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 55000,
+     "keywords": [
+      "tetőablak cser",
+      "régi tetőablak"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Javítás",
+   "items": [
+    {
+     "name": "Beázás javítása, hibafeltárás",
+     "unit": "alkalom",
+     "material": 3000,
+     "labor": 25000,
+     "keywords": [
+      "beáz",
+      "hibafeltár"
+     ]
+    },
+    {
+     "name": "Törött cserép cseréje",
+     "unit": "db",
+     "material": 800,
+     "labor": 2500,
+     "keywords": [
+      "törött cserép",
+      "cserépcser",
+      "csúszott"
+     ]
+    },
+    {
+     "name": "Tető átrakása (cserép újrafelhasználásával)",
+     "unit": "m²",
+     "material": 1500,
+     "labor": 5000,
+     "keywords": [
+      "átrak"
+     ]
+    },
+    {
+     "name": "Kéményfej felújítása",
+     "unit": "db",
+     "material": 25000,
+     "labor": 45000,
+     "keywords": [
+      "kéményfej",
+      "kémény felújít"
+     ]
+    },
+    {
+     "name": "Viharkár helyreállítása",
+     "unit": "óra",
+     "material": 0,
+     "labor": 10000,
+     "keywords": [
+      "vihar"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kiszállás, egyéb",
+   "items": [
+    {
+     "name": "Kiszállás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "kiszáll"
+     ]
+    },
+    {
+     "name": "Helyszíni felmérés",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 10000,
+     "keywords": [
+      "felmér"
+     ]
+    },
+    {
+     "name": "Munkaóra",
+     "unit": "óra",
+     "material": 0,
+     "labor": 9000,
+     "keywords": [
+      "munkaóra",
+      "óradíj"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Anyagok",
+   "items": [
+    {
+     "name": "Tetőléc (5×5 cm)",
+     "unit": "fm",
+     "material": 450,
+     "labor": 0,
+     "keywords": [
+      "tetőléc"
+     ]
+    },
+    {
+     "name": "Ereszcsatorna (horganyzott, anyag)",
+     "unit": "fm",
+     "material": 3500,
+     "labor": 0,
+     "keywords": [
+      "csatorna anyag"
+     ]
+    },
+    {
+     "name": "Rögzítők, csavarok",
+     "unit": "klt",
+     "material": 8000,
+     "labor": 0,
+     "keywords": [
+      "rögzítő",
+      "csavar"
+     ]
+    }
+   ]
+  }
+ ]
+}

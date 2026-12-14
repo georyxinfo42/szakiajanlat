@@ -80,6 +80,7 @@ async function createDemoUser(opts: {
       materialPrice: d.material,
       laborPrice: d.labor,
       keywords: d.keywords.join(","),
+      category: d.category,
     })),
   });
   const catalog = await db.catalogItem.findMany({ where: { userId: user.id } });

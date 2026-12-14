@@ -1,0 +1,481 @@
+{
+ "trade": "festo",
+ "categories": [
+  {
+   "name": "Előkészítés",
+   "items": [
+    {
+     "name": "Takarás, fóliázás",
+     "unit": "m²",
+     "material": 150,
+     "labor": 300,
+     "keywords": [
+      "takar",
+      "fóliáz"
+     ]
+    },
+    {
+     "name": "Bútorok elpakolása, letakarása",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 8000,
+     "keywords": [
+      "bútor",
+      "elpakol"
+     ]
+    },
+    {
+     "name": "Tapéta eltávolítása",
+     "unit": "m²",
+     "material": 0,
+     "labor": 1200,
+     "keywords": [
+      "tapéta le",
+      "tapétabont",
+      "tapéta eltávolít"
+     ]
+    },
+    {
+     "name": "Régi festék kaparása, csiszolás",
+     "unit": "m²",
+     "material": 0,
+     "labor": 1200,
+     "keywords": [
+      "kapar",
+      "csiszol"
+     ]
+    },
+    {
+     "name": "Repedések javítása hálózással",
+     "unit": "fm",
+     "material": 400,
+     "labor": 1500,
+     "keywords": [
+      "repedés",
+      "hálóz"
+     ]
+    },
+    {
+     "name": "Alapozás (mélyalapozó)",
+     "unit": "m²",
+     "material": 250,
+     "labor": 500,
+     "keywords": [
+      "alapoz",
+      "mélyalap"
+     ]
+    },
+    {
+     "name": "Penészmentesítés",
+     "unit": "m²",
+     "material": 600,
+     "labor": 1500,
+     "keywords": [
+      "penész"
+     ]
+    },
+    {
+     "name": "Foltszigetelés (beázás, nikotin)",
+     "unit": "m²",
+     "material": 700,
+     "labor": 800,
+     "keywords": [
+      "foltszigetel",
+      "nikotin",
+      "beázás folt"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Festés",
+   "items": [
+    {
+     "name": "Glettelés + festés (2 réteg)",
+     "unit": "m²",
+     "material": 600,
+     "labor": 2400,
+     "keywords": [
+      "glett",
+      "festés",
+      "fest",
+      "glettelés"
+     ]
+    },
+    {
+     "name": "Festés (2 réteg, glettelés nélkül)",
+     "unit": "m²",
+     "material": 400,
+     "labor": 1300,
+     "keywords": [
+      "fest",
+      "festés",
+      "kifest"
+     ]
+    },
+    {
+     "name": "Mennyezet festése",
+     "unit": "m²",
+     "material": 450,
+     "labor": 1600,
+     "keywords": [
+      "mennyezet",
+      "plafon"
+     ]
+    },
+    {
+     "name": "Tisztasági festés (1 réteg)",
+     "unit": "m²",
+     "material": 250,
+     "labor": 900,
+     "keywords": [
+      "tisztasági",
+      "egy réteg",
+      "frissít"
+     ]
+    },
+    {
+     "name": "Színes festés (felár)",
+     "unit": "m²",
+     "material": 300,
+     "labor": 400,
+     "keywords": [
+      "színes",
+      "színre",
+      "sötét szín"
+     ]
+    },
+    {
+     "name": "Lépcsőház festése",
+     "unit": "m²",
+     "material": 500,
+     "labor": 1900,
+     "keywords": [
+      "lépcsőház"
+     ]
+    },
+    {
+     "name": "Mosható (latex) festés",
+     "unit": "m²",
+     "material": 700,
+     "labor": 1500,
+     "keywords": [
+      "latex",
+      "mosható",
+      "súrolható"
+     ]
+    },
+    {
+     "name": "Dekorfestés (effekt, márványozás)",
+     "unit": "m²",
+     "material": 2500,
+     "labor": 6000,
+     "keywords": [
+      "dekor",
+      "effekt",
+      "márvány"
+     ]
+    },
+    {
+     "name": "Tapétázás",
+     "unit": "m²",
+     "material": 0,
+     "labor": 2800,
+     "keywords": [
+      "tapéta",
+      "tapétáz"
+     ]
+    },
+    {
+     "name": "Fotótapéta, poszter felrakása",
+     "unit": "m²",
+     "material": 0,
+     "labor": 4000,
+     "keywords": [
+      "fotótapéta",
+      "poszter"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mázolás",
+   "items": [
+    {
+     "name": "Ajtó mázolása",
+     "unit": "db",
+     "material": 3500,
+     "labor": 12000,
+     "keywords": [
+      "ajtó",
+      "mázol"
+     ]
+    },
+    {
+     "name": "Ajtótok mázolása",
+     "unit": "db",
+     "material": 1500,
+     "labor": 6000,
+     "keywords": [
+      "ajtótok"
+     ]
+    },
+    {
+     "name": "Ablak mázolása (kétszárnyú)",
+     "unit": "db",
+     "material": 3000,
+     "labor": 14000,
+     "keywords": [
+      "ablak"
+     ]
+    },
+    {
+     "name": "Radiátor festése",
+     "unit": "db",
+     "material": 2500,
+     "labor": 9000,
+     "keywords": [
+      "radiátor",
+      "fűtőtest"
+     ]
+    },
+    {
+     "name": "Csövek festése",
+     "unit": "fm",
+     "material": 200,
+     "labor": 900,
+     "keywords": [
+      "csövek fest",
+      "csőfest",
+      "csöveket"
+     ]
+    },
+    {
+     "name": "Fa kerítés festése, lazúrozása",
+     "unit": "m²",
+     "material": 700,
+     "labor": 1800,
+     "keywords": [
+      "fa kerítés",
+      "lazúr"
+     ]
+    },
+    {
+     "name": "Fém kerítés, korlát festése",
+     "unit": "m²",
+     "material": 900,
+     "labor": 2500,
+     "keywords": [
+      "korlát",
+      "fém kerítés",
+      "rozsda",
+      "vaskerítés"
+     ]
+    },
+    {
+     "name": "Ereszcsatorna festése",
+     "unit": "fm",
+     "material": 400,
+     "labor": 1200,
+     "keywords": [
+      "eresz"
+     ]
+    },
+    {
+     "name": "Lambéria lakkozása",
+     "unit": "m²",
+     "material": 800,
+     "labor": 2200,
+     "keywords": [
+      "lambéria",
+      "lakkoz"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Homlokzat",
+   "items": [
+    {
+     "name": "Homlokzatfestés",
+     "unit": "m²",
+     "material": 900,
+     "labor": 2600,
+     "keywords": [
+      "homlokzat",
+      "külső fal"
+     ]
+    },
+    {
+     "name": "Homlokzat mosása (magasnyomású)",
+     "unit": "m²",
+     "material": 100,
+     "labor": 600,
+     "keywords": [
+      "homlokzatmos",
+      "magasnyomás",
+      "lemos"
+     ]
+    },
+    {
+     "name": "Lábazat festése",
+     "unit": "m²",
+     "material": 800,
+     "labor": 2000,
+     "keywords": [
+      "lábazat"
+     ]
+    },
+    {
+     "name": "Homlokzati repedésjavítás",
+     "unit": "fm",
+     "material": 600,
+     "labor": 2500,
+     "keywords": [
+      "homlokzati repedés"
+     ]
+    },
+    {
+     "name": "Állványozás",
+     "unit": "m²",
+     "material": 0,
+     "labor": 1200,
+     "keywords": [
+      "állvány"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Javítás",
+   "items": [
+    {
+     "name": "Foltjavítás, kisebb javítás",
+     "unit": "db",
+     "material": 300,
+     "labor": 4000,
+     "keywords": [
+      "foltjavít",
+      "kisebb javít",
+      "javítás"
+     ]
+    },
+    {
+     "name": "Beázás utáni helyreállítás",
+     "unit": "m²",
+     "material": 900,
+     "labor": 3000,
+     "keywords": [
+      "beázás után",
+      "ázás"
+     ]
+    },
+    {
+     "name": "Hézagok akrilozása",
+     "unit": "fm",
+     "material": 200,
+     "labor": 600,
+     "keywords": [
+      "akril",
+      "hézag"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kiszállás, egyéb",
+   "items": [
+    {
+     "name": "Kiszállás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 8000,
+     "keywords": [
+      "kiszáll"
+     ]
+    },
+    {
+     "name": "Helyszíni felmérés",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 6000,
+     "keywords": [
+      "felmér"
+     ]
+    },
+    {
+     "name": "Takarítás munka után",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 10000,
+     "keywords": [
+      "takarít"
+     ]
+    },
+    {
+     "name": "Munkaóra",
+     "unit": "óra",
+     "material": 0,
+     "labor": 7500,
+     "keywords": [
+      "munkaóra",
+      "óradíj"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Anyagok",
+   "items": [
+    {
+     "name": "Beltéri falfesték (diszperziós)",
+     "unit": "l",
+     "material": 1800,
+     "labor": 0,
+     "keywords": [
+      "falfesték",
+      "diszperziós"
+     ]
+    },
+    {
+     "name": "Glett anyag",
+     "unit": "kg",
+     "material": 400,
+     "labor": 0,
+     "keywords": [
+      "glettanyag",
+      "glett anyag"
+     ]
+    },
+    {
+     "name": "Mélyalapozó (anyag)",
+     "unit": "l",
+     "material": 900,
+     "labor": 0,
+     "keywords": [
+      "mélyalapozó anyag"
+     ]
+    },
+    {
+     "name": "Zománcfesték",
+     "unit": "l",
+     "material": 5500,
+     "labor": 0,
+     "keywords": [
+      "zománc"
+     ]
+    },
+    {
+     "name": "Takarófólia, festőszalag",
+     "unit": "klt",
+     "material": 4500,
+     "labor": 0,
+     "keywords": [
+      "festőszalag",
+      "takarófólia"
+     ]
+    }
+   ]
+  }
+ ]
+}

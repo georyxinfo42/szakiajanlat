@@ -1,0 +1,498 @@
+{
+ "trade": "villanyszerelo",
+ "categories": [
+  {
+   "name": "Kiépítés",
+   "items": [
+    {
+     "name": "Konnektor kiépítése",
+     "unit": "db",
+     "material": 2500,
+     "labor": 9000,
+     "keywords": [
+      "konnektor",
+      "dugalj",
+      "aljzat"
+     ]
+    },
+    {
+     "name": "Kapcsoló kiépítése",
+     "unit": "db",
+     "material": 2200,
+     "labor": 8000,
+     "keywords": [
+      "kapcsoló"
+     ]
+    },
+    {
+     "name": "Lámpa felszerelése",
+     "unit": "db",
+     "material": 0,
+     "labor": 7000,
+     "keywords": [
+      "lámpa",
+      "világítás",
+      "lámpatest"
+     ]
+    },
+    {
+     "name": "Falhoronyvésés + csövezés",
+     "unit": "fm",
+     "material": 400,
+     "labor": 2800,
+     "keywords": [
+      "horony",
+      "vésés",
+      "csövez"
+     ]
+    },
+    {
+     "name": "Kábelezés (3×2,5 mm²)",
+     "unit": "fm",
+     "material": 450,
+     "labor": 900,
+     "keywords": [
+      "kábel",
+      "vezeték",
+      "kábelez"
+     ]
+    },
+    {
+     "name": "Kábelezés világításhoz (3×1,5 mm²)",
+     "unit": "fm",
+     "material": 350,
+     "labor": 800,
+     "keywords": [
+      "világítási kábel",
+      "világításhoz"
+     ]
+    },
+    {
+     "name": "Háromfázisú kábelezés (5×2,5 mm²)",
+     "unit": "fm",
+     "material": 900,
+     "labor": 1100,
+     "keywords": [
+      "háromfázis",
+      "három fázis",
+      "ötér"
+     ]
+    },
+    {
+     "name": "Szerelvénydoboz elhelyezése",
+     "unit": "db",
+     "material": 300,
+     "labor": 2500,
+     "keywords": [
+      "szerelvénydoboz",
+      "kötődoboz",
+      "doboz"
+     ]
+    },
+    {
+     "name": "Új áramkör kiépítése",
+     "unit": "db",
+     "material": 8000,
+     "labor": 25000,
+     "keywords": [
+      "áramkör",
+      "új kör"
+     ]
+    },
+    {
+     "name": "Tűzhely, sütő bekötése",
+     "unit": "db",
+     "material": 2000,
+     "labor": 12000,
+     "keywords": [
+      "tűzhely",
+      "sütő",
+      "főzőlap",
+      "indukci"
+     ]
+    },
+    {
+     "name": "Mosógép, mosogatógép bekötése",
+     "unit": "db",
+     "material": 1500,
+     "labor": 7000,
+     "keywords": [
+      "mosógép",
+      "mosogatógép"
+     ]
+    },
+    {
+     "name": "Kültéri lámpa mozgásérzékelővel",
+     "unit": "db",
+     "material": 0,
+     "labor": 9000,
+     "keywords": [
+      "mozgásérzékel",
+      "kültéri lámpa"
+     ]
+    },
+    {
+     "name": "LED szalag szerelése",
+     "unit": "fm",
+     "material": 3500,
+     "labor": 3000,
+     "keywords": [
+      "led szalag",
+      "ledszalag",
+      "led sáv"
+     ]
+    },
+    {
+     "name": "Spotlámpa beépítése",
+     "unit": "db",
+     "material": 0,
+     "labor": 4500,
+     "keywords": [
+      "spot",
+      "beépített lámpa"
+     ]
+    },
+    {
+     "name": "Csillár felszerelése",
+     "unit": "db",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "csillár"
+     ]
+    },
+    {
+     "name": "Csengő, kaputelefon szerelése",
+     "unit": "db",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "kaputelefon",
+      "csengő"
+     ]
+    },
+    {
+     "name": "Hálózati (UTP) kábelezés",
+     "unit": "fm",
+     "material": 300,
+     "labor": 900,
+     "keywords": [
+      "utp",
+      "internet",
+      "hálózati"
+     ]
+    },
+    {
+     "name": "TV, antenna kábelezés",
+     "unit": "fm",
+     "material": 250,
+     "labor": 800,
+     "keywords": [
+      "antenna",
+      "koax",
+      "tv kábel"
+     ]
+    },
+    {
+     "name": "Villanybojler bekötése",
+     "unit": "db",
+     "material": 3000,
+     "labor": 15000,
+     "keywords": [
+      "bojler"
+     ]
+    },
+    {
+     "name": "Klíma elektromos bekötése",
+     "unit": "db",
+     "material": 3000,
+     "labor": 15000,
+     "keywords": [
+      "klíma"
+     ]
+    },
+    {
+     "name": "Elektromos autótöltő (wallbox) telepítése",
+     "unit": "db",
+     "material": 0,
+     "labor": 60000,
+     "keywords": [
+      "wallbox",
+      "autótöltő",
+      "töltő"
+     ]
+    },
+    {
+     "name": "Napelemes rendszer AC oldali bekötése",
+     "unit": "db",
+     "material": 0,
+     "labor": 45000,
+     "keywords": [
+      "napelem",
+      "inverter"
+     ]
+    },
+    {
+     "name": "Okoskapcsoló, okosotthon eszköz",
+     "unit": "db",
+     "material": 0,
+     "labor": 6000,
+     "keywords": [
+      "okos"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Elosztó, védelem",
+   "items": [
+    {
+     "name": "Elosztószekrény cseréje",
+     "unit": "db",
+     "material": 45000,
+     "labor": 45000,
+     "keywords": [
+      "elosztó",
+      "biztosítéktábla",
+      "szekrény"
+     ]
+    },
+    {
+     "name": "Mérőhely (villanyóra-szekrény) kialakítása",
+     "unit": "db",
+     "material": 120000,
+     "labor": 60000,
+     "keywords": [
+      "mérőhely",
+      "villanyóra",
+      "óraszekrény"
+     ]
+    },
+    {
+     "name": "Kismegszakító cseréje",
+     "unit": "db",
+     "material": 3500,
+     "labor": 4000,
+     "keywords": [
+      "kismegszakító",
+      "biztosíték"
+     ]
+    },
+    {
+     "name": "Fi-relé beépítése",
+     "unit": "db",
+     "material": 14000,
+     "labor": 8000,
+     "keywords": [
+      "fi relé",
+      "fi-relé",
+      "áramvédő"
+     ]
+    },
+    {
+     "name": "Túlfeszültség-védelem",
+     "unit": "db",
+     "material": 25000,
+     "labor": 12000,
+     "keywords": [
+      "túlfeszültség",
+      "villámvéd"
+     ]
+    },
+    {
+     "name": "Földelés kiépítése",
+     "unit": "db",
+     "material": 15000,
+     "labor": 25000,
+     "keywords": [
+      "földel"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Felújítás, javítás",
+   "items": [
+    {
+     "name": "Teljes lakás villanyfelújítása",
+     "unit": "m²",
+     "material": 6000,
+     "labor": 9000,
+     "keywords": [
+      "teljes felújít",
+      "komplett",
+      "lakás villany"
+     ]
+    },
+    {
+     "name": "Régi vezetékek bontása",
+     "unit": "fm",
+     "material": 0,
+     "labor": 400,
+     "keywords": [
+      "régi vezeték",
+      "bont"
+     ]
+    },
+    {
+     "name": "Horony visszavakolása",
+     "unit": "fm",
+     "material": 300,
+     "labor": 1200,
+     "keywords": [
+      "visszavakol",
+      "bevakol"
+     ]
+    },
+    {
+     "name": "Hibakeresés",
+     "unit": "óra",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "hibakeres",
+      "zárlat",
+      "nem működik",
+      "leold"
+     ]
+    },
+    {
+     "name": "Konnektor, kapcsoló cseréje",
+     "unit": "db",
+     "material": 1800,
+     "labor": 4500,
+     "keywords": [
+      "konnektor cser",
+      "kapcsoló cser",
+      "konnektorcser"
+     ]
+    },
+    {
+     "name": "Foglalat cseréje, lámpa javítása",
+     "unit": "db",
+     "material": 800,
+     "labor": 5000,
+     "keywords": [
+      "foglalat",
+      "lámpa javít"
+     ]
+    },
+    {
+     "name": "Munkaóra",
+     "unit": "óra",
+     "material": 0,
+     "labor": 10000,
+     "keywords": [
+      "munkaóra",
+      "óradíj"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mérés",
+   "items": [
+    {
+     "name": "Érintésvédelmi mérés",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 25000,
+     "keywords": [
+      "mérés",
+      "érintésvédelm",
+      "jegyzőkönyv"
+     ]
+    },
+    {
+     "name": "Villamos biztonsági felülvizsgálat",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 35000,
+     "keywords": [
+      "felülvizsgál",
+      "vbf"
+     ]
+    },
+    {
+     "name": "Szigetelési ellenállás mérése",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "szigetelési ellenállás",
+      "szigetelésmér"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kiszállás",
+   "items": [
+    {
+     "name": "Kiszállás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 8000,
+     "keywords": [
+      "kiszáll"
+     ]
+    },
+    {
+     "name": "Sürgős kiszállás (este, hétvégén)",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 20000,
+     "keywords": [
+      "sürgős",
+      "hétvég",
+      "éjszak"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Anyagok",
+   "items": [
+    {
+     "name": "Konnektor (szerelvény)",
+     "unit": "db",
+     "material": 2200,
+     "labor": 0,
+     "keywords": [
+      "konnektor anyag",
+      "dugalj anyag"
+     ]
+    },
+    {
+     "name": "Kismegszakító B16 (anyag)",
+     "unit": "db",
+     "material": 2500,
+     "labor": 0,
+     "keywords": [
+      "b16"
+     ]
+    },
+    {
+     "name": "Védőcső (flexibilis)",
+     "unit": "fm",
+     "material": 150,
+     "labor": 0,
+     "keywords": [
+      "védőcső",
+      "gégecső"
+     ]
+    },
+    {
+     "name": "Mennyezeti LED lámpatest",
+     "unit": "db",
+     "material": 9000,
+     "labor": 0,
+     "keywords": [
+      "mennyezeti lámpa",
+      "lámpatest anyag"
+     ]
+    }
+   ]
+  }
+ ]
+}

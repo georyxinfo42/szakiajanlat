@@ -1,0 +1,520 @@
+{
+ "trade": "burkolo",
+ "categories": [
+  {
+   "name": "Bontás, előkészítés",
+   "items": [
+    {
+     "name": "Régi burkolat bontása",
+     "unit": "m²",
+     "material": 0,
+     "labor": 3500,
+     "keywords": [
+      "bont",
+      "régi burkolat",
+      "leverés"
+     ]
+    },
+    {
+     "name": "Csempe leverése falról",
+     "unit": "m²",
+     "material": 0,
+     "labor": 3200,
+     "keywords": [
+      "csempe lever",
+      "falról lever",
+      "csempe bont"
+     ]
+    },
+    {
+     "name": "Ragasztóréteg eltávolítása, felcsiszolás",
+     "unit": "m²",
+     "material": 0,
+     "labor": 2000,
+     "keywords": [
+      "ragasztóréteg",
+      "felcsiszol",
+      "habarcs eltávolít"
+     ]
+    },
+    {
+     "name": "Szaniterek leszerelése",
+     "unit": "db",
+     "material": 0,
+     "labor": 6000,
+     "keywords": [
+      "szaniter",
+      "leszerel"
+     ]
+    },
+    {
+     "name": "Sitt zsákolása, lehordása",
+     "unit": "m²",
+     "material": 0,
+     "labor": 800,
+     "keywords": [
+      "zsákol",
+      "lehord",
+      "sittzsák"
+     ]
+    },
+    {
+     "name": "Sittszállítás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 30000,
+     "keywords": [
+      "sitt",
+      "konténer",
+      "törmelék"
+     ]
+    },
+    {
+     "name": "Mélyalapozás",
+     "unit": "m²",
+     "material": 250,
+     "labor": 400,
+     "keywords": [
+      "mélyalap",
+      "alapoz"
+     ]
+    },
+    {
+     "name": "Aljzatkiegyenlítés",
+     "unit": "m²",
+     "material": 1200,
+     "labor": 2500,
+     "keywords": [
+      "aljzat",
+      "kiegyenlít",
+      "önterül"
+     ]
+    },
+    {
+     "name": "Fal kiegyenesítése javítóhabarccsal",
+     "unit": "m²",
+     "material": 1500,
+     "labor": 3500,
+     "keywords": [
+      "kiegyenesít",
+      "javítóhabarcs",
+      "falegyenesít"
+     ]
+    },
+    {
+     "name": "Vízszigetelés (kenhető)",
+     "unit": "m²",
+     "material": 2200,
+     "labor": 3000,
+     "keywords": [
+      "szigetel",
+      "kenhető",
+      "vízszigetel"
+     ]
+    },
+    {
+     "name": "Hajlaterősítő szalag",
+     "unit": "fm",
+     "material": 600,
+     "labor": 800,
+     "keywords": [
+      "hajlaterősít",
+      "sarokszalag",
+      "szigetelőszalag"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Burkolás",
+   "items": [
+    {
+     "name": "Hidegburkolás (padló)",
+     "unit": "m²",
+     "material": 0,
+     "labor": 9500,
+     "keywords": [
+      "padló",
+      "padlóburkol",
+      "hidegburkol",
+      "csempéz",
+      "lapoz",
+      "burkol"
+     ]
+    },
+    {
+     "name": "Falburkolás (csempézés)",
+     "unit": "m²",
+     "material": 0,
+     "labor": 10500,
+     "keywords": [
+      "fal",
+      "falburkol",
+      "csempe",
+      "csempéz"
+     ]
+    },
+    {
+     "name": "Nagylapos burkolás (60×120 felett)",
+     "unit": "m²",
+     "material": 0,
+     "labor": 14000,
+     "keywords": [
+      "nagylap",
+      "nagy lap",
+      "120"
+     ]
+    },
+    {
+     "name": "Mozaikburkolás",
+     "unit": "m²",
+     "material": 0,
+     "labor": 18000,
+     "keywords": [
+      "mozaik"
+     ]
+    },
+    {
+     "name": "Teraszburkolás (fagyálló, lejtésképzéssel)",
+     "unit": "m²",
+     "material": 0,
+     "labor": 13000,
+     "keywords": [
+      "terasz",
+      "fagyálló",
+      "kültéri burkol"
+     ]
+    },
+    {
+     "name": "Lábazat burkolása",
+     "unit": "fm",
+     "material": 0,
+     "labor": 2500,
+     "keywords": [
+      "lábazat",
+      "szegély"
+     ]
+    },
+    {
+     "name": "Lépcsőburkolás",
+     "unit": "fm",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "lépcső"
+     ]
+    },
+    {
+     "name": "Ablakpárkány burkolása",
+     "unit": "fm",
+     "material": 0,
+     "labor": 5500,
+     "keywords": [
+      "párkány"
+     ]
+    },
+    {
+     "name": "Zuhanytálca nélküli zuhany (lejtésképzés, burkolás)",
+     "unit": "m²",
+     "material": 0,
+     "labor": 16000,
+     "keywords": [
+      "walk-in",
+      "tálca nélk",
+      "lejtésképz"
+     ]
+    },
+    {
+     "name": "Folyóka beépítése",
+     "unit": "db",
+     "material": 0,
+     "labor": 18000,
+     "keywords": [
+      "folyóka"
+     ]
+    },
+    {
+     "name": "Padlóösszefolyó beépítése",
+     "unit": "db",
+     "material": 0,
+     "labor": 9000,
+     "keywords": [
+      "összefolyó"
+     ]
+    },
+    {
+     "name": "Kádkötény burkolása",
+     "unit": "db",
+     "material": 0,
+     "labor": 22000,
+     "keywords": [
+      "kádkötény",
+      "kád burkol",
+      "kád elé"
+     ]
+    },
+    {
+     "name": "Fülke, polc burkolása",
+     "unit": "db",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "fülke",
+      "nisa"
+     ]
+    },
+    {
+     "name": "Átlós vagy mintás rakás (felár)",
+     "unit": "m²",
+     "material": 0,
+     "labor": 2500,
+     "keywords": [
+      "átlós",
+      "mintás",
+      "halszálka"
+     ]
+    },
+    {
+     "name": "Lyukfúrás, kivágás a burkolatba",
+     "unit": "db",
+     "material": 0,
+     "labor": 1500,
+     "keywords": [
+      "lyukfúr",
+      "gyémántfúr"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fugázás, befejezés",
+   "items": [
+    {
+     "name": "Fugázás",
+     "unit": "m²",
+     "material": 600,
+     "labor": 1500,
+     "keywords": [
+      "fugáz",
+      "fuga"
+     ]
+    },
+    {
+     "name": "Epoxi fugázás",
+     "unit": "m²",
+     "material": 3500,
+     "labor": 3500,
+     "keywords": [
+      "epoxi"
+     ]
+    },
+    {
+     "name": "Szilikonozás",
+     "unit": "fm",
+     "material": 300,
+     "labor": 900,
+     "keywords": [
+      "szilikonoz"
+     ]
+    },
+    {
+     "name": "Élvédő / profil elhelyezése",
+     "unit": "fm",
+     "material": 900,
+     "labor": 1500,
+     "keywords": [
+      "élvédő",
+      "profil",
+      "élzáró"
+     ]
+    },
+    {
+     "name": "Dilatációs profil",
+     "unit": "fm",
+     "material": 2500,
+     "labor": 1500,
+     "keywords": [
+      "dilatáci"
+     ]
+    },
+    {
+     "name": "Takarítás munka után",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "takarít",
+      "végtakarít"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Javítás",
+   "items": [
+    {
+     "name": "Törött csempe cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 6500,
+     "keywords": [
+      "törött",
+      "egy csempe",
+      "csempecser"
+     ]
+    },
+    {
+     "name": "Újrafugázás, fugajavítás",
+     "unit": "m²",
+     "material": 500,
+     "labor": 2500,
+     "keywords": [
+      "újrafugáz",
+      "fugajavít",
+      "fuga javít"
+     ]
+    },
+    {
+     "name": "Szilikon cseréje (kád, zuhany)",
+     "unit": "fm",
+     "material": 300,
+     "labor": 1500,
+     "keywords": [
+      "szilikon cser",
+      "penészes szilikon",
+      "szilikoncser"
+     ]
+    },
+    {
+     "name": "Kisebb javítás (óradíj)",
+     "unit": "óra",
+     "material": 0,
+     "labor": 9000,
+     "keywords": [
+      "javít",
+      "óradíj",
+      "kisebb munka"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kiszállás, felmérés",
+   "items": [
+    {
+     "name": "Kiszállás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 10000,
+     "keywords": [
+      "kiszáll"
+     ]
+    },
+    {
+     "name": "Helyszíni felmérés",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 8000,
+     "keywords": [
+      "felmér",
+      "helyszíni"
+     ]
+    },
+    {
+     "name": "Anyagbeszerzés, szállítás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "anyagbeszerz",
+      "anyagszállít",
+      "beszerz"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Anyagok",
+   "items": [
+    {
+     "name": "Csemperagasztó",
+     "unit": "m²",
+     "material": 1500,
+     "labor": 0,
+     "keywords": [
+      "ragasztó",
+      "csemperagasztó"
+     ]
+    },
+    {
+     "name": "Flexibilis ragasztó (C2TE S1)",
+     "unit": "m²",
+     "material": 2400,
+     "labor": 0,
+     "keywords": [
+      "flexibilis",
+      "c2te"
+     ]
+    },
+    {
+     "name": "Fugázóanyag",
+     "unit": "m²",
+     "material": 600,
+     "labor": 0,
+     "keywords": [
+      "fugázóanyag",
+      "fugaanyag"
+     ]
+    },
+    {
+     "name": "Padlólap (középkategória)",
+     "unit": "m²",
+     "material": 6500,
+     "labor": 0,
+     "keywords": [
+      "padlólap",
+      "járólap"
+     ]
+    },
+    {
+     "name": "Falicsempe (középkategória)",
+     "unit": "m²",
+     "material": 6000,
+     "labor": 0,
+     "keywords": [
+      "falicsempe",
+      "csempe anyag"
+     ]
+    },
+    {
+     "name": "Nagylap 60×120 (anyag)",
+     "unit": "m²",
+     "material": 12000,
+     "labor": 0,
+     "keywords": [
+      "nagylap anyag"
+     ]
+    },
+    {
+     "name": "Szilikon (kartus)",
+     "unit": "db",
+     "material": 2500,
+     "labor": 0,
+     "keywords": [
+      "kartus"
+     ]
+    },
+    {
+     "name": "Szintezőrendszer, ékek",
+     "unit": "m²",
+     "material": 400,
+     "labor": 0,
+     "keywords": [
+      "szintező",
+      "klipsz"
+     ]
+    }
+   ]
+  }
+ ]
+}

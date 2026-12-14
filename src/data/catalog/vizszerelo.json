@@ -1,0 +1,515 @@
+{
+ "trade": "vizszerelo",
+ "categories": [
+  {
+   "name": "Szaniterek",
+   "items": [
+    {
+     "name": "Csaptelep cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 9000,
+     "keywords": [
+      "csaptelep",
+      "csap"
+     ]
+    },
+    {
+     "name": "WC cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 18000,
+     "keywords": [
+      "wc",
+      "vécé",
+      "toalett"
+     ]
+    },
+    {
+     "name": "Falba építhető WC-tartály beépítése",
+     "unit": "db",
+     "material": 0,
+     "labor": 35000,
+     "keywords": [
+      "geberit",
+      "beépíthető",
+      "falsík",
+      "wc tartály"
+     ]
+    },
+    {
+     "name": "WC-tartály javítása (töltő-, ürítőszelep)",
+     "unit": "db",
+     "material": 3500,
+     "labor": 9000,
+     "keywords": [
+      "tartály javít",
+      "öblít",
+      "ürítőszelep",
+      "töltőszelep"
+     ]
+    },
+    {
+     "name": "Mosdó felszerelése",
+     "unit": "db",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "mosdó",
+      "kézmosó"
+     ]
+    },
+    {
+     "name": "Mosogató bekötése",
+     "unit": "db",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "mosogató"
+     ]
+    },
+    {
+     "name": "Mosógép, mosogatógép bekötése",
+     "unit": "db",
+     "material": 1500,
+     "labor": 9000,
+     "keywords": [
+      "mosógép",
+      "mosogatógép"
+     ]
+    },
+    {
+     "name": "Zuhanytálca beépítése",
+     "unit": "db",
+     "material": 0,
+     "labor": 25000,
+     "keywords": [
+      "zuhanytálca",
+      "zuhany"
+     ]
+    },
+    {
+     "name": "Zuhanykabin felszerelése",
+     "unit": "db",
+     "material": 0,
+     "labor": 22000,
+     "keywords": [
+      "zuhanykabin",
+      "kabin"
+     ]
+    },
+    {
+     "name": "Fürdőkád beépítése",
+     "unit": "db",
+     "material": 0,
+     "labor": 30000,
+     "keywords": [
+      "kád",
+      "fürdőkád"
+     ]
+    },
+    {
+     "name": "Szifon cseréje",
+     "unit": "db",
+     "material": 2500,
+     "labor": 5000,
+     "keywords": [
+      "szifon"
+     ]
+    },
+    {
+     "name": "Sarokszelep cseréje",
+     "unit": "db",
+     "material": 2500,
+     "labor": 4500,
+     "keywords": [
+      "sarokszelep"
+     ]
+    },
+    {
+     "name": "Főelzáró cseréje",
+     "unit": "db",
+     "material": 6000,
+     "labor": 9000,
+     "keywords": [
+      "főelzáró",
+      "főcsap"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Csövek",
+   "items": [
+    {
+     "name": "Vízvezeték kiépítése (ötrétegű cső)",
+     "unit": "fm",
+     "material": 1800,
+     "labor": 4500,
+     "keywords": [
+      "vízvezeték",
+      "cső",
+      "csövez",
+      "ötrétegű"
+     ]
+    },
+    {
+     "name": "Lefolyó kiépítése (KG/PVC)",
+     "unit": "fm",
+     "material": 1500,
+     "labor": 4000,
+     "keywords": [
+      "lefolyó",
+      "csatorna",
+      "kg cső"
+     ]
+    },
+    {
+     "name": "Régi acélcső cseréje",
+     "unit": "fm",
+     "material": 2000,
+     "labor": 5500,
+     "keywords": [
+      "acélcső",
+      "horganyzott",
+      "régi cső"
+     ]
+    },
+    {
+     "name": "Csőtörés javítása",
+     "unit": "alkalom",
+     "material": 3000,
+     "labor": 18000,
+     "keywords": [
+      "csőtörés",
+      "csepeg",
+      "szivárg"
+     ]
+    },
+    {
+     "name": "Nyomáspróba",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "nyomáspróba"
+     ]
+    },
+    {
+     "name": "Vízszűrő beépítése",
+     "unit": "db",
+     "material": 15000,
+     "labor": 9000,
+     "keywords": [
+      "vízszűrő"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fűtés",
+   "items": [
+    {
+     "name": "Radiátor cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 22000,
+     "keywords": [
+      "radiátor",
+      "fűtőtest"
+     ]
+    },
+    {
+     "name": "Radiátor felszerelése új helyre (csövezéssel)",
+     "unit": "db",
+     "material": 0,
+     "labor": 35000,
+     "keywords": [
+      "új radiátor",
+      "radiátor bekötés"
+     ]
+    },
+    {
+     "name": "Radiátor légtelenítése",
+     "unit": "db",
+     "material": 0,
+     "labor": 2500,
+     "keywords": [
+      "légtelenít"
+     ]
+    },
+    {
+     "name": "Termosztatikus szelep cseréje",
+     "unit": "db",
+     "material": 9000,
+     "labor": 6000,
+     "keywords": [
+      "termosztatikus",
+      "termofej",
+      "radiátorszelep"
+     ]
+    },
+    {
+     "name": "Fűtési rendszer átmosása",
+     "unit": "alkalom",
+     "material": 15000,
+     "labor": 35000,
+     "keywords": [
+      "átmos",
+      "iszap"
+     ]
+    },
+    {
+     "name": "Padlófűtés kiépítése",
+     "unit": "m²",
+     "material": 6000,
+     "labor": 5000,
+     "keywords": [
+      "padlófűtés"
+     ]
+    },
+    {
+     "name": "Osztó-gyűjtő beépítése",
+     "unit": "db",
+     "material": 45000,
+     "labor": 25000,
+     "keywords": [
+      "osztó",
+      "gyűjtő"
+     ]
+    },
+    {
+     "name": "Gázkazán cseréje (kondenzációs)",
+     "unit": "db",
+     "material": 0,
+     "labor": 120000,
+     "keywords": [
+      "kazán",
+      "gázkazán",
+      "kondenzációs"
+     ]
+    },
+    {
+     "name": "Kazán éves karbantartása",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 25000,
+     "keywords": [
+      "kazán karbantart",
+      "kazán tisztít",
+      "éves karbantart"
+     ]
+    },
+    {
+     "name": "Fűtés feltöltése, nyomás beállítása",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 6000,
+     "keywords": [
+      "feltölt",
+      "nyomás beáll"
+     ]
+    },
+    {
+     "name": "Tágulási tartály cseréje",
+     "unit": "db",
+     "material": 15000,
+     "labor": 12000,
+     "keywords": [
+      "tágulási"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gáz, melegvíz",
+   "items": [
+    {
+     "name": "Gázvezeték szerelése",
+     "unit": "fm",
+     "material": 4000,
+     "labor": 9000,
+     "keywords": [
+      "gázvezeték",
+      "gázcső"
+     ]
+    },
+    {
+     "name": "Gáztűzhely bekötése",
+     "unit": "db",
+     "material": 2000,
+     "labor": 12000,
+     "keywords": [
+      "gáztűzhely"
+     ]
+    },
+    {
+     "name": "Gázszivárgás vizsgálata",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "gázszivárg",
+      "gázszag"
+     ]
+    },
+    {
+     "name": "Bojler cseréje",
+     "unit": "db",
+     "material": 0,
+     "labor": 25000,
+     "keywords": [
+      "bojler",
+      "vízmelegítő"
+     ]
+    },
+    {
+     "name": "Bojler vízkőtelenítése",
+     "unit": "db",
+     "material": 3000,
+     "labor": 15000,
+     "keywords": [
+      "vízkő"
+     ]
+    },
+    {
+     "name": "Átfolyós vízmelegítő (cirkó) bekötése",
+     "unit": "db",
+     "material": 0,
+     "labor": 30000,
+     "keywords": [
+      "átfolyós",
+      "cirkó"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dugulás",
+   "items": [
+    {
+     "name": "Duguláselhárítás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 18000,
+     "keywords": [
+      "dugulás",
+      "eldugul"
+     ]
+    },
+    {
+     "name": "Gépi duguláselhárítás (spirál)",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 28000,
+     "keywords": [
+      "spirál",
+      "gépi",
+      "géppel"
+     ]
+    },
+    {
+     "name": "Csatornakamerás vizsgálat",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 25000,
+     "keywords": [
+      "kamerás",
+      "csatornakamera"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kiszállás, egyéb",
+   "items": [
+    {
+     "name": "Kiszállás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 8000,
+     "keywords": [
+      "kiszáll"
+     ]
+    },
+    {
+     "name": "Sürgős kiszállás (éjjel, hétvégén)",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 20000,
+     "keywords": [
+      "sürgős",
+      "éjszak",
+      "éjjel",
+      "hétvég"
+     ]
+    },
+    {
+     "name": "Hibafeltárás, falbontás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "hibafeltár",
+      "feltár",
+      "falbont"
+     ]
+    },
+    {
+     "name": "Munkaóra",
+     "unit": "óra",
+     "material": 0,
+     "labor": 10000,
+     "keywords": [
+      "munkaóra",
+      "óradíj"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Anyagok",
+   "items": [
+    {
+     "name": "Csaptelep (középkategória)",
+     "unit": "db",
+     "material": 22000,
+     "labor": 0,
+     "keywords": [
+      "csaptelep anyag",
+      "új csaptelep"
+     ]
+    },
+    {
+     "name": "Fittingek, idomok",
+     "unit": "klt",
+     "material": 6000,
+     "labor": 0,
+     "keywords": [
+      "fitting",
+      "idom"
+     ]
+    },
+    {
+     "name": "Flexibilis bekötőcső",
+     "unit": "db",
+     "material": 1500,
+     "labor": 0,
+     "keywords": [
+      "flexi",
+      "bekötőcső"
+     ]
+    },
+    {
+     "name": "Lapradiátor (600×1000)",
+     "unit": "db",
+     "material": 45000,
+     "labor": 0,
+     "keywords": [
+      "lapradiátor"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -23,6 +23,7 @@ const UNIT_DISPLAY: Record<string, string> = {
   kg: "kg",
   alkalom: "alkalom",
   klt: "klt",
+  liter: "l",
 };
 
 const DISPLAY_TO_TOKEN: Record<string, string> = Object.fromEntries(
@@ -36,7 +37,7 @@ const w = (src: string) => new RegExp(`${L}(?:${src})${R}`, "gu");
 
 /**
  * Normalize text but keep accents (for display): numbers, decimal commas, units, dimensions.
- * Unit words become ASCII tokens: m2, m3, fm, db, ora, nap, kg, alkalom.
+ * Unit words become ASCII tokens: m2, m3, fm, db, ora, nap, kg, alkalom, liter.
  */
 export function normalize(input: string): string {
   let s = replaceNumberWords(input.toLowerCase());
@@ -59,6 +60,7 @@ export function normalize(input: string): string {
     [w(String.raw`nap(?:ot|ig|nyi|os)?`), " nap "],
     [w(String.raw`kil[oó](?:gramm)?\p{L}*|kg`), " kg "],
     [w(String.raw`alkal(?:om|mat|ommal)`), " alkalom "],
+    [w(String.raw`liter\p{L}*|l`), " liter "],
   ];
   for (const [re, tok] of units) s = s.replace(re, tok);
   return s.replace(/\s+/g, " ").trim();
@@ -91,7 +93,7 @@ export function extractNumbers(segment: string): Extracted {
   let quantity: number | null = null;
   let unit: string | null = null;
   // prefer "number + unit"
-  const qu = rest.match(/(\d+(?:\.\d+)?)\s*(m2|m3|fm|db|ora|nap|kg|alkalom)\b/);
+  const qu = rest.match(/(\d+(?:\.\d+)?)\s*(m2|m3|fm|db|ora|nap|kg|alkalom|liter)\b/);
   if (qu) {
     quantity = Number(qu[1]);
     unit = qu[2];
@@ -102,7 +104,7 @@ export function extractNumbers(segment: string): Extracted {
       quantity = Number(q[1]);
       rest = rest.replace(q[0], " ");
     }
-    const u = rest.match(/\b(m2|m3|fm|db|ora|nap|kg|alkalom)\b/);
+    const u = rest.match(/\b(m2|m3|fm|db|ora|nap|kg|alkalom|liter)\b/);
     if (u) {
       unit = u[1];
       rest = rest.replace(u[0], " ");

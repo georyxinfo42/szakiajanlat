@@ -1,0 +1,435 @@
+{
+ "trade": "gipszkartonos",
+ "categories": [
+  {
+   "name": "Falak",
+   "items": [
+    {
+     "name": "Gipszkarton válaszfal (dupla borítás)",
+     "unit": "m²",
+     "material": 7500,
+     "labor": 8000,
+     "keywords": [
+      "válaszfal",
+      "gipszkarton fal",
+      "fal"
+     ]
+    },
+    {
+     "name": "Gipszkarton válaszfal (szimpla borítás)",
+     "unit": "m²",
+     "material": 5500,
+     "labor": 6500,
+     "keywords": [
+      "szimpla",
+      "egy réteg"
+     ]
+    },
+    {
+     "name": "Gipszkarton előtétfal",
+     "unit": "m²",
+     "material": 4000,
+     "labor": 5500,
+     "keywords": [
+      "előtétfal",
+      "előtét"
+     ]
+    },
+    {
+     "name": "Impregnált gipszkarton fal (vizes helyiség)",
+     "unit": "m²",
+     "material": 6500,
+     "labor": 8000,
+     "keywords": [
+      "impregnált",
+      "vizes helyiség",
+      "zöld karton"
+     ]
+    },
+    {
+     "name": "Tűzgátló gipszkarton fal",
+     "unit": "m²",
+     "material": 8000,
+     "labor": 8500,
+     "keywords": [
+      "tűzgátló",
+      "tűzálló"
+     ]
+    },
+    {
+     "name": "Íves fal",
+     "unit": "m²",
+     "material": 9000,
+     "labor": 14000,
+     "keywords": [
+      "íves"
+     ]
+    },
+    {
+     "name": "Tetőtéri térdfal",
+     "unit": "m²",
+     "material": 5000,
+     "labor": 6500,
+     "keywords": [
+      "térdfal"
+     ]
+    },
+    {
+     "name": "Ajtónyílás kialakítása (UA profillal)",
+     "unit": "db",
+     "material": 12000,
+     "labor": 15000,
+     "keywords": [
+      "ajtónyílás",
+      "ua profil",
+      "ajtókeret"
+     ]
+    },
+    {
+     "name": "Beépített polc, szekrény gipszkartonból",
+     "unit": "m²",
+     "material": 6000,
+     "labor": 12000,
+     "keywords": [
+      "beépített",
+      "polc",
+      "szekrény"
+     ]
+    },
+    {
+     "name": "Falsík WC-tartály elé",
+     "unit": "db",
+     "material": 8000,
+     "labor": 15000,
+     "keywords": [
+      "wc elé",
+      "tartály elé",
+      "falsík"
+     ]
+    },
+    {
+     "name": "Kádkötény gipszkartonból",
+     "unit": "db",
+     "material": 6000,
+     "labor": 15000,
+     "keywords": [
+      "kádkötény"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mennyezet, tetőtér",
+   "items": [
+    {
+     "name": "Gipszkarton álmennyezet",
+     "unit": "m²",
+     "material": 4500,
+     "labor": 6500,
+     "keywords": [
+      "álmennyezet",
+      "mennyezet",
+      "plafon"
+     ]
+    },
+    {
+     "name": "Kazettás (raszteres) álmennyezet",
+     "unit": "m²",
+     "material": 4000,
+     "labor": 4500,
+     "keywords": [
+      "kazettás álmennyezet",
+      "kazettás",
+      "raszteres álmennyezet",
+      "armstrong"
+     ]
+    },
+    {
+     "name": "Lépcsős, szintkülönbséges álmennyezet",
+     "unit": "m²",
+     "material": 5500,
+     "labor": 9000,
+     "keywords": [
+      "lépcsős",
+      "szintkülönbség"
+     ]
+    },
+    {
+     "name": "Akusztikus álmennyezet",
+     "unit": "m²",
+     "material": 8000,
+     "labor": 6000,
+     "keywords": [
+      "akusztik",
+      "hangelnyel"
+     ]
+    },
+    {
+     "name": "Rejtett világítás helyének kialakítása",
+     "unit": "fm",
+     "material": 1500,
+     "labor": 4000,
+     "keywords": [
+      "rejtett",
+      "ledsáv",
+      "világítás helye"
+     ]
+    },
+    {
+     "name": "Tetőtér-beépítés borítása",
+     "unit": "m²",
+     "material": 5500,
+     "labor": 7500,
+     "keywords": [
+      "tetőtér",
+      "ferde"
+     ]
+    },
+    {
+     "name": "Tetőtéri szigetelés (kőzetgyapot, 20 cm)",
+     "unit": "m²",
+     "material": 6500,
+     "labor": 2500,
+     "keywords": [
+      "tetőtéri szigetel",
+      "20 cm"
+     ]
+    },
+    {
+     "name": "Párazáró fólia",
+     "unit": "m²",
+     "material": 400,
+     "labor": 500,
+     "keywords": [
+      "párazáró",
+      "fólia"
+     ]
+    },
+    {
+     "name": "Szigetelés (kőzetgyapot) a falba",
+     "unit": "m²",
+     "material": 2500,
+     "labor": 1200,
+     "keywords": [
+      "kőzetgyapot",
+      "üveggyapot",
+      "hangszigetel",
+      "szigetel"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Befejezés",
+   "items": [
+    {
+     "name": "Hézagolás, glettelés",
+     "unit": "m²",
+     "material": 400,
+     "labor": 1800,
+     "keywords": [
+      "hézagol",
+      "glett"
+     ]
+    },
+    {
+     "name": "Teljes felületű glettelés (Q3)",
+     "unit": "m²",
+     "material": 500,
+     "labor": 2200,
+     "keywords": [
+      "teljes felület",
+      "q3",
+      "q4"
+     ]
+    },
+    {
+     "name": "Élvédő elhelyezése",
+     "unit": "fm",
+     "material": 400,
+     "labor": 900,
+     "keywords": [
+      "élvédő",
+      "sarokvéd"
+     ]
+    },
+    {
+     "name": "Festés gipszkartonra (2 réteg)",
+     "unit": "m²",
+     "material": 450,
+     "labor": 1400,
+     "keywords": [
+      "festés",
+      "fest"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Javítás, egyéb",
+   "items": [
+    {
+     "name": "Revíziós ajtó beépítése",
+     "unit": "db",
+     "material": 9000,
+     "labor": 6000,
+     "keywords": [
+      "revízió"
+     ]
+    },
+    {
+     "name": "Spot lámpa kivágása",
+     "unit": "db",
+     "material": 0,
+     "labor": 1500,
+     "keywords": [
+      "spot",
+      "kivág"
+     ]
+    },
+    {
+     "name": "Kivágás ventilátornak, csőnek",
+     "unit": "db",
+     "material": 0,
+     "labor": 2500,
+     "keywords": [
+      "ventilátor",
+      "csőnek"
+     ]
+    },
+    {
+     "name": "Sérült gipszkarton javítása",
+     "unit": "db",
+     "material": 1500,
+     "labor": 9000,
+     "keywords": [
+      "lyuk",
+      "sérült",
+      "javít"
+     ]
+    },
+    {
+     "name": "Gipszkarton bontása",
+     "unit": "m²",
+     "material": 0,
+     "labor": 1800,
+     "keywords": [
+      "bont"
+     ]
+    },
+    {
+     "name": "Sittszállítás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 25000,
+     "keywords": [
+      "sitt",
+      "törmelék",
+      "konténer"
+     ]
+    },
+    {
+     "name": "Takarítás munka után",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 10000,
+     "keywords": [
+      "takarít"
+     ]
+    },
+    {
+     "name": "Kiszállás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 8000,
+     "keywords": [
+      "kiszáll"
+     ]
+    },
+    {
+     "name": "Munkaóra",
+     "unit": "óra",
+     "material": 0,
+     "labor": 8000,
+     "keywords": [
+      "munkaóra",
+      "óradíj"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Anyagok",
+   "items": [
+    {
+     "name": "Gipszkarton lap (12,5 mm)",
+     "unit": "m²",
+     "material": 1600,
+     "labor": 0,
+     "keywords": [
+      "gipszkarton lap",
+      "karton lap"
+     ]
+    },
+    {
+     "name": "Impregnált gipszkarton lap",
+     "unit": "m²",
+     "material": 2200,
+     "labor": 0,
+     "keywords": [
+      "impregnált lap"
+     ]
+    },
+    {
+     "name": "CW/UW profil",
+     "unit": "fm",
+     "material": 700,
+     "labor": 0,
+     "keywords": [
+      "cw profil",
+      "uw profil"
+     ]
+    },
+    {
+     "name": "CD/UD profil",
+     "unit": "fm",
+     "material": 600,
+     "labor": 0,
+     "keywords": [
+      "cd profil",
+      "ud profil"
+     ]
+    },
+    {
+     "name": "Kőzetgyapot (5 cm, anyag)",
+     "unit": "m²",
+     "material": 1500,
+     "labor": 0,
+     "keywords": [
+      "kőzetgyapot anyag"
+     ]
+    },
+    {
+     "name": "Csavarok, rögzítők",
+     "unit": "klt",
+     "material": 4000,
+     "labor": 0,
+     "keywords": [
+      "csavar",
+      "rögzítő"
+     ]
+    },
+    {
+     "name": "Hézagoló anyag, bandázsszalag",
+     "unit": "m²",
+     "material": 300,
+     "labor": 0,
+     "keywords": [
+      "hézagoló anyag",
+      "bandázs"
+     ]
+    }
+   ]
+  }
+ ]
+}

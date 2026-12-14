@@ -6,7 +6,7 @@ import Link from "next/link";
 import { saveQuote, type QuotePayload } from "./actions";
 import { quoteTotals, lineTotals, vatLabel } from "@/lib/calc";
 import { formatHuf, parseHuNumber } from "@/lib/format";
-import { UNITS } from "@/lib/catalog-defaults";
+import { UNITS } from "@/lib/units";
 import { tradeLabel } from "@/lib/trades";
 import { Spinner } from "@/components/ui";
 import { PlusIcon, TrashIcon, XIcon } from "@/components/icons";

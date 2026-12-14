@@ -7,7 +7,7 @@ import { requireUser } from "@/lib/auth";
 import { fieldErrors, str, type FormState } from "@/lib/form";
 import { parseHuNumber } from "@/lib/format";
 import { TRADE_IDS } from "@/lib/trades";
-import { seedCatalogForUser } from "@/lib/catalog";
+import { addMissingDefaults, seedCatalogForUser } from "@/lib/catalog";
 
 const price = z
   .number("Adj meg egy számot.")
@@ -39,7 +39,10 @@ function parseItem(fd: FormData) {
   });
 }
 
-export async function createCatalogItem(_prev: FormState, fd: FormData): Promise<FormState> {
+export async function createCatalogItem(
+  _prev: FormState,
+  fd: FormData,
+): Promise<FormState> {
   const user = await requireUser();
   const parsed = parseItem(fd);
   if (!parsed.success) return { errors: fieldErrors(parsed.error) };
@@ -59,7 +62,10 @@ export async function createCatalogItem(_prev: FormState, fd: FormData): Promise
   return { ok: true, message: `„${d.name}” hozzáadva.` };
 }
 
-export async function updateCatalogItem(_prev: FormState, fd: FormData): Promise<FormState> {
+export async function updateCatalogItem(
+  _prev: FormState,
+  fd: FormData,
+): Promise<FormState> {
   const user = await requireUser();
   const id = str(fd, "id");
   const parsed = parseItem(fd);
@@ -83,13 +89,35 @@ export async function updateCatalogItem(_prev: FormState, fd: FormData): Promise
 
 export async function deleteCatalogItem(fd: FormData) {
   const user = await requireUser();
-  await db.catalogItem.deleteMany({ where: { id: str(fd, "id"), userId: user.id } });
+  await db.catalogItem.deleteMany({
+    where: { id: str(fd, "id"), userId: user.id },
+  });
   revalidatePath("/app/arlista");
 }
 
 export async function loadTradeDefaults(fd: FormData) {
   const user = await requireUser();
   const trade = str(fd, "trade");
-  if ((TRADE_IDS as readonly string[]).includes(trade)) await seedCatalogForUser(user.id, trade);
+  if ((TRADE_IDS as readonly string[]).includes(trade))
+    await seedCatalogForUser(user.id, trade);
   revalidatePath("/app/arlista");
+}
+
+/** "Alap tételek hozzáadása": adds only the default items the user does not have; prices stay theirs. */
+export async function addDefaultItems(
+  _prev: FormState,
+  fd: FormData,
+): Promise<FormState> {
+  const user = await requireUser();
+  const trade = str(fd, "trade");
+  if (!(TRADE_IDS as readonly string[]).includes(trade))
+    return { message: "Ismeretlen szakma." };
+  const added = await addMissingDefaults(user.id, trade);
+  revalidatePath("/app/arlista");
+  return added
+    ? {
+        ok: true,
+        message: `${added} új alap tétel hozzáadva. A meglévő áraidhoz nem nyúltunk.`,
+      }
+    : { ok: true, message: "Már minden alap tétel megvan az árlistádban." };
 }

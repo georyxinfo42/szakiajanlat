@@ -1,0 +1,468 @@
+{
+ "trade": "kertesz",
+ "categories": [
+  {
+   "name": "Fű, gyep",
+   "items": [
+    {
+     "name": "Fűnyírás",
+     "unit": "m²",
+     "material": 0,
+     "labor": 60,
+     "keywords": [
+      "fűnyír",
+      "fű",
+      "kasz"
+     ]
+    },
+    {
+     "name": "Fűnyírás kis kertben (alkalmanként)",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 12000,
+     "keywords": [
+      "kis kert",
+      "alkalmanként"
+     ]
+    },
+    {
+     "name": "Szegélynyírás",
+     "unit": "fm",
+     "material": 0,
+     "labor": 150,
+     "keywords": [
+      "szegélynyír",
+      "szegélyvág",
+      "damil"
+     ]
+    },
+    {
+     "name": "Gyepszellőztetés",
+     "unit": "m²",
+     "material": 0,
+     "labor": 120,
+     "keywords": [
+      "szellőztet"
+     ]
+    },
+    {
+     "name": "Gyepszőnyeg telepítése",
+     "unit": "m²",
+     "material": 1800,
+     "labor": 1500,
+     "keywords": [
+      "gyepszőnyeg",
+      "gyep"
+     ]
+    },
+    {
+     "name": "Fűmagvetés talajelőkészítéssel",
+     "unit": "m²",
+     "material": 300,
+     "labor": 700,
+     "keywords": [
+      "fűmag",
+      "vetés",
+      "magvet"
+     ]
+    },
+    {
+     "name": "Gyep trágyázása",
+     "unit": "m²",
+     "material": 40,
+     "labor": 30,
+     "keywords": [
+      "trágyáz",
+      "tápoz"
+     ]
+    },
+    {
+     "name": "Gyomirtás",
+     "unit": "m²",
+     "material": 50,
+     "labor": 120,
+     "keywords": [
+      "gyom"
+     ]
+    },
+    {
+     "name": "Lombgyűjtés",
+     "unit": "m²",
+     "material": 0,
+     "labor": 80,
+     "keywords": [
+      "lomb",
+      "avar"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fák, cserjék",
+   "items": [
+    {
+     "name": "Sövénynyírás",
+     "unit": "fm",
+     "material": 0,
+     "labor": 900,
+     "keywords": [
+      "sövény"
+     ]
+    },
+    {
+     "name": "Fakivágás",
+     "unit": "db",
+     "material": 0,
+     "labor": 35000,
+     "keywords": [
+      "fakivág",
+      "kivág",
+      "fa"
+     ]
+    },
+    {
+     "name": "Nagy fa kivágása alpintechnikával",
+     "unit": "db",
+     "material": 0,
+     "labor": 90000,
+     "keywords": [
+      "alpin",
+      "nagy fa"
+     ]
+    },
+    {
+     "name": "Gallyazás, fa metszése",
+     "unit": "db",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "gallyaz",
+      "fametsz"
+     ]
+    },
+    {
+     "name": "Gyümölcsfa metszése",
+     "unit": "db",
+     "material": 0,
+     "labor": 6000,
+     "keywords": [
+      "gyümölcsfa"
+     ]
+    },
+    {
+     "name": "Tuskómarás",
+     "unit": "db",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "tuskó",
+      "tönk"
+     ]
+    },
+    {
+     "name": "Sövény telepítése",
+     "unit": "fm",
+     "material": 3000,
+     "labor": 2500,
+     "keywords": [
+      "sövény telepít",
+      "sövényt ültet"
+     ]
+    },
+    {
+     "name": "Fa ültetése",
+     "unit": "db",
+     "material": 12000,
+     "labor": 8000,
+     "keywords": [
+      "faültet",
+      "fát ültet"
+     ]
+    },
+    {
+     "name": "Cserje ültetése",
+     "unit": "db",
+     "material": 3000,
+     "labor": 2500,
+     "keywords": [
+      "cserje",
+      "bokor"
+     ]
+    },
+    {
+     "name": "Évelőágyás kialakítása",
+     "unit": "m²",
+     "material": 6000,
+     "labor": 4000,
+     "keywords": [
+      "évelő",
+      "virágágy",
+      "ágyás"
+     ]
+    },
+    {
+     "name": "Mulcsozás (fakéreg)",
+     "unit": "m²",
+     "material": 1200,
+     "labor": 600,
+     "keywords": [
+      "mulcs",
+      "fakéreg"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kertépítés",
+   "items": [
+    {
+     "name": "Talaj előkészítése, rotálás",
+     "unit": "m²",
+     "material": 0,
+     "labor": 300,
+     "keywords": [
+      "rotál",
+      "talajelőkészít",
+      "ásás"
+     ]
+    },
+    {
+     "name": "Termőföld szállítása, terítése",
+     "unit": "m³",
+     "material": 12000,
+     "labor": 6000,
+     "keywords": [
+      "termőföld"
+     ]
+    },
+    {
+     "name": "Tereprendezés",
+     "unit": "m²",
+     "material": 0,
+     "labor": 800,
+     "keywords": [
+      "tereprendez",
+      "szintez"
+     ]
+    },
+    {
+     "name": "Térkövezés",
+     "unit": "m²",
+     "material": 6500,
+     "labor": 7500,
+     "keywords": [
+      "térkő",
+      "térköv",
+      "járda"
+     ]
+    },
+    {
+     "name": "Szegélykő rakása",
+     "unit": "fm",
+     "material": 2500,
+     "labor": 3000,
+     "keywords": [
+      "szegélykő"
+     ]
+    },
+    {
+     "name": "Kerti út zúzottkőből",
+     "unit": "m²",
+     "material": 3500,
+     "labor": 3000,
+     "keywords": [
+      "zúzottkő",
+      "kavics",
+      "murva"
+     ]
+    },
+    {
+     "name": "Kerti tó kialakítása",
+     "unit": "m²",
+     "material": 15000,
+     "labor": 20000,
+     "keywords": [
+      "kerti tó",
+      "tavat"
+     ]
+    },
+    {
+     "name": "Támfal (gabion vagy L-elem)",
+     "unit": "fm",
+     "material": 25000,
+     "labor": 20000,
+     "keywords": [
+      "támfal",
+      "gabion"
+     ]
+    },
+    {
+     "name": "Gyökérzár beépítése",
+     "unit": "fm",
+     "material": 2500,
+     "labor": 1500,
+     "keywords": [
+      "gyökérzár"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Öntözés",
+   "items": [
+    {
+     "name": "Automata öntözőrendszer",
+     "unit": "m²",
+     "material": 900,
+     "labor": 900,
+     "keywords": [
+      "öntöz",
+      "locsoló"
+     ]
+    },
+    {
+     "name": "Öntözőrendszer téliesítése",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 18000,
+     "keywords": [
+      "téliesít",
+      "kifúj"
+     ]
+    },
+    {
+     "name": "Öntözőrendszer tavaszi indítása",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "tavaszi indít",
+      "beüzemel"
+     ]
+    },
+    {
+     "name": "Szórófej cseréje",
+     "unit": "db",
+     "material": 3500,
+     "labor": 3000,
+     "keywords": [
+      "szórófej"
+     ]
+    },
+    {
+     "name": "Csepegtető öntözés",
+     "unit": "fm",
+     "material": 400,
+     "labor": 400,
+     "keywords": [
+      "csepegtet"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Elszállítás, gondozás",
+   "items": [
+    {
+     "name": "Zöldhulladék elszállítása",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "zöldhulladék",
+      "elszállít",
+      "hulladék"
+     ]
+    },
+    {
+     "name": "Kerti takarítás",
+     "unit": "óra",
+     "material": 0,
+     "labor": 6000,
+     "keywords": [
+      "takarít",
+      "rendrak"
+     ]
+    },
+    {
+     "name": "Kertgondozás (havi átalány)",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 35000,
+     "keywords": [
+      "kertgondoz",
+      "átalány",
+      "havi"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kiszállás, egyéb",
+   "items": [
+    {
+     "name": "Kiszállás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 8000,
+     "keywords": [
+      "kiszáll"
+     ]
+    },
+    {
+     "name": "Kertterv készítése",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 60000,
+     "keywords": [
+      "kertterv",
+      "tervez"
+     ]
+    },
+    {
+     "name": "Munkaóra",
+     "unit": "óra",
+     "material": 0,
+     "labor": 6500,
+     "keywords": [
+      "munkaóra",
+      "óradíj"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Anyagok",
+   "items": [
+    {
+     "name": "Fűmag (anyag)",
+     "unit": "kg",
+     "material": 3500,
+     "labor": 0,
+     "keywords": [
+      "fűmag anyag"
+     ]
+    },
+    {
+     "name": "Virágföld, komposzt",
+     "unit": "m³",
+     "material": 15000,
+     "labor": 0,
+     "keywords": [
+      "komposzt",
+      "virágföld"
+     ]
+    },
+    {
+     "name": "Cserje, évelő növény (2-3 literes)",
+     "unit": "db",
+     "material": 2500,
+     "labor": 0,
+     "keywords": [
+      "növény"
+     ]
+    }
+   ]
+  }
+ ]
+}

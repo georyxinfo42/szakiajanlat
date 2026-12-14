@@ -1,0 +1,438 @@
+{
+ "trade": "acs",
+ "categories": [
+  {
+   "name": "Tetőszerkezet",
+   "items": [
+    {
+     "name": "Tetőszerkezet ácsolása",
+     "unit": "m²",
+     "material": 9000,
+     "labor": 9500,
+     "keywords": [
+      "tetőszerkezet",
+      "ácsol",
+      "szaruf"
+     ]
+    },
+    {
+     "name": "Tetőszerkezet bontása",
+     "unit": "m²",
+     "material": 0,
+     "labor": 3000,
+     "keywords": [
+      "tetőszerkezet bont",
+      "bont"
+     ]
+    },
+    {
+     "name": "Szarufa cseréje, pótlása",
+     "unit": "fm",
+     "material": 3500,
+     "labor": 6000,
+     "keywords": [
+      "szarufa cser",
+      "szarufa pótl"
+     ]
+    },
+    {
+     "name": "Gerenda csere",
+     "unit": "fm",
+     "material": 6000,
+     "labor": 8000,
+     "keywords": [
+      "gerenda"
+     ]
+    },
+    {
+     "name": "Tetőszerkezet megerősítése",
+     "unit": "m²",
+     "material": 3000,
+     "labor": 6000,
+     "keywords": [
+      "megerősít"
+     ]
+    },
+    {
+     "name": "Talpszelemen cseréje",
+     "unit": "fm",
+     "material": 5000,
+     "labor": 9000,
+     "keywords": [
+      "szelemen"
+     ]
+    },
+    {
+     "name": "Fogópár beépítése",
+     "unit": "db",
+     "material": 3500,
+     "labor": 6000,
+     "keywords": [
+      "fogópár"
+     ]
+    },
+    {
+     "name": "Deszkázás (tető)",
+     "unit": "m²",
+     "material": 4500,
+     "labor": 3500,
+     "keywords": [
+      "deszkáz"
+     ]
+    },
+    {
+     "name": "Lécezés",
+     "unit": "m²",
+     "material": 1200,
+     "labor": 1800,
+     "keywords": [
+      "lécez"
+     ]
+    },
+    {
+     "name": "Tetőfólia elhelyezése",
+     "unit": "m²",
+     "material": 900,
+     "labor": 700,
+     "keywords": [
+      "fólia"
+     ]
+    },
+    {
+     "name": "Zsindelyfedés",
+     "unit": "m²",
+     "material": 6500,
+     "labor": 6000,
+     "keywords": [
+      "zsindely"
+     ]
+    },
+    {
+     "name": "Kontyolt tető (felár)",
+     "unit": "m²",
+     "material": 0,
+     "labor": 3000,
+     "keywords": [
+      "konty"
+     ]
+    },
+    {
+     "name": "Gerendafödém készítése",
+     "unit": "m²",
+     "material": 12000,
+     "labor": 9000,
+     "keywords": [
+      "födém",
+      "gerendafödém"
+     ]
+    },
+    {
+     "name": "Padlásfeljáró beépítése",
+     "unit": "db",
+     "material": 45000,
+     "labor": 25000,
+     "keywords": [
+      "padlásfeljáró",
+      "padláslépcső"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Terasz, előtető",
+   "items": [
+    {
+     "name": "Fa előtető / terasztető",
+     "unit": "m²",
+     "material": 18000,
+     "labor": 15000,
+     "keywords": [
+      "előtető",
+      "terasztető",
+      "pergola"
+     ]
+    },
+    {
+     "name": "Pergola építése",
+     "unit": "m²",
+     "material": 15000,
+     "labor": 12000,
+     "keywords": [
+      "pergola"
+     ]
+    },
+    {
+     "name": "Fa teraszburkolat",
+     "unit": "m²",
+     "material": 14000,
+     "labor": 9000,
+     "keywords": [
+      "terasz",
+      "deszka",
+      "teraszburkolat"
+     ]
+    },
+    {
+     "name": "WPC teraszburkolat",
+     "unit": "m²",
+     "material": 16000,
+     "labor": 9000,
+     "keywords": [
+      "wpc"
+     ]
+    },
+    {
+     "name": "Terasz alépítmény (fa vázszerkezet)",
+     "unit": "m²",
+     "material": 7000,
+     "labor": 7000,
+     "keywords": [
+      "alépítmény",
+      "vázszerkezet"
+     ]
+    },
+    {
+     "name": "Fa gépkocsibeálló (carport)",
+     "unit": "m²",
+     "material": 25000,
+     "labor": 18000,
+     "keywords": [
+      "carport",
+      "beálló"
+     ]
+    },
+    {
+     "name": "Kerti faház összeszerelése",
+     "unit": "m²",
+     "material": 0,
+     "labor": 15000,
+     "keywords": [
+      "faház",
+      "kerti ház",
+      "tároló"
+     ]
+    },
+    {
+     "name": "Fa lépcső készítése",
+     "unit": "fm",
+     "material": 25000,
+     "labor": 35000,
+     "keywords": [
+      "lépcső"
+     ]
+    },
+    {
+     "name": "Fa korlát",
+     "unit": "fm",
+     "material": 9000,
+     "labor": 9000,
+     "keywords": [
+      "korlát"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kerítés",
+   "items": [
+    {
+     "name": "Kerítés (fa) építése",
+     "unit": "fm",
+     "material": 9000,
+     "labor": 7000,
+     "keywords": [
+      "kerítés"
+     ]
+    },
+    {
+     "name": "Fa kerítéskapu",
+     "unit": "db",
+     "material": 45000,
+     "labor": 35000,
+     "keywords": [
+      "kapu"
+     ]
+    },
+    {
+     "name": "Kerítéselem cseréje",
+     "unit": "db",
+     "material": 9000,
+     "labor": 6000,
+     "keywords": [
+      "kerítéselem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Felületkezelés, javítás",
+   "items": [
+    {
+     "name": "Faanyagvédelem (lekenés)",
+     "unit": "m²",
+     "material": 600,
+     "labor": 900,
+     "keywords": [
+      "faanyagvéd",
+      "lekenés",
+      "favéd"
+     ]
+    },
+    {
+     "name": "Lazúrozás (2 réteg)",
+     "unit": "m²",
+     "material": 800,
+     "labor": 1800,
+     "keywords": [
+      "lazúr"
+     ]
+    },
+    {
+     "name": "Terasz olajozása",
+     "unit": "m²",
+     "material": 900,
+     "labor": 1500,
+     "keywords": [
+      "olajoz"
+     ]
+    },
+    {
+     "name": "Csiszolás",
+     "unit": "m²",
+     "material": 0,
+     "labor": 1500,
+     "keywords": [
+      "csiszol"
+     ]
+    },
+    {
+     "name": "Korhadt fa cseréje",
+     "unit": "fm",
+     "material": 3000,
+     "labor": 7000,
+     "keywords": [
+      "korhad"
+     ]
+    },
+    {
+     "name": "Gombás, rovarkáros fa kezelése",
+     "unit": "m²",
+     "material": 1500,
+     "labor": 3000,
+     "keywords": [
+      "gomba",
+      "szú",
+      "rovar",
+      "cincér"
+     ]
+    },
+    {
+     "name": "Beázás miatti javítás",
+     "unit": "óra",
+     "material": 0,
+     "labor": 9000,
+     "keywords": [
+      "beázás"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kiszállás, egyéb",
+   "items": [
+    {
+     "name": "Kiszállás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 10000,
+     "keywords": [
+      "kiszáll"
+     ]
+    },
+    {
+     "name": "Helyszíni felmérés",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 8000,
+     "keywords": [
+      "felmér"
+     ]
+    },
+    {
+     "name": "Darubérlés",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 45000,
+     "keywords": [
+      "daru"
+     ]
+    },
+    {
+     "name": "Sittszállítás",
+     "unit": "alkalom",
+     "material": 0,
+     "labor": 30000,
+     "keywords": [
+      "sitt",
+      "konténer"
+     ]
+    },
+    {
+     "name": "Munkaóra",
+     "unit": "óra",
+     "material": 0,
+     "labor": 9000,
+     "keywords": [
+      "munkaóra",
+      "óradíj"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Anyagok",
+   "items": [
+    {
+     "name": "Fűrészáru (gyalult)",
+     "unit": "m³",
+     "material": 160000,
+     "labor": 0,
+     "keywords": [
+      "fűrészáru",
+      "faanyag",
+      "gyalult"
+     ]
+    },
+    {
+     "name": "Gerenda 15×15 (anyag)",
+     "unit": "fm",
+     "material": 4500,
+     "labor": 0,
+     "keywords": [
+      "gerenda anyag"
+     ]
+    },
+    {
+     "name": "Teraszdeszka (vörösfenyő)",
+     "unit": "m²",
+     "material": 12000,
+     "labor": 0,
+     "keywords": [
+      "vörösfenyő"
+     ]
+    },
+    {
+     "name": "Kötőelemek, vasalatok",
+     "unit": "klt",
+     "material": 9000,
+     "labor": 0,
+     "keywords": [
+      "vasalat",
+      "kötőelem",
+      "csavar"
+     ]
+    }
+   ]
+  }
+ ]
+}
