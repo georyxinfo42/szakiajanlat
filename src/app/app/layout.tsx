@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LegalLinks } from "@/components/legal";
 import { requireUser } from "@/lib/auth";
 import { BottomNav } from "@/components/bottom-nav";
 import { BellIcon, UserIcon } from "@/components/icons";
@@ -69,6 +70,7 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
       )}
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-4 pb-28 md:pb-10">
         {children}
+        <LegalLinks className="mt-12 border-t border-slate-200 pt-4" />
       </main>
       <div className="md:hidden">
         <BottomNav />

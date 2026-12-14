@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LegalLinks } from "@/components/legal";
 import { notFound } from "next/navigation";
 import { getPublicQuote, isExpired } from "@/lib/public-quote";
 import { toPdfQuote, totalsOf } from "@/lib/quotes";
@@ -149,6 +150,7 @@ export default async function CustomerQuotePage({
       <p className="pt-4 text-center text-xs text-ink-500">
         Készült a SzakiAjánlat alkalmazással.
       </p>
+      <LegalLinks className="justify-center text-xs" />
     </main>
   );
 }

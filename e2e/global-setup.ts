@@ -2,10 +2,10 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 
-const PERSIST = ".wrangler/e2e";
+export const PERSIST = ".wrangler/e2e";
 export const FIXTURE = ".wrangler/e2e-fixture.json";
 
-function wrangler(args: string[]): string {
+export function wrangler(args: string[]): string {
   // wrangler's own entry point via node: no shell, so the SQL's quotes survive on Windows too
   return execFileSync(
     process.execPath,

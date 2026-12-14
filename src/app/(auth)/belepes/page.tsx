@@ -8,7 +8,9 @@ import { demoLogin } from "../actions";
 
 export const metadata: Metadata = { title: "Belépés" };
 
-export default async function LoginPage({ searchParams }: PageProps<"/belepes">) {
+export default async function LoginPage({
+  searchParams,
+}: PageProps<"/belepes">) {
   if (await getCurrentUser()) redirect("/app");
   const sp = await searchParams;
   return (
@@ -17,7 +19,10 @@ export default async function LoginPage({ searchParams }: PageProps<"/belepes">)
       <LoginForm />
       <p className="text-center text-base text-ink-700">
         Még nincs fiókod?{" "}
-        <Link href="/regisztracio" className="font-semibold text-brand-700 underline">
+        <Link
+          href="/regisztracio"
+          className="font-semibold text-brand-700 underline"
+        >
           Regisztrálj ingyen
         </Link>
       </p>
@@ -31,25 +36,37 @@ export default async function LoginPage({ searchParams }: PageProps<"/belepes">)
           Csak körülnéznél? Próbáld ki a demót
         </h2>
         {sp.demo === "nincs" && (
-          <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-            A demó fiókok nincsenek betöltve. Futtasd: <code>npm run db:seed</code>
+          <p
+            role="alert"
+            className="rounded-xl bg-red-50 px-4 py-3 text-red-700"
+          >
+            A demó fiókok nincsenek betöltve. Futtasd:{" "}
+            <code>npm run db:seed</code>
           </p>
         )}
         <div className="grid gap-2 sm:grid-cols-2">
           <form action={demoLogin}>
             <input type="hidden" name="account" value="burkolo" />
-            <SubmitButton className="btn-secondary w-full" pendingText="Belépés…">
+            <SubmitButton
+              className="btn-secondary w-full"
+              pendingText="Belépés…"
+            >
               Burkoló demó
             </SubmitButton>
           </form>
           <form action={demoLogin}>
             <input type="hidden" name="account" value="autoszerelo" />
-            <SubmitButton className="btn-secondary w-full" pendingText="Belépés…">
+            <SubmitButton
+              className="btn-secondary w-full"
+              pendingText="Belépés…"
+            >
               Autószerelő demó
             </SubmitButton>
           </form>
         </div>
-        <p className="text-sm text-ink-500">Kitalált szereplők és adatok. A demóban bármit kipróbálhatsz.</p>
+        <p className="text-sm text-ink-500">
+          Kitalált szereplők és adatok. A demóban bármit kipróbálhatsz.
+        </p>
       </section>
     </div>
   );

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LegalLinks } from "@/components/legal";
 import { BetaBadge } from "@/components/beta-badge";
 
 export default function AuthLayout({ children }: LayoutProps<"/">) {
@@ -14,6 +15,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         <BetaBadge />
       </Link>
       {children}
+      <LegalLinks className="mt-8 justify-center" />
     </main>
   );
 }

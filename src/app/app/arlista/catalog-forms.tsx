@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useState } from "react";
+import { useKeepFormValues } from "@/components/use-keep-form-values";
 import {
   addDefaultItems,
   createCatalogItem,
@@ -103,10 +104,7 @@ function ItemFields({
 export function NewCatalogItem({ trade }: { trade: string }) {
   const [open, setOpen] = useState(false);
   const [state, action] = useActionState(createCatalogItem, undefined);
-  const formRef = useRef<HTMLFormElement>(null);
-  useEffect(() => {
-    if (state?.ok) formRef.current?.reset();
-  }, [state]);
+  const keepValues = useKeepFormValues(state);
 
   if (!open) {
     return (
@@ -120,7 +118,12 @@ export function NewCatalogItem({ trade }: { trade: string }) {
     );
   }
   return (
-    <form ref={formRef} action={action} className="card space-y-3" noValidate>
+    <form
+      onSubmit={keepValues}
+      action={action}
+      className="card space-y-3"
+      noValidate
+    >
       <h2 className="text-lg font-semibold">Új tétel</h2>
       <FormMessage state={state} />
       <input type="hidden" name="trade" value={trade} />
@@ -149,6 +152,7 @@ export function CatalogItemRow({ item }: { item: Item }) {
     },
     undefined,
   );
+  const keepValues = useKeepFormValues(state);
 
   if (!editing) {
     return (
@@ -175,7 +179,12 @@ export function CatalogItemRow({ item }: { item: Item }) {
   }
   return (
     <div className="card space-y-3 border-brand-500">
-      <form action={action} className="space-y-3" noValidate>
+      <form
+        onSubmit={keepValues}
+        action={action}
+        className="space-y-3"
+        noValidate
+      >
         <FormMessage state={state} />
         <input type="hidden" name="id" value={item.id} />
         <input type="hidden" name="trade" value={item.trade} />

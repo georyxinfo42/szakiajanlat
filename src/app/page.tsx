@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LegalLinks } from "@/components/legal";
 import Link from "next/link";
 import { CheckIcon, MicIcon } from "@/components/icons";
 import { MONTHLY_PRICE_HUF } from "@/lib/subscription";
@@ -281,8 +282,11 @@ export default function Home() {
       </main>
 
       <footer className="mx-auto w-full max-w-6xl px-5 py-8 text-sm text-ink-500">
-        © {new Date().getFullYear()} SzakiAjánlat · Árajánlat-készítő magyar
-        szakembereknek
+        <p>
+          © {new Date().getFullYear()} SzakiAjánlat · Árajánlat-készítő magyar
+          szakembereknek
+        </p>
+        <LegalLinks className="mt-3" />
       </footer>
     </div>
   );

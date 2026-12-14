@@ -31,6 +31,9 @@ model User {
   vatMode            String    @default("AFA27")
   vatRate            Float     @default(27)
   trade              String    @default("burkolo")
+  // when and which version of the ÁSZF + Adatkezelési tájékoztató was accepted at registration
+  termsAcceptedAt    DateTime?
+  termsVersion       String    @default("")
   // TRIAL | ACTIVE | EXPIRED
   subscriptionStatus String    @default("TRIAL")
   trialEndsAt        DateTime

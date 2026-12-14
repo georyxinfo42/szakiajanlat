@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { useKeepFormValues } from "@/components/use-keep-form-values";
 import { saveProfile } from "./actions";
 import { Field, FormMessage, SubmitButton } from "@/components/ui";
 import { TRADES } from "@/lib/trades";
@@ -28,13 +29,19 @@ export function ProfileForm({
   logoUploadEnabled?: boolean;
 }) {
   const [state, action] = useActionState(saveProfile, undefined);
+  const keepValues = useKeepFormValues(state);
   const [vatMode, setVatMode] = useState(user.vatMode);
   const [preview, setPreview] = useState<string | null>(user.logoUrl);
   const [removeLogo, setRemoveLogo] = useState(false);
   const e = state?.errors ?? {};
 
   return (
-    <form action={action} className="card space-y-4" noValidate>
+    <form
+      onSubmit={keepValues}
+      action={action}
+      className="card space-y-4"
+      noValidate
+    >
       <FormMessage state={state} />
       <p className="text-sm text-ink-500">Belépési e-mail: {user.email}</p>
       <Field label="Neved" name="name" error={e.name}>
