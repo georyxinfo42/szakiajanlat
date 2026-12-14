@@ -11,11 +11,18 @@
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "prisma db seed",
-    "setup": "prisma migrate deploy && prisma generate && prisma db seed"
+    "setup": "prisma migrate deploy && prisma generate && prisma db seed",
+    "preview": "node scripts/opennext.mjs build && node scripts/opennext.mjs preview",
+    "deploy": "node scripts/opennext.mjs build && node scripts/opennext.mjs deploy",
+    "upload": "node scripts/opennext.mjs build && node scripts/opennext.mjs upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "build:worker": "node scripts/opennext.mjs build"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
+    "@opennextjs/cloudflare": "^1.21.0",
     "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@prisma/adapter-d1": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@react-pdf/renderer": "^4.9.2",
     "dotenv": "^18.0.10",
@@ -37,12 +44,14 @@
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
   },
   "allowScripts": {
     "better-sqlite3@12.11.1": true,
     "prisma@7.10.1": true,
     "@prisma/engines@7.10.1": true,
-    "esbuild@0.28.2": true
+    "esbuild@0.28.2": true,
+    "workerd@1.20261208.1": true
   }
 }

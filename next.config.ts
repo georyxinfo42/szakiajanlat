@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+// `opennextjs-cloudflare build` runs `next build` with DEPLOY_TARGET=cloudflare (scripts/build-worker.mjs).
+const isWorkerBuild = process.env.DEPLOY_TARGET === "cloudflare";
+
 const nextConfig: NextConfig = {
   // Cache Components disabled on purpose: every page here is per-user and DB-driven,
   // so the classic dynamic rendering model is the simplest correct choice.
@@ -18,7 +21,9 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  serverExternalPackages: ["better-sqlite3", "@prisma/adapter-better-sqlite3", "@react-pdf/renderer"],
+  // Node (dev / tests): keep native and font-loading packages out of the bundle.
+  // Worker: everything is bundled; externals would need symlinks and native addons cannot run there.
+  serverExternalPackages: isWorkerBuild ? [] : ["better-sqlite3", "@prisma/adapter-better-sqlite3", "@react-pdf/renderer"],
   experimental: {
     // logo uploads (max 500 KB) go through a Server Action
     serverActions: { bodySizeLimit: "2mb" },
@@ -34,3 +39,7 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// Cloudflare bindings (D1, R2 …) for `next dev`; a no-op outside the dev server.
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+initOpenNextCloudflareForDev();
