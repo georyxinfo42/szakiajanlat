@@ -12,16 +12,17 @@
     "db:migrate": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "setup": "prisma migrate deploy && prisma generate && prisma db seed",
-    "preview": "node scripts/opennext.mjs build && node scripts/opennext.mjs preview",
-    "deploy": "node scripts/opennext.mjs build && node scripts/opennext.mjs deploy",
-    "upload": "node scripts/opennext.mjs build && node scripts/opennext.mjs upload",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "build:worker": "node scripts/opennext.mjs build",
+    "preview": "npm run build:worker && node scripts/opennext.mjs preview",
+    "deploy": "npm run build:worker && node scripts/opennext.mjs deploy",
+    "upload": "npm run build:worker && node scripts/opennext.mjs upload",
+    "cf-typegen": "wrangler types cloudflare-env.d.ts --env-interface CloudflareEnv --env-file .dev.vars.example",
+    "build:worker": "node scripts/opennext.mjs build && node scripts/check-worker-env.mjs",
     "db:d1:sync": "node scripts/d1-migrations.mjs",
     "db:migrate:d1": "node scripts/d1-migrations.mjs --check && wrangler d1 migrations apply DB --remote",
     "db:migrate:d1:local": "node scripts/d1-migrations.mjs --check && wrangler d1 migrations apply DB --local",
     "db:seed:d1": "node scripts/d1-seed.mjs && wrangler d1 execute DB --remote --file .wrangler/seed-d1.sql",
-    "db:seed:d1:local": "node scripts/d1-seed.mjs && wrangler d1 execute DB --local --file .wrangler/seed-d1.sql"
+    "db:seed:d1:local": "node scripts/d1-seed.mjs && wrangler d1 execute DB --local --file .wrangler/seed-d1.sql",
+    "secret": "node scripts/generate-secret.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

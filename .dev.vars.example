@@ -1,0 +1,12 @@
+# Helyi Workers-előnézethez (npm run preview): másold le .dev.vars néven, és töltsd ki.
+# A .dev.vars soha ne kerüljön gitbe. Élesben ugyanezeket a Cloudflare felületén kell beállítani
+# (DEPLOY.md, 5. lépés) – ez a fájl csak a saját gépeden használt előnézethez kell.
+
+# Kötelező: a munkamenetek (bejelentkezés) titkos kulcsa, legalább 32 karakter. Új érték: npm run secret
+SESSION_SECRET=ide-masold-az-npm-run-secret-kimenetet
+
+# Nem kötelező: Claude API kulcs a diktálás értelmezéséhez (nélküle a beépített értelmező fut)
+# ANTHROPIC_API_KEY=
+
+# Nem kötelező: az ügyfél-linkek alap-címe (nélküle a kérés címét használja)
+# APP_URL=http://localhost:8787

@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
 // `opennextjs-cloudflare build` runs `next build` with DEPLOY_TARGET=cloudflare (scripts/build-worker.mjs).
 const isWorkerBuild = process.env.DEPLOY_TARGET === "cloudflare";
 
-const nextConfig: NextConfig = {
+const baseConfig: NextConfig = {
   // Cache Components disabled on purpose: every page here is per-user and DB-driven,
   // so the classic dynamic rendering model is the simplest correct choice.
   poweredByHeader: false,
@@ -45,7 +46,13 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default function nextConfig(phase: string): NextConfig {
+  return {
+    ...baseConfig,
+    // Next.js dev indicator: only in the development server, never in a build.
+    devIndicators: phase === PHASE_DEVELOPMENT_SERVER ? { position: "bottom-right" } : false,
+  };
+}
 
 // Cloudflare bindings (D1, R2 …) for `next dev`; a no-op outside the dev server.
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";

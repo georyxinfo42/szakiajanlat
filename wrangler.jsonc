@@ -38,6 +38,9 @@
       "bucket_name": "szakiajanlat-uploads"
     }
   ],
+  // Secrets (SESSION_SECRET, ANTHROPIC_API_KEY) and APP_URL are set in the Cloudflare dashboard or
+  // with `wrangler secret put` – never here. keep_vars: a deploy must not wipe what was set there.
+  "keep_vars": true,
   // logs in the Cloudflare dashboard (Workers → szakiajanlat → Logs)
   "observability": { "enabled": true }
 }
