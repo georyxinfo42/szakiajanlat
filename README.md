@@ -38,10 +38,26 @@ A seed újrafuttatása visszaállítja a demó fiókokat (más felhasználók ad
 | `npm test` | unit tesztek (Vitest) |
 | `npm run db:migrate` | migrációk futtatása |
 | `npm run db:seed` | demó adatok betöltése |
+| `npm run preview` | Cloudflare Worker build + helyi előnézet (http://localhost:8787, helyi D1/R2) |
+| `npm run secret` | új, véletlenszerű `SESSION_SECRET` |
+| `npm run db:migrate:d1` / `db:seed:d1` | migráció / demó adatok az éles D1 adatbázisra (`wrangler login` után) |
+| `npm run db:migrate:d1:local` / `db:seed:d1:local` | ugyanez a helyi előnézet D1 adatbázisára |
+| `npm run deploy` | telepítés a saját gépről (általában nem kell: a GitHubra feltöltés magától telepít) |
+
+## Élesítés (Cloudflare Workers)
+
+Nyilvános béta: Cloudflare Workers (OpenNext), D1 adatbázis, R2 tárhely a logóknak.
+Lépésről lépésre, programozói tudás nélkül: **[DEPLOY.md](DEPLOY.md)**.
+Kompatibilitás, méret és a fizetős csomag (Workers Paid, 5 USD/hó) indoklása: `PROGRESS.md`.
 
 ## Környezeti változók
 - `DATABASE_URL` – SQLite fájl (alapértelmezés: `file:./dev.db`)
 - `ANTHROPIC_API_KEY` – opcionális; ha be van állítva, a diktált szöveget a Claude API értelmezi, különben a beépített szabályalapú magyar értelmező.
 - `APP_URL` – a nyilvános alap-URL az ügyfél-linkekhez.
+- `SESSION_SECRET` – élesben kötelező (min. 32 karakter, `npm run secret`); fejlesztésben nem kell.
+- `UPLOAD_DIR` – helyi logó-tárhely (alapértelmezés: `.data/uploads`); élesben R2.
+
+Minden változó magyarázattal: `.env.example` (fejlesztés) és `.dev.vars.example` (Worker-előnézet).
+Élesben a titkokat a Cloudflare felületén kell beállítani, nem fájlban.
 
 E-mail/SMS küldés interfész mögött van; fejlesztői módban csak a konzolra naplóz.
