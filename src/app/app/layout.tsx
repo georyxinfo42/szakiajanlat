@@ -22,7 +22,7 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
   return (
     <div className="flex min-h-full flex-1 flex-col">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-2 px-4">
+        <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-2 px-4 lg:max-w-5xl">
           <Link
             href="/app"
             className="flex items-center gap-2 text-lg font-extrabold"

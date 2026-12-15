@@ -31,11 +31,11 @@ export function BottomNav() {
               <li key={href} className="flex justify-center md:order-last md:ml-2">
                 <Link
                   href={href}
-                  className="-mt-5 flex h-14 w-14 flex-col items-center justify-center rounded-full bg-brand-600 text-white shadow-lg md:mt-0 md:h-10 md:w-auto md:flex-row md:gap-1 md:rounded-xl md:px-4"
+                  className="-mt-5 flex h-14 w-14 flex-col items-center justify-center rounded-full bg-brand-600 text-white shadow-lg md:mt-0 md:h-10 md:w-auto md:shrink-0 md:flex-row md:gap-1 md:rounded-xl md:px-3 lg:px-4"
                   aria-label="Új ajánlat"
                 >
                   <Icon className="h-7 w-7 md:h-5 md:w-5" />
-                  <span className="hidden text-sm font-semibold md:inline">Új ajánlat</span>
+                  <span className="hidden whitespace-nowrap text-sm font-semibold lg:inline">Új ajánlat</span>
                 </Link>
               </li>
             );
@@ -50,7 +50,7 @@ export function BottomNav() {
                 }`}
               >
                 <Icon className="h-6 w-6 md:h-5 md:w-5" />
-                {label}
+                <span className="whitespace-nowrap md:sr-only lg:not-sr-only">{label}</span>
               </Link>
             </li>
           );

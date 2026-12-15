@@ -25,7 +25,7 @@ model User {
   taxNumber          String    @default("")
   address            String    @default("")
   phone              String    @default("")
-  // storage key of the uploaded logo (src/lib/logo.ts); the file itself is in R2 / local disk
+  // storage key of the uploaded logo (src/lib/logo.ts); the file itself is in the Upload table
   logoKey            String?
   // AFA27 | AAM | OTHER
   vatMode            String    @default("AFA27")
