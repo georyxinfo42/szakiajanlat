@@ -27,8 +27,8 @@ export default async function PublicCalculatorPage({ params, searchParams }: Pag
     const name = pc ? pc.owner.companyName || pc.owner.name : null;
     return (
       <main className="mx-auto w-full max-w-xl flex-1 space-y-4 px-4 py-10">
-        <section className="card space-y-3 text-center" role="status">
-          <h1 className="text-xl font-bold">{pc ? "Ez a kalkulátor most szünetel" : "Ez a kalkulátor nem található"}</h1>
+        <section className="space-y-3" role="status">
+          <h1 className="text-xl">{pc ? "Ez a kalkulátor most szünetel" : "Ez a kalkulátor nem található"}</h1>
           <p className="text-ink-700">
             {pc
               ? `Elnézést kérünk, ${name} árkalkulátora most nem érhető el.`
@@ -41,7 +41,7 @@ export default async function PublicCalculatorPage({ params, searchParams }: Pag
             </a>
           )}
         </section>
-        <LegalLinks className="justify-center text-xs" />
+        <LegalLinks className="border-t border-line pt-3" />
       </main>
     );
   }
@@ -54,18 +54,18 @@ export default async function PublicCalculatorPage({ params, searchParams }: Pag
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-4 pt-4 pb-44">
       {preview && pc.status !== "OK" && (
-        <p className="mb-3 rounded-xl bg-amber-100 px-4 py-3 text-sm font-semibold text-amber-900" role="status">
-          Előnézet: az ügyfeleid most még nem látják ezt az oldalt (a kalkulátor nincs bekapcsolva vagy az árak nincsenek jóváhagyva).
+        <p className="notice mb-3 text-sm font-semibold" role="status">
+          Előnézet: az ügyfeleid ezt még nem látják.
         </p>
       )}
-      <header className="card flex items-center gap-3">
+      <header className="flex items-center gap-3 border-b border-line pb-2">
         {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={logo} alt={`${sellerName} logója`} className="h-12 w-12 shrink-0 rounded-lg object-contain" />
+          <img src={logo} alt={`${sellerName} logója`} className="h-10 w-10 shrink-0 object-contain" />
         ) : null}
-        <p className="min-w-0 flex-1 truncate text-lg font-bold">{sellerName}</p>
+        <p className="min-w-0 flex-1 truncate font-bold">{sellerName}</p>
         {pc.owner.phone && (
-          <a href={telHref(pc.owner.phone)} className="btn-secondary shrink-0 px-4">
+          <a href={telHref(pc.owner.phone)} className="btn-ghost shrink-0">
             Hívás
           </a>
         )}
@@ -84,8 +84,10 @@ export default async function PublicCalculatorPage({ params, searchParams }: Pag
         turnstileSiteKey={turnstileSiteKey()}
       />
 
-      <p className="pt-6 text-center text-xs text-ink-500">Készült a SzakiAjánlat alkalmazással.</p>
-      <LegalLinks className="justify-center text-xs" />
+      <footer className="mt-10 space-y-1 border-t border-line pt-3">
+        <p className="text-sm text-ink-500">Készült a SzakiAjánlat alkalmazással.</p>
+        <LegalLinks />
+      </footer>
     </main>
   );
 }

@@ -28,39 +28,42 @@
   --font-sans: var(--font-archivo), "Segoe UI", Arial, sans-serif;
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-}
+/* base rules stay in the base layer so utility classes can override them */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
 
-body {
-  background: #fff;
-  color: var(--color-ink-900);
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  overflow-x: clip;
-}
+  body {
+    background: #fff;
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    overflow-x: clip;
+  }
 
-h1,
-h2,
-h3 {
-  font-weight: 750;
-  font-stretch: 108%;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  text-wrap: balance;
-}
+  h1,
+  h2,
+  h3 {
+    font-weight: 750;
+    font-stretch: 108%;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
 
-:focus-visible {
-  outline: 3px solid var(--color-ink-900);
-  outline-offset: 3px;
-}
+  :focus-visible {
+    outline: 3px solid var(--color-ink-900);
+    outline-offset: 3px;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 }
 

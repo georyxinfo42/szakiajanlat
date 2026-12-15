@@ -44,8 +44,8 @@ export function CalculatorForm(props: {
 
   if (state?.ok)
     return (
-      <section className="card mt-4 space-y-2 border-green-300 bg-green-50 text-center" role="status">
-        <h1 className="text-2xl font-bold">Köszönjük, megkaptuk!</h1>
+      <section className="mt-6 space-y-2 border-t-[3px] border-ink-900 pt-3" role="status">
+        <h1 className="text-2xl text-ok">Köszönjük, megkaptuk!</h1>
         <p className="text-lg">{state.sellerName || props.sellerName} hamarosan visszahívja.</p>
         {band && <p className="text-ink-700">A látott ársáv: {band.text}</p>}
         <p className="text-sm text-ink-500">{DISCLAIMER}</p>
@@ -56,20 +56,19 @@ export function CalculatorForm(props: {
 
   return (
     <>
-      <section className="mt-4 space-y-1">
-        <h1 className="text-2xl font-bold">{props.heading}</h1>
-        <p className="text-ink-700">Válaszoljon pár kérdésre, és azonnal látja a várható árat. {props.includes}.</p>
+      <section className="mt-5">
+        <h1 className="text-2xl">{props.heading}</h1>
       </section>
 
-      <div className="mt-4 space-y-3">
-        {visible.map((q, i) => (
-          <QuestionCard key={q.id} n={i + 1} q={q} value={answers[q.id]} onChange={(v) => set(q.id, v)} />
+      <div className="mt-4 space-y-5">
+        {visible.map((q) => (
+          <QuestionCard key={q.id} q={q} value={answers[q.id]} onChange={(v) => set(q.id, v)} />
         ))}
       </div>
 
       {complete && (
-        <section className="card mt-4 space-y-3" aria-labelledby="contact-h">
-          <h2 id="contact-h" className="text-xl font-bold">
+        <section className="mt-8 space-y-3 border-t border-line pt-4" aria-labelledby="contact-h">
+          <h2 id="contact-h" className="text-xl">
             Kér visszahívást?
           </h2>
           {props.intake === "OPEN" || props.intake === "PREVIEW" ? (
@@ -83,7 +82,7 @@ export function CalculatorForm(props: {
                   <input name="website" tabIndex={-1} autoComplete="off" />
                 </label>
               </div>
-              <p className="text-ink-700">Hagyja meg az elérhetőségét, és {props.sellerName} visszahívja a pontos árral.</p>
+              <p className="text-ink-500">{props.sellerName} visszahívja a pontos árral.</p>
               <Field label="Név" name="name" error={err?.name}>
                 <input id="name" name="name" className="input" autoComplete="name" required maxLength={100} />
               </Field>
@@ -107,19 +106,19 @@ export function CalculatorForm(props: {
               {props.turnstileSiteKey && props.intake === "OPEN" && <Turnstile siteKey={props.turnstileSiteKey} resetOn={state} />}
               <p className="text-sm text-ink-500">
                 Az adatait csak a visszahíváshoz használjuk, 12 hónap után töröljük.{" "}
-                <Link href="/adatkezeles" className="underline" target="_blank">
+                <Link href="/adatkezeles" className="underline underline-offset-4" target="_blank">
                   Adatkezelési tájékoztató
                 </Link>
               </p>
               {state && !state.ok && state.message && (
-                <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
+                <p role="alert" className="status-bad">
                   {state.message}
                 </p>
               )}
               {props.intake === "PREVIEW" ? (
-                <p className="rounded-xl bg-slate-100 px-4 py-3 text-sm text-ink-700">Előnézet: itt az ügyfél a Visszahívást kérek gombot látja.</p>
+                <p className="notice text-sm">Előnézet: itt az ügyfél a Visszahívást kérek gombot látja.</p>
               ) : (
-                <SubmitButton className="btn-primary w-full text-lg" pendingText="Küldés…">
+                <SubmitButton className="btn-primary w-full" pendingText="Küldés…">
                   Visszahívást kérek
                 </SubmitButton>
               )}
@@ -142,49 +141,43 @@ export function CalculatorForm(props: {
       )}
 
       <div
-        className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur"
+        className="fixed inset-x-0 bottom-0 z-20 border-t-[3px] border-ink-900 bg-white px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
         aria-live="polite"
       >
         <div className="mx-auto max-w-xl">
+          <p className="text-sm text-ink-500">{props.includes}, bruttó</p>
           {band ? (
-            <p className="text-lg leading-tight font-bold text-brand-700" data-testid="band">
+            <p className="text-2xl leading-tight font-[750] tracking-tight" data-testid="band">
               {band.text}
             </p>
           ) : (
-            <p className="font-semibold text-ink-700">
-              Válaszoljon a kérdésekre az ársávhoz ({answeredCount}/{visible.length}).
+            <p className="text-lg font-semibold text-ink-500">
+              Válaszoljon a kérdésekre ({answeredCount}/{visible.length}).
             </p>
           )}
-          <p className="text-xs text-ink-500">{band ? `Bruttó ár. ${DISCLAIMER}` : DISCLAIMER}</p>
+          <p className="text-[13px] text-ink-500">{DISCLAIMER}</p>
         </div>
       </div>
     </>
   );
 }
 
-function QuestionCard({ n, q, value, onChange }: { n: number; q: Question; value?: string; onChange: (v: string) => void }) {
+/** Short option lists sit side by side in one bar; long ones are stacked. */
+const fitsInBar = (options: readonly (readonly [string, string])[]) => options.length <= 3 && options.every(([, l]) => l.length <= 14);
+
+function QuestionCard({ q, value, onChange }: { q: Question; value?: string; onChange: (v: string) => void }) {
   const id = `q-${q.id}`;
   return (
-    <fieldset className="card space-y-3">
-      <legend className="float-left mb-2 w-full text-lg font-semibold">
-        <span className="text-brand-700">{n}.</span> {q.label}
-      </legend>
+    <fieldset className="space-y-2">
+      <legend className="float-left mb-2 w-full font-semibold">{q.label}</legend>
       {q.kind === "choice" ? (
-        <div className="clear-both grid gap-2">
-          {q.options.map(([oid, label]) => {
-            const on = value === oid;
-            return (
-              <label
-                key={oid}
-                className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 text-base ${
-                  on ? "border-brand-600 bg-brand-50 font-semibold text-brand-700" : "border-slate-300 bg-white"
-                }`}
-              >
-                <input type="radio" name={id} value={oid} checked={on} onChange={() => onChange(oid)} className="h-5 w-5 accent-brand-600" />
-                {label}
-              </label>
-            );
-          })}
+        <div className={`clear-both ${fitsInBar(q.options) ? "seg" : "seg-col"}`}>
+          {q.options.map(([oid, label]) => (
+            <label key={oid}>
+              <input type="radio" name={id} value={oid} checked={value === oid} onChange={() => onChange(oid)} />
+              {label}
+            </label>
+          ))}
         </div>
       ) : (
         <div className="clear-both space-y-2">
@@ -201,7 +194,7 @@ function QuestionCard({ n, q, value, onChange }: { n: number; q: Question; value
             value={value ?? String(q.min + Math.round((q.max - q.min) / q.step / 4) * q.step)}
             onChange={(e) => onChange(e.target.value)}
             onClick={(e) => onChange((e.target as HTMLInputElement).value)}
-            className={`h-10 w-full ${value === undefined ? "opacity-50" : ""} accent-brand-600`}
+            className={`h-10 w-full ${value === undefined ? "opacity-50" : ""} accent-ink-900`}
           />
           <div className="flex justify-between text-sm text-ink-500">
             <span>

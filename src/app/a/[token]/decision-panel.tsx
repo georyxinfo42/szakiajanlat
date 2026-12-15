@@ -4,7 +4,6 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { decide } from "../actions";
 import { Spinner } from "@/components/ui";
-import { CheckIcon, XIcon } from "@/components/icons";
 
 export function DecisionPanel({ token }: { token: string }) {
   const router = useRouter();
@@ -27,8 +26,8 @@ export function DecisionPanel({ token }: { token: string }) {
   };
 
   return (
-    <section className="card space-y-4" aria-labelledby="decide-h">
-      <h2 id="decide-h" className="text-xl font-bold">
+    <section className="space-y-4 border-t-[3px] border-ink-900 pt-3" aria-labelledby="decide-h">
+      <h2 id="decide-h" className="text-xl">
         Mit szól az ajánlathoz?
       </h2>
       <div>
@@ -46,13 +45,13 @@ export function DecisionPanel({ token }: { token: string }) {
         />
       </div>
       {error && (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
+        <p role="alert" className="status-bad">
           {error}
         </p>
       )}
 
       {confirming ? (
-        <div className="space-y-3 rounded-xl bg-slate-50 p-4">
+        <div className="space-y-3">
           <p className="text-lg font-semibold">
             {confirming === "ACCEPTED" ? "Biztosan elfogadja az ajánlatot?" : "Biztosan elutasítja az ajánlatot?"}
           </p>
@@ -62,7 +61,7 @@ export function DecisionPanel({ token }: { token: string }) {
             </button>
             <button
               type="button"
-              className={confirming === "ACCEPTED" ? "btn bg-green-700 text-white hover:bg-green-800" : "btn bg-red-700 text-white hover:bg-red-800"}
+              className={confirming === "ACCEPTED" ? "btn-primary" : "btn bg-bad text-white hover:bg-[#8f1e18]"}
               onClick={() => submit(confirming)}
               disabled={pending}
             >
@@ -73,15 +72,11 @@ export function DecisionPanel({ token }: { token: string }) {
         </div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">
-          <button
-            type="button"
-            className="btn min-h-14 bg-green-700 text-lg text-white hover:bg-green-800"
-            onClick={() => setConfirming("ACCEPTED")}
-          >
-            <CheckIcon /> Elfogadom
+          <button type="button" className="btn-primary" onClick={() => setConfirming("ACCEPTED")}>
+            Elfogadom
           </button>
-          <button type="button" className="btn-danger min-h-14 text-lg" onClick={() => setConfirming("REJECTED")}>
-            <XIcon /> Elutasítom
+          <button type="button" className="btn-secondary" onClick={() => setConfirming("REJECTED")}>
+            Elutasítom
           </button>
         </div>
       )}
