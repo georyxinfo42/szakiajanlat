@@ -14,7 +14,7 @@ export function RegisterForm() {
     <form
       onSubmit={keepValues}
       action={action}
-      className="card space-y-4"
+      className="space-y-4"
       noValidate
     >
       <FormMessage state={state} />
@@ -71,7 +71,7 @@ export function RegisterForm() {
         </select>
       </Field>
       <div>
-        <label htmlFor="accept" className="flex items-start gap-3 text-base">
+        <label htmlFor="accept" className="flex min-h-11 items-start gap-3 text-base">
           <input
             id="accept"
             name="accept"
@@ -81,14 +81,14 @@ export function RegisterForm() {
             aria-describedby={
               state?.errors?.accept ? "accept-error" : undefined
             }
-            className="mt-1 h-5 w-5 shrink-0 accent-brand-600"
+            className="mt-0.5 h-6 w-6 shrink-0 accent-ink-900"
           />
           <span>
             Elfogadom az{" "}
             <Link
               href="/aszf"
               target="_blank"
-              className="font-semibold text-brand-700 underline"
+              className="font-semibold underline underline-offset-4"
             >
               ÁSZF-et
             </Link>{" "}
@@ -96,7 +96,7 @@ export function RegisterForm() {
             <Link
               href="/adatkezeles"
               target="_blank"
-              className="font-semibold text-brand-700 underline"
+              className="font-semibold underline underline-offset-4"
             >
               Adatkezelési tájékoztatót
             </Link>
@@ -104,7 +104,7 @@ export function RegisterForm() {
           </span>
         </label>
         {state?.errors?.accept && (
-          <p id="accept-error" className="mt-1 text-sm text-red-700">
+          <p id="accept-error" className="field-error">
             {state.errors.accept}
           </p>
         )}

@@ -15,33 +15,26 @@ export default async function LoginPage({
   const sp = await searchParams;
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Belépés</h1>
+      <h1 className="text-3xl">Belépés</h1>
       <LoginForm />
-      <p className="text-center text-base text-ink-700">
+      <p className="text-base text-ink-700">
         Még nincs fiókod?{" "}
-        <Link
-          href="/regisztracio"
-          className="font-semibold text-brand-700 underline"
-        >
-          Regisztrálj ingyen
+        <Link href="/regisztracio" className="font-semibold text-ink-900 underline underline-offset-4">
+          Regisztráció
         </Link>
       </p>
 
       <section
-        className={`card space-y-3 ${sp.demo ? "border-brand-500 bg-brand-50/50" : ""}`}
+        className={`space-y-3 border-t pt-5 ${sp.demo ? "border-t-[3px] border-ink-900" : "border-line"}`}
         aria-labelledby="demo-h"
         id="demo"
       >
-        <h2 id="demo-h" className="text-lg font-semibold">
-          Csak körülnéznél? Próbáld ki a demót
+        <h2 id="demo-h" className="text-xl">
+          Demó, kitalált adatokkal
         </h2>
         {sp.demo === "nincs" && (
-          <p
-            role="alert"
-            className="rounded-xl bg-red-50 px-4 py-3 text-red-700"
-          >
-            A demó fiókok nincsenek betöltve. Futtasd:{" "}
-            <code>npm run db:seed</code>
+          <p role="alert" className="status-bad">
+            A demó most nem elérhető.
           </p>
         )}
         <div className="grid gap-2 sm:grid-cols-2">
@@ -64,9 +57,6 @@ export default async function LoginPage({
             </SubmitButton>
           </form>
         </div>
-        <p className="text-sm text-ink-500">
-          Kitalált szereplők és adatok. A demóban bármit kipróbálhatsz.
-        </p>
       </section>
     </div>
   );

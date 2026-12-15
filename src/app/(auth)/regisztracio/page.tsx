@@ -10,20 +10,12 @@ export default async function RegisterPage() {
   if (await getCurrentUser()) redirect("/app");
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">Ingyenes regisztráció</h1>
-        <p className="mt-1 text-base text-ink-700">
-          A béta alatt ingyenes, bankkártya nélkül.
-        </p>
-      </div>
+      <h1 className="text-3xl">Regisztráció</h1>
       <RegisterForm />
-      <p className="text-center text-base text-ink-700">
+      <p className="text-base text-ink-700">
         Van már fiókod?{" "}
-        <Link
-          href="/belepes"
-          className="font-semibold text-brand-700 underline"
-        >
-          Lépj be
+        <Link href="/belepes" className="font-semibold text-ink-900 underline underline-offset-4">
+          Belépés
         </Link>
       </p>
     </div>

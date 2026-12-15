@@ -1,4 +1,4 @@
-// The public beta's promise ("Próbáld ki ingyen a béta alatt") must match what the app does.
+// The public beta's promise ("A béta ingyenes.") must match what the app does.
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { BETA } from "@/lib/beta";
@@ -19,7 +19,7 @@ describe("public beta", () => {
 
   it("landing page: BÉTA label, beta CTA, no trial-length promise", () => {
     expect(landing).toContain("<BetaBadge />");
-    expect(landing).toContain("Próbáld ki ingyen a béta alatt");
+    expect(landing).toContain("A béta ingyenes.");
     expect(landing).not.toMatch(/14 nap|TRIAL_DAYS|ingyenes próbát/);
   });
 
