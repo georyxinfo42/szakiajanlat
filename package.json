@@ -23,6 +23,7 @@
     "db:seed:d1": "node scripts/d1-seed.mjs && wrangler d1 execute DB --remote --file .wrangler/seed-d1.sql",
     "db:seed:d1:local": "node scripts/d1-seed.mjs && wrangler d1 execute DB --local --file .wrangler/seed-d1.sql",
     "secret": "node scripts/generate-secret.mjs",
+    "stripe:setup": "tsx scripts/stripe-setup.mjs",
     "deploy:ci": "node scripts/check-deploy-config.mjs && node scripts/opennext.mjs deploy",
     "test:e2e": "npm run build:worker && playwright test"
   },

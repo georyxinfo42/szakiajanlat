@@ -19,3 +19,8 @@ SESSION_SECRET=ide-masold-az-npm-run-secret-kimenetet
 # RESEND_API_KEY=
 # A feladó címe, pl.: SzakiAjánlat <ertesites@sajatdomain.hu>
 # EMAIL_FROM=
+
+# Nem kötelező: Stripe előfizetés (mindkettő kell; nélkülük élesben nem lehet fizetni)
+# STRIPE_SECRET_KEY=
+# A webhook aláíró titka (whsec_...)
+# STRIPE_WEBHOOK_SECRET=

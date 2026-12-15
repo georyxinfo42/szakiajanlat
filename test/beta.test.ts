@@ -1,7 +1,7 @@
 // The public beta's promise ("A béta ingyenes.") must match what the app does.
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { BETA } from "@/lib/beta";
+import { BETA, betaActive } from "@/lib/beta";
 import { subscriptionState } from "@/lib/subscription";
 
 const landing = fs.readFileSync("src/app/page.tsx", "utf8");
@@ -30,8 +30,13 @@ describe("public beta", () => {
   });
 
   it("checkout is switched off during the beta", () => {
-    expect(
-      fs.readFileSync("src/app/app/elofizetes/actions.ts", "utf8"),
-    ).toMatch(/if \(BETA\) redirect\(/);
+    const actions = fs.readFileSync("src/app/app/elofizetes/actions.ts", "utf8");
+    // every action that can lead to a payment checks the beta first
+    const exported = actions.match(/export async function \w+/g) ?? [];
+    const guarded = actions.match(/if \((BETA|betaActive\(\))\) redirect\(/g) ?? [];
+    expect(exported.length).toBeGreaterThan(0);
+    expect(guarded.length).toBe(exported.length);
+    // the developer switch cannot open payments in production
+    expect(betaActive({ NODE_ENV: "production", DEV_BETA_OFF: "1" })).toBe(true);
   });
 });

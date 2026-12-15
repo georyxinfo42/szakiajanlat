@@ -1,37 +1,26 @@
 import "server-only";
-import { db } from "./db";
-import { extendSubscription } from "./subscription";
-import { PLANS } from "./plans";
+import type { PlanId } from "./plans";
+import { makeStripe, stripeConfigured, StripeProvider } from "./billing/stripe";
+import { TestPaymentProvider } from "./billing/test-provider";
 
 /**
- * Payment provider interface. A real provider (e.g. Barion, SimplePay, Stripe) would return a hosted
- * checkout URL and activate the subscription from its webhook via `activateSubscription`.
+ * Payment provider. Stripe when STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET are set; without them
+ * the test provider in development (no money moves, see billing/test-provider.ts) and nothing in
+ * production: there the subscription page says online payment is not available yet.
  */
 export interface PaymentProvider {
-  readonly name: string;
   readonly isTest: boolean;
-  createCheckout(args: { userId: string; amountHuf: number; returnUrl: string }): Promise<{ redirectUrl: string }>;
+  /** hosted checkout page for a new subscription */
+  checkoutUrl(a: { userId: string; email: string; plan: PlanId; successUrl: string; cancelUrl: string }): Promise<string>;
+  /** card change, cancellation, invoice history */
+  portalUrl(a: { userId: string; returnUrl: string }): Promise<string>;
+  changePlan(a: { userId: string; plan: PlanId }): Promise<void>;
 }
 
-export async function activateSubscription(userId: string, now: Date = new Date()) {
-  const user = await db.user.findUniqueOrThrow({ where: { id: userId } });
-  const subscriptionEndsAt = extendSubscription(user.subscriptionEndsAt, now);
-  return db.user.update({ where: { id: userId }, data: { subscriptionStatus: "ACTIVE", subscriptionEndsAt } });
-}
+type Env = Record<string, string | undefined>;
 
-/** Development/demo provider: no money moves, the period is activated immediately. */
-class TestPaymentProvider implements PaymentProvider {
-  readonly name = "Teszt fizetés";
-  readonly isTest = true;
-  async createCheckout(args: { userId: string; amountHuf: number; returnUrl: string }) {
-    console.log(`[payments:test] ${args.amountHuf} Ft: előfizetés aktiválva (teszt, nincs valódi terhelés)`);
-    await activateSubscription(args.userId);
-    return { redirectUrl: args.returnUrl };
-  }
+export function getPaymentProvider(env: Env = process.env): PaymentProvider | null {
+  if (stripeConfigured(env)) return new StripeProvider(makeStripe(env.STRIPE_SECRET_KEY!));
+  if (env.NODE_ENV !== "production") return new TestPaymentProvider();
+  return null;
 }
-
-export function getPaymentProvider(): PaymentProvider {
-  return new TestPaymentProvider();
-}
-
-export const PRICE_HUF = PLANS.BASIC.netHuf;
