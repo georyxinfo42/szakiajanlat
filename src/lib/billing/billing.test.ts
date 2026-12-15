@@ -13,7 +13,11 @@ let n = 0;
 const uid = () => `${Date.now()}${n++}`;
 
 async function mkUser(plan = "BASIC") {
-  return db.user.create({ data: { email: `bill${uid()}@t.hu`, passwordHash: "x", plan, trialEndsAt: new Date(Date.now() - DAY) } });
+  const u = await db.user.create({ data: { email: `bill${uid()}@t.hu`, passwordHash: "x", plan, trialEndsAt: new Date(Date.now() - DAY) } });
+  await db.billingProfile.create({
+    data: { userId: u.id, name: "Teszt Kft.", postalCode: "1111", city: "Budapest", address: "Fő utca 1.", taxNumber: "12345678-1-42", email: u.email },
+  });
+  return u;
 }
 
 /** Stands in for Stripe: the "fresh" subscription the handlers read. */

@@ -4,6 +4,7 @@ import { notify } from "../notifications";
 import { planRank, type PlanId } from "../plans";
 import { formatHuf } from "../format";
 import { alertSeller } from "./alert";
+import { getInvoiceProvider, issueBillingDocument, recordBillingDocument, type InvoiceProvider } from "./invoices";
 import { LIVE_STATUSES, type BillingEvent, type InvoiceSnapshot, type SubscriptionSource, type SubSnapshot } from "./types";
 
 /**
@@ -14,7 +15,12 @@ import { LIVE_STATUSES, type BillingEvent, type InvoiceSnapshot, type Subscripti
  * granted only by a paid invoice, never by the checkout's return URL. The event is recorded in
  * StripeEvent only after everything succeeded; on an error the webhook answers 500 and Stripe retries.
  */
-export async function processBillingEvent(evt: BillingEvent, source: SubscriptionSource, now = new Date()): Promise<"done" | "duplicate"> {
+export async function processBillingEvent(
+  evt: BillingEvent,
+  source: SubscriptionSource,
+  now = new Date(),
+  invoices: InvoiceProvider | null = getInvoiceProvider(),
+): Promise<"done" | "duplicate"> {
   if (await db.stripeEvent.findUnique({ where: { id: evt.id } })) return "duplicate";
 
   switch (evt.type) {
@@ -30,7 +36,18 @@ export async function processBillingEvent(evt: BillingEvent, source: Subscriptio
       const sub = await source.getSubscription(invoice.subscriptionId);
       if (!sub) throw new Error(`subscription ${invoice.subscriptionId} not found`);
       const userId = await syncSubscription(sub, now);
-      if (userId) await grantAccess(userId, sub, invoice);
+      if (!userId) break;
+      // access first, then the invoice (a failure there answers 500, access stays)
+      await grantAccess(userId, sub, invoice);
+      const doc = await recordBillingDocument({
+        userId,
+        plan: sub.plan,
+        stripeInvoiceId: invoice.id,
+        amountPaidHuf: invoice.amountPaidHuf,
+        paidAt: invoice.paidAt,
+        periodEnd: sub.currentPeriodEnd,
+      });
+      if (doc && doc.status !== "ISSUED") await issueBillingDocument(doc.stripeInvoiceId, invoices, now);
       break;
     }
     case "invoice.payment_failed": {

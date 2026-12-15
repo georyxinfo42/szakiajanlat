@@ -24,3 +24,8 @@ SESSION_SECRET=ide-masold-az-npm-run-secret-kimenetet
 # STRIPE_SECRET_KEY=
 # A webhook aláíró titka (whsec_...)
 # STRIPE_WEBHOOK_SECRET=
+
+# Nem kötelező: Számlázz.hu Számla Agent kulcs (nélküle élesben nem készül automatikus számla)
+# SZAMLAZZ_AGENT_KEY=
+# true = e-számla, alapból false
+# SZAMLAZZ_ESZAMLA=false
