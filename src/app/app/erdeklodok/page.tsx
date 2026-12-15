@@ -25,7 +25,7 @@ export default async function LeadsPage() {
           Kalkulátor
         </Link>
       </div>
-      <p className="text-ink-500">12 hónap után a személyes adataik törlődnek.</p>
+      {leads.length > 0 && <p className="text-ink-500">12 hónap után a személyes adataik törlődnek.</p>}
       {leads.length === 0 ? (
         <div className="space-y-3 border-t border-line py-6">
           <p className="text-lg font-semibold">Itt lesznek, akik a kalkulátorodban visszahívást kérnek.</p>

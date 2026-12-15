@@ -45,9 +45,9 @@ export default async function CustomerQuotePage({
         <div className="min-w-0 flex-1">
           <p className="font-bold [overflow-wrap:anywhere]">{sellerName}</p>
           <p className="text-sm text-ink-500">
-            {[seller.companyName ? seller.name : "", seller.taxNumber ? `Adószám: ${seller.taxNumber}` : ""]
-              .filter(Boolean)
-              .join(" · ")}
+            {seller.companyName && seller.name}
+            {seller.companyName && seller.name && seller.taxNumber && " · "}
+            {seller.taxNumber && <span className="whitespace-nowrap">Adószám: {seller.taxNumber}</span>}
           </p>
         </div>
         {seller.phone && (

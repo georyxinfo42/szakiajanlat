@@ -21,7 +21,7 @@ export default function AppError({ error, retry }: { error: unknown; retry: () =
         </>
       }
     >
-      <p>Valami nem sikerült az oldal betöltésekor. Ellenőrizd az internetkapcsolatot, és próbáld újra.</p>
+      <p>Nem sikerült betölteni. Ellenőrizd a netet, és próbáld újra.</p>
       {digest && <p className="mt-2 text-sm text-ink-500">Hibakód: {digest}</p>}
     </StateMessage>
   );

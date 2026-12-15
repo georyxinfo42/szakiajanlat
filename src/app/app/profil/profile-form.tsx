@@ -151,7 +151,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
         label="Logó"
         name="logo"
         error={logoError ?? e.logo}
-        hint="PNG, JPG vagy WebP. Feltöltés előtt automatikusan kicsinyítjük."
+        hint="PNG, JPG vagy WebP."
       >
         <div className="flex items-center gap-4">
           {preview && !removeLogo ? (
@@ -196,7 +196,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
           />
         </div>
         {resizing && (
-          <p className="mt-1 text-sm text-ink-600" role="status">
+          <p className="mt-1 text-sm text-ink-500" role="status">
             Kép kicsinyítése…
           </p>
         )}

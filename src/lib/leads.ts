@@ -55,7 +55,7 @@ export async function announceLead(
   const link = `/app/erdeklodok/${lead.id}`;
   await notify(owner.id, {
     type: "LEAD_NEW",
-    message: `Új érdeklődő: ${lead.name} (${lead.city}), ${tradeLabel(lead.trade)}, ${band}. Hívd vissza!`,
+    message: `Új érdeklődő: ${lead.name} (${lead.city}), ${tradeLabel(lead.trade)}, ${band}. Hívd vissza.`,
     link,
     key: `lead:${lead.id}`,
   });

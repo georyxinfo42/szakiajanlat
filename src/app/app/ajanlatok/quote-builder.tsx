@@ -279,7 +279,7 @@ export function QuoteBuilder({
                 className="col-span-2 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
                 onClick={() => setAddingVehicle(true)}
               >
-                + Új jármű felvétele
+                Új jármű
               </button>
             )}
           </div>
@@ -389,7 +389,7 @@ export function QuoteBuilder({
         </datalist>
         <div className="grid grid-cols-2 gap-2">
           <button type="button" className="btn-secondary" onClick={() => setPickerOpen(true)}>
-            + Árlistából
+            Árlistából
           </button>
           <button
             type="button"
@@ -398,7 +398,7 @@ export function QuoteBuilder({
               addLines([{ key: newKey(), name: "", unit: "db", quantity: "1", material: "0", labor: "0", catalogItemId: null }])
             }
           >
-            + Egyedi tétel
+            Egyedi tétel
           </button>
         </div>
       </section>

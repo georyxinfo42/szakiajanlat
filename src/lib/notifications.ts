@@ -47,8 +47,8 @@ export async function checkInspectionReminders(userId: string, now = new Date())
       type: "INSPECTION_DUE",
       message:
         v.inspectionExpiry < now
-          ? `${v.plate}${who} műszaki vizsgája ${formatDate(v.inspectionExpiry)} napon lejárt. Keresd meg az ügyfelet!`
-          : `${v.plate}${who} műszaki vizsgája ${formatDate(v.inspectionExpiry)} napon lejár. Küldj emlékeztetőt az ügyfélnek!`,
+          ? `${v.plate}${who} műszaki vizsgája ${formatDate(v.inspectionExpiry)} napon lejárt. Keresd meg az ügyfelet.`
+          : `${v.plate}${who} műszaki vizsgája ${formatDate(v.inspectionExpiry)} napon lejár. Küldj emlékeztetőt az ügyfélnek.`,
       link: `/app/jarmuvek/${v.id}`,
       key: `insp:${v.id}:${v.inspectionExpiry.toISOString().slice(0, 10)}`,
     });

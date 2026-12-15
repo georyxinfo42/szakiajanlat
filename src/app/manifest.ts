@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "SzakiAjánlat: árajánlat percek alatt",
     short_name: "SzakiAjánlat",
-    description: "Profi árajánlat szakembereknek telefonról: diktáld be a munkát, és kész a PDF és az ügyfél-link.",
+    description: "Bemondod a munkát, kész az árajánlat. A te áraiddal számol, az ügyfél linken kapja meg.",
     id: "/app",
     start_url: "/app",
     scope: "/",

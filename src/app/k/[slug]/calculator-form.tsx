@@ -45,7 +45,7 @@ export function CalculatorForm(props: {
   if (state?.ok)
     return (
       <section className="mt-6 space-y-2 border-t-[3px] border-ink-900 pt-3" role="status">
-        <h1 className="text-2xl text-ok">Köszönjük, megkaptuk!</h1>
+        <h1 className="text-2xl text-ok">Köszönjük, megkaptuk.</h1>
         <p className="text-lg">{state.sellerName || props.sellerName} hamarosan visszahívja.</p>
         {band && <p className="text-ink-700">A látott ársáv: {band.text}</p>}
         <p className="text-sm text-ink-500">{DISCLAIMER}</p>
@@ -141,10 +141,10 @@ export function CalculatorForm(props: {
       )}
 
       <div
-        className="fixed inset-x-0 bottom-0 z-20 border-t-[3px] border-ink-900 bg-white px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+        className="fixed inset-x-0 bottom-0 z-20 border-t-[3px] border-ink-900 bg-white pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
         aria-live="polite"
       >
-        <div className="mx-auto max-w-xl">
+        <div className="mx-auto max-w-xl px-4">
           <p className="text-sm text-ink-500">{props.includes}, bruttó</p>
           {band ? (
             <p className="text-2xl leading-tight font-[750] tracking-tight" data-testid="band">
