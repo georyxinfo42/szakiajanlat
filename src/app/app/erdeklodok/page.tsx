@@ -16,7 +16,6 @@ export default async function LeadsPage() {
     orderBy: { createdAt: "desc" },
     take: 200,
   });
-  const unread = leads.filter((l) => !l.readAt).length;
 
   return (
     <div className="space-y-4">

@@ -4,6 +4,6 @@ import { betaActive } from "@/lib/beta";
 export function BetaBadge({ className = "" }: { className?: string }) {
   if (!betaActive()) return null;
   return (
-    <small className={`ml-1.5 align-baseline text-sm font-medium tracking-normal ${className}`}>béta</small>
+    <small className={`ml-1.5 shrink-0 align-baseline text-sm font-medium tracking-normal ${className}`}>béta</small>
   );
 }

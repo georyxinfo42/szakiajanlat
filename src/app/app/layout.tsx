@@ -26,7 +26,7 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-2 px-4 lg:max-w-5xl">
           <Link href="/app" className="flex min-h-11 min-w-0 items-center font-bold">
             <span className="truncate">{user.companyName || user.name || "SzakiAjánlat"}</span>
-            <BetaBadge className="shrink-0 font-normal text-ink-500" />
+            <BetaBadge />
           </Link>
           <div className="hidden md:block">
             <BottomNav />
