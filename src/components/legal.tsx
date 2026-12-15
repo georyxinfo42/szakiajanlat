@@ -7,13 +7,13 @@ export function LegalLinks({ className = "" }: { className?: string }) {
   return (
     <nav
       aria-label="Jogi információk"
-      className={`flex flex-wrap gap-x-4 gap-y-2 text-sm text-ink-500 ${className}`}
+      className={`flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-ink-500 ${className}`}
     >
       {LEGAL_PAGES.map((p) => (
         <Link
           key={p.href}
           href={p.href}
-          className="underline-offset-2 hover:text-ink-800 hover:underline"
+          className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink-900 hover:underline"
         >
           {p.label}
         </Link>

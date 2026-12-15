@@ -125,13 +125,8 @@ export function FormMessage({
 }) {
   if (!state?.message) return null;
   return (
-    <div
-      role="status"
-      className={`rounded-xl px-4 py-3 text-base ${
-        state.ok ? "bg-green-50 text-green-800" : "bg-red-50 text-red-700"
-      }`}
-    >
+    <p role="status" className={state.ok ? "status-ok" : "status-bad"}>
       {state.message}
-    </div>
+    </p>
   );
 }

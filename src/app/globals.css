@@ -1,15 +1,31 @@
 @import "tailwindcss";
 
+/*
+ * Look: the app is the quote sheet itself. White page, ruled rows, amounts aligned right, a heavy
+ * rule above the total; the biggest text on a screen is the price. One orange button per screen
+ * (black text on it), everything else outlined or underlined. No cards, pastel boxes or shadows
+ * (only the quote sheet on the landing page has one). See DIZAJN.md.
+ */
 @theme {
-  --color-brand-50: #fff7ed;
-  --color-brand-100: #ffedd5;
-  --color-brand-500: #f97316;
-  --color-brand-600: #ea580c;
-  --color-brand-700: #c2410c;
-  --color-ink-900: #1c2433;
-  --color-ink-700: #3b4658;
-  --color-ink-500: #6b7587;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* orange: fill only, always with black text. As text colour only brand-700. */
+  --color-brand-500: #ff6a13;
+  --color-brand-600: #ff6a13;
+  --color-brand-700: #b23c00;
+  --color-ink-900: #161616;
+  --color-ink-700: #333333;
+  --color-ink-500: #666666;
+  --color-line: #dcdcdc;
+  --color-line-strong: #bdbdb8;
+  --color-field: #f3f3f1;
+  --color-ok: #0b6b3a;
+  --color-bad: #b3261e;
+  /* neutral greys of the old look, mapped onto the new palette */
+  --color-slate-50: #f3f3f1;
+  --color-slate-100: #f3f3f1;
+  --color-slate-200: #dcdcdc;
+  --color-slate-300: #bdbdb8;
+  --color-slate-400: #8a8a85;
+  --font-sans: var(--font-archivo), "Segoe UI", Arial, sans-serif;
 }
 
 html {
@@ -17,35 +33,139 @@ html {
 }
 
 body {
-  background: #f5f6f8;
+  background: #fff;
   color: var(--color-ink-900);
   font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 750;
+  font-stretch: 108%;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink-900);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-base font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-base font-bold text-ink-900 no-underline transition-colors disabled:cursor-not-allowed disabled:opacity-60;
 }
+/* the one main action of a screen: orange with black text */
 @utility btn-primary {
-  @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700;
+  @apply btn bg-brand-600 hover:bg-[#ff8640];
+}
+/* main action on an orange background (landing page) */
+@utility btn-dark {
+  @apply btn bg-ink-900 text-white hover:bg-black;
 }
 @utility btn-secondary {
-  @apply btn border border-slate-300 bg-white text-ink-900 hover:bg-slate-50;
+  @apply btn border border-ink-900 bg-white hover:bg-field;
 }
 @utility btn-danger {
-  @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+  @apply btn border border-bad bg-white text-bad hover:bg-field;
 }
+/* text action: underlined, still a 44 px touch target */
 @utility btn-ghost {
-  @apply btn text-ink-700 hover:bg-slate-100;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-1.5 text-base font-semibold text-ink-900 underline underline-offset-4 hover:text-black;
 }
 @utility input {
-  @apply block min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-base text-ink-900 placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none;
+  @apply block min-h-12 w-full rounded-lg border border-line-strong bg-white px-4 text-base text-ink-900 placeholder:text-ink-500 focus:border-ink-900 focus:outline-2 focus:outline-offset-0 focus:outline-ink-900;
 }
 @utility label {
-  @apply mb-1 block text-sm font-semibold text-ink-700;
-}
-@utility card {
-  @apply rounded-2xl border border-slate-200 bg-white p-4 shadow-sm;
+  @apply mb-1 block text-sm font-semibold text-ink-900;
 }
 @utility field-error {
-  @apply mt-1 text-sm text-red-600;
+  @apply mt-1 text-sm font-semibold text-bad;
+}
+/* small muted line above a heading ("Árajánlat · 2026/0042") */
+@utility eyebrow {
+  @apply text-sm text-ink-500;
+}
+/* ruled list: rows separated by a line, no boxes */
+@utility rows {
+  @apply border-b border-line;
+  & > * {
+    @apply border-t border-line;
+  }
+}
+/* one row of a ruled list: label left, amount right */
+@utility row {
+  @apply flex min-h-14 items-center justify-between gap-3 py-3;
+}
+/* the heavy rule above a total */
+@utility total {
+  @apply flex items-baseline justify-between gap-3 border-t-[3px] border-ink-900 pt-3 font-bold;
+}
+/* the big number of a screen (price) */
+@utility big {
+  @apply text-4xl leading-none font-[750] tracking-tight whitespace-nowrap tabular-nums;
+  font-stretch: 108%;
+}
+/* section between ruled blocks */
+@utility block-sep {
+  @apply border-t border-line pt-4;
+}
+/* the quote sheet: the only bordered/shadowed surface (landing page) */
+@utility sheet {
+  @apply rounded-[4px] bg-white px-5 pt-5 pb-6 shadow-[0_18px_40px_-18px_rgb(60_20_0/0.5)];
+}
+/* segmented choice: one bar divided by lines, the chosen one black */
+@utility seg {
+  @apply grid auto-cols-fr grid-flow-col overflow-clip rounded-lg border border-line-strong;
+  & > label {
+    @apply relative grid min-h-12 cursor-pointer place-items-center px-1.5 py-1 text-center text-[15px] leading-tight;
+  }
+  & > label + label {
+    @apply border-l border-line-strong;
+  }
+  & > label:has(:checked) {
+    @apply bg-ink-900 font-semibold text-white;
+  }
+  & > label:has(:focus-visible) {
+    @apply outline-3 -outline-offset-3 outline-brand-600;
+  }
+  & input {
+    @apply absolute inset-0 m-0 h-full w-full cursor-pointer opacity-0;
+  }
+}
+/* stacked variant for long option lists */
+@utility seg-col {
+  @apply seg grid-flow-row;
+  & > label {
+    @apply justify-items-start px-4 text-left;
+  }
+  & > label + label {
+    @apply border-t border-l-0 border-line-strong;
+  }
+}
+/* status as a coloured word in the row */
+@utility status-ok {
+  @apply font-semibold text-ok;
+}
+@utility status-bad {
+  @apply font-semibold text-bad;
+}
+@utility status-late {
+  @apply font-semibold text-brand-700;
+}
+/* a one-line notice: coloured text with a rule, no pastel box */
+@utility notice {
+  @apply border-l-[3px] border-ink-900 py-1 pl-3 text-base;
 }

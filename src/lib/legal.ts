@@ -17,7 +17,7 @@ export const TERMS_VERSION = "2026-12-15";
 
 export const LEGAL_PAGES = [
   { href: "/aszf", label: "ÁSZF" },
-  { href: "/adatkezeles", label: "Adatkezelési tájékoztató" },
-  { href: "/adatfeldolgozas", label: "Adatfeldolgozási feltételek" },
+  { href: "/adatkezeles", label: "Adatkezelés" },
+  { href: "/adatfeldolgozas", label: "Adatfeldolgozás" },
   { href: "/sutik", label: "Sütik" },
 ] as const;
