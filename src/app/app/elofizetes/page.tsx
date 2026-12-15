@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth";
 import {
-  MONTHLY_PRICE_HUF,
+
   SUBSCRIPTION_LABELS,
   subscriptionState,
 } from "@/lib/subscription";
 import { getPaymentProvider } from "@/lib/payments";
+import { PLANS } from "@/lib/plans";
 import { formatDate, formatHuf } from "@/lib/format";
 import { SubmitButton } from "@/components/ui";
 import { BackLink } from "@/components/back-link";
@@ -73,7 +74,7 @@ export default async function SubscriptionPage({
         <section className="card space-y-4">
           <p className="flex items-baseline gap-2">
             <span className="text-4xl font-extrabold">
-              {formatHuf(MONTHLY_PRICE_HUF)}
+              {formatHuf(PLANS.BASIC.netHuf)}
             </span>
             <span className="text-ink-500">/ 30 nap + ÁFA</span>
           </p>

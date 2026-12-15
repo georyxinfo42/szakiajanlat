@@ -33,6 +33,9 @@ export default async function ProfilePage() {
         <Link href="/app/elofizetes" className="btn-secondary">
           Előfizetés
         </Link>
+        <Link href="/app/kalkulator" className="btn-secondary">
+          Árkalkulátor
+        </Link>
         <Link href="/app/jarmuvek" className="btn-secondary">
           Járművek (autószerelő)
         </Link>

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalDoc, List, Section } from "@/components/legal";
 import { PROVIDER } from "@/lib/legal";
-import { MONTHLY_PRICE_HUF, TRIAL_DAYS } from "@/lib/subscription";
+import { TRIAL_DAYS } from "@/lib/subscription";
+import { PLANS } from "@/lib/plans";
 import { formatHuf } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Általános Szerződési Feltételek" };
@@ -70,7 +71,7 @@ export default function TermsPage() {
         <p>
           A béta időszak végét és az utána érvényes díjakat a Szolgáltató
           legalább 30 nappal előre, e-mailben és a Szolgáltatásban jelzi. A
-          tervezett előfizetési díj {formatHuf(MONTHLY_PRICE_HUF)} havonta
+          tervezett előfizetési díj {formatHuf(PLANS.BASIC.netHuf)} havonta
           (nettó), új felhasználóknak {TRIAL_DAYS} napos ingyenes próbaidővel.
           Díjköteles előfizetés csak a Felhasználó kifejezett megrendelésével
           jön létre: ha a Felhasználó nem fizet elő, a fiókja a béta időszak

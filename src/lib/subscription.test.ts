@@ -85,3 +85,37 @@ describe("extendSubscription", () => {
     });
   });
 });
+
+describe("plans and calculator access", () => {
+  const base = { subscriptionStatus: "TRIAL", trialEndsAt: d(-40), subscriptionEndsAt: null };
+  it("trial and beta count as PRO", () => {
+    expect(subscriptionState({ ...base, trialEndsAt: d(3) }, now, false)).toMatchObject({ plan: "PRO", canUseCalculator: true });
+    expect(subscriptionState(base, now, true)).toMatchObject({ plan: "PRO", canUseCalculator: true });
+  });
+  it("a paid BASIC period can make quotes but not use the calculator", () => {
+    expect(subscriptionState({ ...base, subscriptionEndsAt: d(10), plan: "BASIC" }, now, false)).toMatchObject({
+      status: "ACTIVE",
+      plan: "BASIC",
+      canCreateQuotes: true,
+      canUseCalculator: false,
+    });
+    expect(subscriptionState({ ...base, subscriptionEndsAt: d(10), plan: "PRO" }, now, false).canUseCalculator).toBe(true);
+  });
+  it("expired: no plan, no quotes, calculator paused", () => {
+    expect(subscriptionState({ ...base, subscriptionEndsAt: d(-1), plan: "PRO" }, now, false)).toMatchObject({
+      status: "EXPIRED",
+      plan: null,
+      canCreateQuotes: false,
+      canUseCalculator: false,
+    });
+  });
+});
+
+describe("developer beta switch", () => {
+  it("DEV_BETA_OFF=1 turns the beta off only outside production", async () => {
+    const { betaActive } = await import("./beta");
+    expect(betaActive({ NODE_ENV: "development", DEV_BETA_OFF: "1" })).toBe(false);
+    expect(betaActive({ NODE_ENV: "production", DEV_BETA_OFF: "1" })).toBe(true);
+    expect(betaActive({ NODE_ENV: "development" })).toBe(true);
+  });
+});

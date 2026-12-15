@@ -18,7 +18,12 @@ const root = path.resolve(import.meta.dirname, "..");
 const out = path.resolve(root, process.argv[2] ?? ".wrangler/seed-d1.sql");
 
 // parents before children, so every foreign key points at an existing row
-const TABLES = ["User", "Session", "CatalogItem", "Customer", "Vehicle", "Quote", "QuoteItem", "Notification", "Upload"];
+const TABLES = [
+  "User", "Session", "CatalogItem", "Customer", "Vehicle", "Quote", "QuoteItem", "Notification", "Upload",
+  "Calculator", "CalculatorItem", "Lead", "Subscription", "BillingProfile", "BillingDocument", "PasswordResetToken",
+  // not tied to a user; the seed writes none
+  "RateLimitEvent", "StripeEvent",
+];
 
 export function sqlLiteral(v) {
   if (v === null || v === undefined) return "NULL";

@@ -159,6 +159,14 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
         </section>
       )}
 
+      <Link href="/app/kalkulator" className="card flex items-center justify-between gap-3 hover:border-brand-500">
+        <span className="min-w-0">
+          <span className="block font-semibold">Árkalkulátor</span>
+          <span className="block text-sm text-ink-500">Saját link: az ügyfél ársávot lát, és visszahívást kér.</span>
+        </span>
+        <span className="shrink-0 font-semibold text-brand-700">Beállítás</span>
+      </Link>
+
       {showVehicles && (
         <Link href="/app/jarmuvek" className="btn-secondary w-full">
           <CarIcon /> Járművek és műszaki vizsgák

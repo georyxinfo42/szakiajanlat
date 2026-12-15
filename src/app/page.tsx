@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalLinks } from "@/components/legal";
 import Link from "next/link";
 import { CheckIcon, MicIcon } from "@/components/icons";
-import { MONTHLY_PRICE_HUF } from "@/lib/subscription";
+import { PLANS } from "@/lib/plans";
 import { BetaBadge } from "@/components/beta-badge";
 import { formatHuf } from "@/lib/format";
 import { TRADES } from "@/lib/trades";
@@ -32,7 +32,7 @@ const FAQ = [
   },
   {
     q: "Mennyibe kerül? Mi az a béta?",
-    a: `A SzakiAjánlat most nyilvános bétában van, addig minden ingyenes, bankkártya sem kell. Közben még csiszolunk rajta, úgyhogy ha hibát találsz, szólj nyugodtan. A béta után várhatóan havi ${formatHuf(MONTHLY_PRICE_HUF)} + ÁFA lesz. Erről előre szólunk, és semmit nem vonunk le automatikusan.`,
+    a: `A SzakiAjánlat most nyilvános bétában van, addig minden ingyenes, bankkártya sem kell. Közben még csiszolunk rajta, úgyhogy ha hibát találsz, szólj nyugodtan. A béta után várhatóan havi ${formatHuf(PLANS.BASIC.netHuf)} + ÁFA lesz. Erről előre szólunk, és semmit nem vonunk le automatikusan.`,
   },
   {
     q: "Autószerelőként is használhatom?",
@@ -213,7 +213,7 @@ export default function Home() {
             </p>
             <p className="mt-2 text-ink-700">
               Korlátlan ajánlat, ügyfél és PDF. A béta után várhatóan{" "}
-              {formatHuf(MONTHLY_PRICE_HUF)}/hó + ÁFA lesz, erről előre szólunk.
+              {formatHuf(PLANS.BASIC.netHuf)}/hó + ÁFA lesz, erről előre szólunk.
             </p>
             <ul className="mt-6 space-y-2">
               {[

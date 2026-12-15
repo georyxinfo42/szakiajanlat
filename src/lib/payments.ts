@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "./db";
-import { extendSubscription, MONTHLY_PRICE_HUF } from "./subscription";
+import { extendSubscription } from "./subscription";
+import { PLANS } from "./plans";
 
 /**
  * Payment provider interface. A real provider (e.g. Barion, SimplePay, Stripe) would return a hosted
@@ -33,4 +34,4 @@ export function getPaymentProvider(): PaymentProvider {
   return new TestPaymentProvider();
 }
 
-export const PRICE_HUF = MONTHLY_PRICE_HUF;
+export const PRICE_HUF = PLANS.BASIC.netHuf;

@@ -6,7 +6,8 @@ import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { fieldErrors, str, type FormState } from "@/lib/form";
 import { parseHuNumber } from "@/lib/format";
-import { TRADE_IDS } from "@/lib/trades";
+import { TRADE_IDS, tradeLabel } from "@/lib/trades";
+import { notify } from "@/lib/notifications";
 import { addMissingDefaults, seedCatalogForUser } from "@/lib/catalog";
 
 const price = z
@@ -89,10 +90,23 @@ export async function updateCatalogItem(
 
 export async function deleteCatalogItem(fd: FormData) {
   const user = await requireUser();
-  await db.catalogItem.deleteMany({
-    where: { id: str(fd, "id"), userId: user.id },
+  const id = str(fd, "id");
+  // calculators that need this item stop (the link SetNull's); tell the tradesperson
+  const usedBy = await db.calculatorItem.findMany({
+    where: { catalogItemId: id, catalogItem: { userId: user.id }, calculator: { userId: user.id, enabled: true } },
+    include: { catalogItem: { select: { name: true } }, calculator: { select: { id: true, trade: true } } },
   });
+  await db.catalogItem.deleteMany({
+    where: { id, userId: user.id },
+  });
+  for (const u of usedBy)
+    await notify(user.id, {
+      type: "SYSTEM",
+      message: `A(z) ${tradeLabel(u.calculator.trade)} kalkulátorod leállt, mert törölted ezt a tételt: ${u.catalogItem?.name ?? "ismeretlen"}. Állítsd vissza a Kalkulátor oldalon.`,
+      link: `/app/kalkulator?szakma=${u.calculator.trade}`,
+    });
   revalidatePath("/app/arlista");
+  revalidatePath("/app/kalkulator");
 }
 
 export async function loadTradeDefaults(fd: FormData) {

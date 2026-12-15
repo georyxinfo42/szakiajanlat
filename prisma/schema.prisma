@@ -38,16 +38,24 @@ model User {
   subscriptionStatus String    @default("TRIAL")
   trialEndsAt        DateTime
   subscriptionEndsAt DateTime?
+  // BASIC | PRO: the paid plan (src/lib/plans.ts); access is decided by subscriptionState()
+  plan               String    @default("BASIC")
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
 
-  sessions      Session[]
-  catalogItems  CatalogItem[]
-  customers     Customer[]
-  vehicles      Vehicle[]
-  quotes        Quote[]
-  notifications Notification[]
-  uploads       Upload[]
+  sessions            Session[]
+  catalogItems        CatalogItem[]
+  customers           Customer[]
+  vehicles            Vehicle[]
+  quotes              Quote[]
+  notifications       Notification[]
+  uploads             Upload[]
+  calculators         Calculator[]
+  leads               Lead[]
+  subscription        Subscription?
+  billingProfile      BillingProfile?
+  billingDocuments    BillingDocument[]
+  passwordResetTokens PasswordResetToken[]
 }
 
 model Session {
@@ -76,7 +84,8 @@ model CatalogItem {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  quoteItems QuoteItem[]
+  quoteItems      QuoteItem[]
+  calculatorItems CalculatorItem[]
 
   @@index([userId, trade])
 }
@@ -152,6 +161,7 @@ model Quote {
   updatedAt       DateTime  @updatedAt
 
   items QuoteItem[]
+  lead  Lead?
 
   @@unique([userId, year, seq])
   @@index([userId, status])
@@ -198,6 +208,172 @@ model Upload {
   bytes       Bytes
   contentType String
   createdAt   DateTime @default(now())
+
+  @@index([userId])
+}
+
+// Public price calculator of one trade (src/lib/calculator). Prices come from the user's own price
+// list through CalculatorItem; it can only be public after the user confirmed them.
+model Calculator {
+  id                String    @id @default(cuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trade             String
+  // public link: /k/<slug>
+  slug              String    @unique
+  enabled           Boolean   @default(false)
+  // when the user pressed "Ezek az én áraim"; null = sample prices, never shown to customers
+  pricesConfirmedAt DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  items CalculatorItem[]
+  leads Lead[]
+
+  @@unique([userId, trade])
+}
+
+// Template item key (e.g. "k35") -> the user's own price-list item
+model CalculatorItem {
+  id            String       @id @default(cuid())
+  calculatorId  String
+  calculator    Calculator   @relation(fields: [calculatorId], references: [id], onDelete: Cascade)
+  key           String
+  catalogItemId String?
+  catalogItem   CatalogItem? @relation(fields: [catalogItemId], references: [id], onDelete: SetNull)
+
+  @@unique([calculatorId, key])
+  @@index([catalogItemId])
+}
+
+// A callback request from a public calculator. Answers, band and draft items are snapshots (JSON).
+model Lead {
+  id           String      @id @default(cuid())
+  userId       String
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  calculatorId String?
+  calculator   Calculator? @relation(fields: [calculatorId], references: [id], onDelete: SetNull)
+  trade        String
+  // JSON: the cleaned answers and their labels as the customer saw them
+  answers      String      @default("{}")
+  bandMin      Int
+  bandMax      Int
+  // JSON: [{ key, name, unit, quantity }] typical quantities for the quote draft
+  draftItems   String      @default("[]")
+  name         String
+  phone        String
+  email        String      @default("")
+  city         String
+  message      String      @default("")
+  // JSON: the template's extraFields (e.g. car type, plate)
+  extra        String      @default("{}")
+  // NEW | CONTACTED | QUOTED | CLOSED
+  status       String      @default("NEW")
+  readAt       DateTime?
+  quoteId      String?     @unique
+  quote        Quote?      @relation(fields: [quoteId], references: [id], onDelete: SetNull)
+  ipHash       String      @default("")
+  // personal data erased after 12 months (src/lib/leads.ts)
+  anonymizedAt DateTime?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+}
+
+// Fixed-window counters kept in the database (the in-memory limiter does not hold on Workers)
+model RateLimitEvent {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+}
+
+// Stripe subscription mirror (src/lib/billing). Always overwritten with Stripe's current state.
+model Subscription {
+  id                   String    @id @default(cuid())
+  userId               String    @unique
+  user                 User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeCustomerId     String?   @unique
+  stripeSubscriptionId String?   @unique
+  // BASIC | PRO
+  plan                 String    @default("BASIC")
+  // downgrade waiting for the next billing date
+  pendingPlan          String?
+  // Stripe status: incomplete | active | past_due | unpaid | canceled …
+  status               String    @default("incomplete")
+  currentPeriodEnd     DateTime?
+  cancelAtPeriodEnd    Boolean   @default(false)
+  termsVersion         String    @default("")
+  termsAcceptedAt      DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+}
+
+// Invoice data (User.address is a single line, not enough for an invoice)
+model BillingProfile {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  postalCode String
+  city       String
+  address    String
+  taxNumber  String
+  email      String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+// One Hungarian invoice per paid Stripe invoice. Kept when the user is deleted (accounting).
+model BillingDocument {
+  id              String    @id @default(cuid())
+  stripeInvoiceId String    @unique
+  userId          String?
+  user            User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  buyerName       String
+  buyerPostalCode String
+  buyerCity       String
+  buyerAddress    String
+  buyerTaxNumber  String
+  buyerEmail      String
+  plan            String
+  description     String
+  // "27" or "AAM"
+  vatRate         String
+  netHuf          Int
+  vatHuf          Int
+  grossHuf        Int
+  paidAt          DateTime
+  invoiceNumber   String?
+  // PENDING | ISSUING | ISSUED | FAILED
+  status          String    @default("PENDING")
+  lastError       String    @default("")
+  attempts        Int       @default(0)
+  claimedAt       DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([userId, createdAt])
+}
+
+// Processed Stripe webhook events (written only after full success, against repeats)
+model StripeEvent {
+  id          String   @id
+  type        String
+  processedAt DateTime @default(now())
+}
+
+// Password reset: only the token's hash is stored; valid 1 hour, single use
+model PasswordResetToken {
+  id        String    @id
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
 
   @@index([userId])
 }
