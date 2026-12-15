@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/panels";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
@@ -10,7 +11,6 @@ import { customerLink, getBaseUrl } from "@/lib/url";
 import { quoteReminderMessage, quoteShareMessage } from "@/lib/messages";
 import { daysSince, needsReminder } from "@/lib/status";
 import { QUOTE_STATUSES, statusLabel } from "@/lib/quote-number";
-import { BackLink } from "@/components/back-link";
 import { ConfirmForm, SubmitButton } from "@/components/ui";
 import { StatusBadge } from "@/components/status-badge";
 import {
@@ -49,24 +49,24 @@ export default async function QuotePage({
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between gap-3">
-        <BackLink href="/app/ajanlatok" label="Ajánlatok" />
-        <Link href={`/app/ajanlatok/${q.id}/szerkesztes`} className="btn-ghost">
+      <PageHeader color="nv" title={q.title || "Árajánlat"} back={{ href: "/app/ajanlatok", label: "Ajánlatok" }}>
+        <p className="pm mt-2">
+          {q.number} · {statusLabel(q.status)}
+        </p>
+        <Link href={`/app/ajanlatok/${q.id}/szerkesztes`} className="pbtn w sm mt-3">
           Szerkesztés
         </Link>
-      </div>
+      </PageHeader>
 
       <section aria-labelledby="quote-h">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="eyebrow">
-              {q.number} · <StatusBadge status={q.status} />
-            </p>
-            <h1 id="quote-h" className="mt-2 page-title">
-              {q.title || "Árajánlat"}
-            </h1>
+            <h2 id="quote-h" className="sr-only">
+              Az ajánlat
+            </h2>
+            <StatusBadge status={q.status} />
             {q.customer ? (
-              <Link href={`/app/ugyfelek/${q.customer.id}`} className="mt-2 inline-block text-ink-500 underline-offset-4 hover:underline">
+              <Link href={`/app/ugyfelek/${q.customer.id}`} className="mt-2 block text-ink-500 underline-offset-4 hover:underline">
                 {[q.customer.name, q.customer.address].filter(Boolean).join(", ")}
               </Link>
             ) : (

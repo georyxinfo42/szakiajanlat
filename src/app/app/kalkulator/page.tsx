@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BackLink } from "@/components/back-link";
+import { PageHeader } from "@/components/panels";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -44,16 +44,12 @@ export default async function CalculatorSettingsPage({ searchParams }: PageProps
 
   return (
     <div className="space-y-8">
-      <div className="-mb-7"><BackLink href="/app" label="Kezdőlap" /></div>
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h1 className="page-title">Árkalkulátor</h1>
-          <p className="mt-3 text-ink-500">Egy link, ahol az ügyfél a te áraidból kap ársávot.</p>
-        </div>
-        <Link href="/app/erdeklodok" className="btn-ghost shrink-0">
+      <PageHeader color="bl" title="Kalkulátor">
+        <p className="pm mt-2 max-w-[40ch]">Egy link, ahol az ügyfél a te áraidból kap ársávot.</p>
+        <Link href="/app/erdeklodok" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
           Érdeklődők
         </Link>
-      </div>
+      </PageHeader>
 
       {!sub.canUseCalculator && (
         <p className="status-late">

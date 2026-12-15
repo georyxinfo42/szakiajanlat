@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BackLink } from "@/components/back-link";
+import { PageHeader } from "@/components/panels";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -20,13 +20,11 @@ export default async function LeadsPage() {
 
   return (
     <div className="space-y-4">
-      <div className="-mb-3"><BackLink href="/app" label="Kezdőlap" /></div>
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="page-title">Érdeklődők</h1>
-        <Link href="/app/kalkulator" className="btn-ghost">
+      <PageHeader color="ye" title="Érdeklődők">
+        <Link href="/app/kalkulator" className="mt-1 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
           Kalkulátor
         </Link>
-      </div>
+      </PageHeader>
       {leads.length > 0 && <p className="text-ink-500">12 hónap után a személyes adataik törlődnek.</p>}
       {leads.length === 0 ? (
         <div className="panel panel-pad space-y-4">

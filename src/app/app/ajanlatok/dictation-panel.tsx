@@ -46,7 +46,7 @@ const ERRORS: Record<string, string> = {
   network: "A beszédfelismeréshez internet kell. Írd be a szöveget kézzel.",
 };
 
-export function DictationPanel({ onAccept }: { onAccept: (items: SuggestedItem[]) => void }) {
+export function DictationPanel({ onAccept, autoStart = false }: { onAccept: (items: SuggestedItem[]) => void; autoStart?: boolean }) {
   const speechSupported = useSyncExternalStore(noopSubscribe, () => getRecognitionCtor() !== null, () => false);
   const [text, setText] = useState("");
   const [interim, setInterim] = useState("");
@@ -58,6 +58,17 @@ export function DictationPanel({ onAccept }: { onAccept: (items: SuggestedItem[]
   const recRef = useRef<SpeechRecognitionLike | null>(null);
 
   useEffect(() => () => recRef.current?.stop(), []);
+  const micRef = useRef<HTMLButtonElement>(null);
+  const textRef = useRef<HTMLTextAreaElement>(null);
+  // "Bemondom" on the home page: start listening at once (or the text box, where speech is missing)
+  useEffect(() => {
+    if (!autoStart) return;
+    const t = setTimeout(() => {
+      if (micRef.current) micRef.current.click();
+      else textRef.current?.focus();
+    }, 0);
+    return () => clearTimeout(t);
+  }, [autoStart]);
 
   const startListening = () => {
     const Ctor = getRecognitionCtor();
@@ -153,13 +164,14 @@ export function DictationPanel({ onAccept }: { onAccept: (items: SuggestedItem[]
 
       {speechSupported && (
         <button
+          ref={micRef}
           type="button"
           onClick={listening ? stopListening : startListening}
-          className={`btn w-full text-lg text-white ${listening ? "animate-pulse bg-bad" : "bg-ink-900 hover:bg-black"}`}
+          className={`btn min-h-[50px] w-full rounded-[15px] text-lg text-white ${listening ? "animate-pulse bg-bad" : "bg-ink-900 hover:bg-black"}`}
           aria-pressed={listening}
         >
           <MicIcon className="h-6 w-6" />
-          {listening ? "Figyelek… (koppints a leállításhoz)" : "Diktálás"}
+          {listening ? "Figyelek… (koppints a leállításhoz)" : "Bemondom"}
         </button>
       )}
 
@@ -168,6 +180,7 @@ export function DictationPanel({ onAccept }: { onAccept: (items: SuggestedItem[]
           {speechSupported ? "…vagy írd be" : "Írd le a munkát"}
         </label>
         <textarea
+          ref={textRef}
           id="dictation"
           rows={3}
           className="input py-3"

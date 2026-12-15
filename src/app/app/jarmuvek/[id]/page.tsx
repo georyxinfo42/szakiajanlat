@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/panels";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { BackLink } from "@/components/back-link";
 import { ConfirmForm, SubmitButton } from "@/components/ui";
 import { InspectionBadge } from "@/components/inspection-badge";
 import { inspectionStatus } from "@/lib/vehicles";
@@ -31,13 +31,15 @@ export default async function VehiclePage({ params }: PageProps<"/app/jarmuvek/[
 
   return (
     <div className="space-y-5">
-      <BackLink href="/app/jarmuvek" label="Járművek" />
-      <div className="flex flex-wrap items-center gap-3">
-        <h1 className="rounded-lg border-[3px] border-ink-900 bg-white px-3 py-1 font-mono text-[28px] font-bold tracking-wider md:text-[34px]">
-          {v.plate}
-        </h1>
-        <InspectionBadge expiry={v.inspectionExpiry} />
-      </div>
+      <PageHeader
+        color="gy"
+        title={<span className="inline-block rounded-lg border-[3px] border-ink-900 bg-white px-3 py-1 font-mono text-[28px] font-bold tracking-wider md:text-[34px]">{v.plate}</span>}
+        back={{ href: "/app/jarmuvek", label: "Járművek" }}
+      >
+        <div className="mt-2">
+          <InspectionBadge expiry={v.inspectionExpiry} />
+        </div>
+      </PageHeader>
       <p className="text-base text-ink-700">
         {[v.make, v.model, v.year].filter(Boolean).join(" ")}
         {v.odometerKm != null && ` · ${formatQty(v.odometerKm)} km`}

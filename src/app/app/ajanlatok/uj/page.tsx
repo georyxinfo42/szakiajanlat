@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth";
-import { BackLink } from "@/components/back-link";
+import { PageHeader } from "@/components/panels";
 import { toDateInput } from "@/lib/format";
 import { QuoteBuilder } from "../quote-builder";
 import { loadBuilderOptions } from "../builder-data";
@@ -17,13 +17,12 @@ export default async function NewQuotePage({
   if (!subscriptionState(user).canCreateQuotes) {
     return (
       <div className="space-y-4">
-        <BackLink href="/app" label="Kezdőlap" />
+        <PageHeader color="or" trade={user.trade} title="Lejárt az előfizetésed" />
         <div className="space-y-3">
-          <h1 className="page-title text-bad">Lejárt az előfizetésed</h1>
           <p>
             A régi ajánlataidat továbbra is elküldheted. Újhoz előfizetés kell.
           </p>
-          <Link href="/app/elofizetes" className="btn-primary w-full">
+          <Link href="/app/elofizetes" className="pbtn o f">
             Előfizetek
           </Link>
         </div>
@@ -64,6 +63,9 @@ export default async function NewQuotePage({
       backHref="/app"
       backLabel="Kezdőlap"
       eyebrow="Új árajánlat"
+      trade={user.trade}
+      startStep={sp.diktal === "1" ? 2 : 1}
+      autoDictate={sp.diktal === "1"}
     />
   );
 }

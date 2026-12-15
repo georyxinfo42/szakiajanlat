@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/panels";
 import { requireUser } from "@/lib/auth";
-import { BackLink } from "@/components/back-link";
 import { CustomerForm } from "../customer-form";
 
 export const metadata: Metadata = { title: "Új ügyfél" };
@@ -9,8 +9,7 @@ export default async function NewCustomerPage() {
   await requireUser();
   return (
     <div className="space-y-4">
-      <BackLink href="/app/ugyfelek" />
-      <h1 className="page-title">Új ügyfél</h1>
+      <PageHeader color="pi" title="Új ügyfél" back={{ href: "/app/ugyfelek", label: "Ügyfelek" }} />
       <CustomerForm />
     </div>
   );

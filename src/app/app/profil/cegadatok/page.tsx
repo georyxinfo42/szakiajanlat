@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/panels";
 import { requireUser } from "@/lib/auth";
-import { BackLink } from "@/components/back-link";
 import { logoUrl } from "@/lib/logo";
 import { ProfileForm } from "../profile-form";
 
@@ -10,10 +10,7 @@ export default async function CompanyPage() {
   const user = await requireUser();
   return (
     <div className="space-y-5">
-      <div>
-        <BackLink href="/app/profil" label="Beállítások" />
-        <h1 className="page-title">Cégadatok</h1>
-      </div>
+      <PageHeader color="gy" title="Cégadatok" back={{ href: "/app/profil", label: "Beállítások" }} />
       <div className="panel panel-pad">
         <ProfileForm
           user={{

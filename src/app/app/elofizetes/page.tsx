@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/panels";
 import { requireUser } from "@/lib/auth";
 import { SUBSCRIPTION_LABELS, subscriptionState } from "@/lib/subscription";
 import { getPaymentProvider } from "@/lib/payments";
@@ -7,7 +8,6 @@ import { formatDate, formatHuf } from "@/lib/format";
 import { db } from "@/lib/db";
 import { LIVE_STATUSES } from "@/lib/billing/types";
 import { SubmitButton } from "@/components/ui";
-import { BackLink } from "@/components/back-link";
 import { changePlan, openPortal, testTool } from "./actions";
 import { CheckoutForm } from "./checkout-form";
 
@@ -36,8 +36,7 @@ export default async function SubscriptionPage({ searchParams }: PageProps<"/app
 
   return (
     <div className="space-y-8">
-      <BackLink href="/app/profil" label="Beállítások" />
-      <h1 className="page-title">Előfizetés</h1>
+      <PageHeader color="gy" title="Előfizetés" back={{ href: "/app/profil", label: "Beállítások" }} />
 
       {sp.siker === "1" &&
         (s.status === "ACTIVE" ? (

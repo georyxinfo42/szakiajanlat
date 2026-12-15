@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BackLink } from "@/components/back-link";
+import { PageHeader } from "@/components/panels";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -55,11 +55,9 @@ export default async function CatalogPage({
 
   return (
     <div className="space-y-5">
-      <div className="-mb-3"><BackLink href="/app" label="Kezdőlap" /></div>
-      <div>
-        <h1 className="page-title">Árlistám</h1>
-        <p className="mt-3 text-ink-500">Nettó árak. Írd át a sajátodra.</p>
-      </div>
+      <PageHeader color="gr" title="Árlista">
+        <p className="pm mt-2">Nettó árak. Írd át a sajátodra.</p>
+      </PageHeader>
 
       {trades.length > 1 && (
         <nav
