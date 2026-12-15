@@ -20,7 +20,7 @@ export default async function VehiclesPage({ searchParams }: PageProps<"/app/jar
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl">Járművek</h1>
+        <h1 className="page-title">Járművek</h1>
         <Link href="/app/jarmuvek/uj" className="btn-primary">
           Új jármű
         </Link>
@@ -30,17 +30,17 @@ export default async function VehiclesPage({ searchParams }: PageProps<"/app/jar
         <button className="btn-secondary shrink-0">Keres</button>
       </form>
       {vehicles.length === 0 ? (
-        <div className="space-y-1 border-t border-line py-6">
+        <div className="panel panel-pad space-y-1">
           <p className="text-lg font-semibold">{q ? "Nincs találat." : "Itt lesznek a járművek."}</p>
           {!q && <p className="text-ink-500">A műszaki lejárta előtt 30 nappal szólunk.</p>}
         </div>
       ) : (
-        <ul className="rows">
+        <ul className="hover-list">
           {vehicles.map((v) => (
             <li key={v.id}>
-              <Link href={`/app/jarmuvek/${v.id}`} className="block space-y-1 py-3 hover:bg-field">
+              <Link href={`/app/jarmuvek/${v.id}`} className="hover-row space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded border-2 border-ink-900 px-2 py-0.5 font-mono text-base font-bold tracking-wider">
+                  <span className="rounded-md border-2 border-ink-900 px-2 py-0.5 font-mono text-base font-bold tracking-wider">
                     {v.plate}
                   </span>
                   <InspectionBadge expiry={v.inspectionExpiry} />

@@ -53,10 +53,10 @@ export default async function CatalogPage({
   const grouped = [...byCat.entries()].sort((a, b) => rank(a[0]) - rank(b[0]));
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div>
-        <h1 className="text-3xl">Árlistám</h1>
-        <p className="mt-1 text-ink-500">Nettó árak. Írd át a sajátodra.</p>
+        <h1 className="page-title">Árlistám</h1>
+        <p className="mt-3 text-ink-500">Nettó árak. Írd át a sajátodra.</p>
       </div>
 
       {trades.length > 1 && (
@@ -94,7 +94,7 @@ export default async function CatalogPage({
       <NewCatalogItem trade={trade} />
 
       {items.length === 0 ? (
-        <div className="border-t border-line py-4 text-ink-700">
+        <div className="panel panel-pad text-ink-700">
           {q
             ? "Nincs találat."
             : `Még nincs tételed a(z) ${tradeLabel(trade)} szakmában.`}
@@ -108,10 +108,10 @@ export default async function CatalogPage({
           )}
         </div>
       ) : (
-        <div className="space-y-5">
+        <div className="space-y-8 pt-2">
           {grouped.map(([cat, list]) => (
             <section key={cat} aria-label={cat}>
-              <h2 className="mb-1 text-lg">
+              <h2 className="mb-2 section-title">
                 {cat}{" "}
                 <span className="text-sm font-normal text-ink-500">
                   ({list.length})
@@ -144,7 +144,7 @@ export default async function CatalogPage({
       )}
 
       {missingTrades.length > 0 && (
-        <details className="border-t border-line pt-1">
+        <details className="panel px-5 py-1 md:px-7">
           <summary className="flex min-h-12 cursor-pointer items-center text-base font-semibold">
             Más szakma árlistájának betöltése
           </summary>

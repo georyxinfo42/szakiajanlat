@@ -17,7 +17,7 @@ export default async function NewQuotePage({ searchParams }: PageProps<"/app/aja
       <div className="space-y-4">
         <BackLink href="/app/ajanlatok" label="Ajánlatok" />
         <div className="space-y-3">
-          <h1 className="text-2xl text-bad">Lejárt az előfizetésed</h1>
+          <h1 className="page-title text-bad">Lejárt az előfizetésed</h1>
           <p>A régi ajánlataidat továbbra is elküldheted. Újhoz előfizetés kell.</p>
           <Link href="/app/elofizetes" className="btn-primary w-full">
             Előfizetek
@@ -35,7 +35,7 @@ export default async function NewQuotePage({ searchParams }: PageProps<"/app/aja
   return (
     <div className="space-y-4">
       <BackLink href="/app/ajanlatok" label="Ajánlatok" />
-      <h1 className="text-3xl">Új árajánlat</h1>
+      <h1 className="page-title">Új árajánlat</h1>
       <QuoteBuilder
         initial={{
           id: null,

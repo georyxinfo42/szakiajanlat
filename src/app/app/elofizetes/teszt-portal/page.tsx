@@ -20,7 +20,7 @@ export default async function TestPortalPage() {
   return (
     <div className="space-y-6">
       <BackLink href="/app/elofizetes" label="Előfizetés" />
-      <h1 className="text-3xl">Teszt portál</h1>
+      <h1 className="page-title">Teszt portál</h1>
       <p className="text-ink-500">Élesben itt a Stripe oldala nyílik meg: kártyacsere, lemondás, Stripe-számlák.</p>
       {!live || !sub ? (
         <p>Nincs élő előfizetés.</p>

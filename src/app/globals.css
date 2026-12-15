@@ -181,7 +181,7 @@
 }
 /* a one-line notice: coloured text with a rule, no pastel box */
 @utility notice {
-  @apply border-l-[3px] border-ink-900 py-1 pl-3 text-base;
+  @apply rounded-xl bg-field px-4 py-3 text-base;
 }
 /* a filled block: grey, or black with white text (no border, no shadow) */
 @utility panel {
@@ -195,6 +195,27 @@
   @apply font-[800] tracking-[-0.035em];
   font-stretch: 112%;
   line-height: 0.98;
+}
+/* the heading of a screen */
+@utility page-title {
+  @apply display text-[34px] [overflow-wrap:anywhere] md:text-[46px];
+}
+/* the heading of a block on a screen */
+@utility section-title {
+  @apply text-[21px] leading-tight font-[750] tracking-[-0.015em] md:text-[24px];
+  font-stretch: 108%;
+}
+/* padding of a filled block */
+@utility panel-pad {
+  @apply p-5 md:p-7;
+}
+/* a list of clickable rows without rules (as on the dashboard): put hover-list on the list and
+   hover-row on each link; the row fills grey under the pointer */
+@utility hover-list {
+  @apply -mx-3;
+}
+@utility hover-row {
+  @apply block rounded-2xl px-3 py-3 transition-colors duration-150 md:hover:bg-field;
 }
 /* landing page hero run: hidden only when scripts run and motion is welcome, so the finished
    quote is there without JavaScript and with reduced motion */

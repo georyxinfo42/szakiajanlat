@@ -121,10 +121,10 @@ export function NewCatalogItem({ trade }: { trade: string }) {
     <form
       onSubmit={keepValues}
       action={action}
-      className="space-y-3 border-l-[3px] border-ink-900 pl-3"
+      className="space-y-3 rounded-2xl bg-field p-4"
       noValidate
     >
-      <h2 className="text-lg">Új tétel</h2>
+      <h2 className="section-title">Új tétel</h2>
       <FormMessage state={state} />
       <input type="hidden" name="trade" value={trade} />
       <ItemFields errors={state?.errors ?? {}} prefix="new" />
@@ -178,7 +178,7 @@ export function CatalogItemRow({ item }: { item: Item }) {
     );
   }
   return (
-    <div className="space-y-3 border-l-[3px] border-ink-900 py-3 pl-3">
+    <div className="my-2 space-y-3 rounded-2xl bg-field p-4">
       <form
         onSubmit={keepValues}
         action={action}
@@ -219,7 +219,7 @@ export function CatalogItemRow({ item }: { item: Item }) {
 export function AddDefaultItems({ trade }: { trade: string }) {
   const [state, action] = useActionState(addDefaultItems, undefined);
   return (
-    <form action={action} className="space-y-2 border-t border-line pt-4">
+    <form action={action} className="panel panel-pad space-y-3">
       <input type="hidden" name="trade" value={trade} />
       <p className="text-sm text-ink-500">Csak a hiányzókat adja hozzá, az áraidat nem írja át.</p>
       <SubmitButton className="btn-secondary" pendingText="Hozzáadás…">

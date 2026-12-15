@@ -44,8 +44,8 @@ export function CalculatorForm(props: {
 
   if (state?.ok)
     return (
-      <section className="mt-6 space-y-2 border-t-[3px] border-ink-900 pt-3" role="status">
-        <h1 className="text-2xl text-ok">Köszönjük, megkaptuk.</h1>
+      <section className="panel panel-pad mt-6 space-y-3" role="status">
+        <h1 className="page-title text-ok">Köszönjük, megkaptuk.</h1>
         <p className="text-lg">{state.sellerName || props.sellerName} hamarosan visszahívja.</p>
         {band && <p className="text-ink-700">A látott ársáv: {band.text}</p>}
         <p className="text-sm text-ink-500">{DISCLAIMER}</p>
@@ -57,18 +57,18 @@ export function CalculatorForm(props: {
   return (
     <>
       <section className="mt-5">
-        <h1 className="text-2xl">{props.heading}</h1>
+        <h1 className="page-title">{props.heading}</h1>
       </section>
 
-      <div className="mt-4 space-y-5">
+      <div className="mt-6 space-y-6">
         {visible.map((q) => (
           <QuestionCard key={q.id} q={q} value={answers[q.id]} onChange={(v) => set(q.id, v)} />
         ))}
       </div>
 
       {complete && (
-        <section className="mt-8 space-y-3 border-t border-line pt-4" aria-labelledby="contact-h">
-          <h2 id="contact-h" className="text-xl">
+        <section className="panel panel-pad mt-10 space-y-4" aria-labelledby="contact-h">
+          <h2 id="contact-h" className="section-title">
             Kér visszahívást?
           </h2>
           {props.intake === "OPEN" || props.intake === "PREVIEW" ? (
@@ -141,21 +141,21 @@ export function CalculatorForm(props: {
       )}
 
       <div
-        className="fixed inset-x-0 bottom-0 z-20 border-t-[3px] border-ink-900 bg-white pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+        className="fixed inset-x-0 bottom-0 z-20 rounded-t-[24px] bg-ink-900 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] text-white"
         aria-live="polite"
       >
         <div className="mx-auto max-w-xl px-4">
-          <p className="text-sm text-ink-500">{props.includes}, bruttó</p>
+          <p className="text-sm text-white/70">{props.includes}, bruttó</p>
           {band ? (
-            <p className="text-2xl leading-tight font-[750] tracking-tight" data-testid="band">
+            <p className="text-2xl leading-tight font-[750] tracking-tight tabular-nums md:text-[28px]" data-testid="band">
               {band.text}
             </p>
           ) : (
-            <p className="text-lg font-semibold text-ink-500">
+            <p className="text-lg font-semibold text-white/80">
               Válaszoljon a kérdésekre ({answeredCount}/{visible.length}).
             </p>
           )}
-          <p className="text-[13px] text-ink-500">{DISCLAIMER}</p>
+          <p className="mt-0.5 text-[13px] text-white/70">{DISCLAIMER}</p>
         </div>
       </div>
     </>

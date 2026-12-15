@@ -26,8 +26,8 @@ export function DecisionPanel({ token }: { token: string }) {
   };
 
   return (
-    <section className="space-y-4 border-t-[3px] border-ink-900 pt-3" aria-labelledby="decide-h">
-      <h2 id="decide-h" className="text-xl">
+    <section className="panel panel-pad space-y-4" aria-labelledby="decide-h">
+      <h2 id="decide-h" className="section-title">
         Mit szól az ajánlathoz?
       </h2>
       <div>

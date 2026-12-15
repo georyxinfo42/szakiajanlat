@@ -159,10 +159,10 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
             <img
               src={preview}
               alt="Logó előnézet"
-              className="h-16 w-16 rounded-lg border border-slate-200 object-contain"
+              className="h-16 w-16 rounded-xl border border-line object-contain"
             />
           ) : (
-            <div className="flex h-16 w-16 items-center justify-center rounded-lg border border-dashed border-slate-300 text-xs text-ink-500">
+            <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-dashed border-line-strong text-xs text-ink-500">
               nincs
             </div>
           )}
@@ -171,7 +171,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
             name="logo"
             type="file"
             accept={ACCEPTED_LOGO_TYPES.join(",")}
-            className="block w-full text-sm file:mr-3 file:min-h-11 file:rounded-lg file:border file:border-ink-900 file:bg-white file:px-4 file:font-semibold"
+            className="block w-full text-sm file:mr-3 file:min-h-11 file:rounded-xl file:border file:border-ink-900 file:bg-white file:px-4 file:font-semibold"
             onChange={async (ev) => {
               const input = ev.currentTarget;
               const f = input.files?.[0];

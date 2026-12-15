@@ -19,7 +19,7 @@ export default async function NotificationsPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl">Értesítések</h1>
+        <h1 className="page-title">Értesítések</h1>
         {unread > 0 && (
           <form action={markAllRead}>
             <SubmitButton className="btn-secondary" pendingText="…">
@@ -29,16 +29,16 @@ export default async function NotificationsPage() {
         )}
       </div>
       {items.length === 0 ? (
-        <div className="space-y-1 border-t border-line py-6">
+        <div className="panel panel-pad space-y-1">
           <p className="text-lg font-semibold">Itt látod, ha egy ügyfél megnyitja vagy elfogadja az ajánlatodat.</p>
         </div>
       ) : (
-        <ul className="rows">
+        <ul className="hover-list">
           {items.map((n) => (
             <li key={n.id}>
               <a
                 href={`/app/ertesitesek/${n.id}`}
-                className="block py-3 hover:bg-field"
+                className="hover-row"
               >
                 <span className="min-w-0">
                   <span className={`block text-base ${n.readAt ? "text-ink-500" : "font-semibold"}`}>{n.message}</span>

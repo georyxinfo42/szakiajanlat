@@ -42,11 +42,11 @@ export default async function CalculatorSettingsPage({ searchParams }: PageProps
   const calc = await db.calculator.findUnique({ where: { userId_trade: { userId: user.id, trade } } });
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-8">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="text-3xl">Árkalkulátor</h1>
-          <p className="mt-1 text-ink-500">Egy link, ahol az ügyfél a te áraidból kap ársávot.</p>
+          <h1 className="page-title">Árkalkulátor</h1>
+          <p className="mt-3 text-ink-500">Egy link, ahol az ügyfél a te áraidból kap ársávot.</p>
         </div>
         <Link href="/app/erdeklodok" className="btn-ghost shrink-0">
           Érdeklődők
@@ -80,8 +80,8 @@ export default async function CalculatorSettingsPage({ searchParams }: PageProps
       )}
 
       {!calc ? (
-        <section className="space-y-3 border-t border-line pt-4">
-          <h2 className="text-xl">{TEMPLATES[trade].heading}</h2>
+        <section className="panel panel-pad space-y-3">
+          <h2 className="section-title">{TEMPLATES[trade].heading}</h2>
           <p className="text-ink-500">Amíg jóvá nem hagyod az árakat, az ügyfél semmit nem lát.</p>
           <form action={setUpCalculator}>
             <input type="hidden" name="trade" value={trade} />
@@ -122,9 +122,9 @@ async function CalculatorDetails({
 
   return (
     <>
-      <section className="space-y-3 border-t-[3px] border-ink-900 pt-3" aria-labelledby="status-h">
+      <section className="panel panel-pad space-y-4" aria-labelledby="status-h">
         <p className="eyebrow">{tradeLabel(trade)} kalkulátor</p>
-        <h2 id="status-h" className={`text-2xl ${s.tone}`}>
+        <h2 id="status-h" className={`display mt-1 text-[32px] md:text-[40px] ${s.tone}`}>
           {s.label}
         </h2>
         {status !== "PLAN" && status !== "BROKEN" && (calc.enabled || calc.pricesConfirmedAt) && (
@@ -133,8 +133,8 @@ async function CalculatorDetails({
       </section>
 
       {health.missing.length > 0 && (
-        <section className="space-y-2 border-t border-line pt-4" aria-labelledby="missing-h">
-          <h2 id="missing-h" className="text-lg text-bad">
+        <section className="panel panel-pad space-y-3" aria-labelledby="missing-h">
+          <h2 id="missing-h" className="section-title text-bad">
             Hiányzó tételek
           </h2>
           <ul className="list-disc pl-5">
@@ -152,8 +152,8 @@ async function CalculatorDetails({
         </section>
       )}
 
-      <section className="space-y-3 border-t border-line pt-4" aria-labelledby="prices-h">
-        <h2 id="prices-h" className="text-xl">
+      <section className="space-y-3" aria-labelledby="prices-h">
+        <h2 id="prices-h" className="section-title">
           Áraid <span className="text-base font-normal tracking-normal text-ink-500">(nettó, az árlistádat is átírja)</span>
         </h2>
         {calc.pricesConfirmedAt && <p className="status-ok text-sm">Jóváhagyva.</p>}
@@ -165,8 +165,8 @@ async function CalculatorDetails({
         )}
       </section>
 
-      <section className="space-y-3 border-t border-line pt-4" aria-labelledby="share-h">
-        <h2 id="share-h" className="text-xl">
+      <section className="panel panel-pad space-y-3" aria-labelledby="share-h">
+        <h2 id="share-h" className="section-title">
           Link
         </h2>
         <p className="text-ink-500">Facebookra, Google-cégprofilba, SMS-be.</p>

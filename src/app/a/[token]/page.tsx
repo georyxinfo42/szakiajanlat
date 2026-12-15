@@ -37,7 +37,7 @@ export default async function CustomerQuotePage({
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 space-y-6 px-4 py-5">
       <OpenTracker token={token} />
-      <header className="flex items-center gap-3 border-b border-line pb-3">
+      <header className="flex items-center gap-3 pb-2">
         {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={logo} alt={`${sellerName} logója`} className="h-12 w-12 shrink-0 object-contain" />
@@ -62,10 +62,10 @@ export default async function CustomerQuotePage({
           <span>Árajánlat</span>
           <span>{q.number}</span>
         </p>
-        <h1 id="quote-h" className="mt-1 text-2xl [overflow-wrap:anywhere]">
+        <h1 id="quote-h" className="mt-2 page-title">
           {q.title || "Árajánlat"}
         </h1>
-        <p className="text-ink-500">
+        <p className="mt-2 text-ink-500">
           {q.customer ? `Részére: ${q.customer.name} · ` : ""}Kelt: {formatDate(q.createdAt)}
           {q.validUntil && ` · Érvényes: ${formatDate(q.validUntil)}`}
         </p>
@@ -74,7 +74,7 @@ export default async function CustomerQuotePage({
             <VehicleInfo vehicle={q.vehicle} odometerKm={q.odometerKm} />
           </div>
         )}
-        <div className="mt-4">
+        <div className="mt-6">
           <QuoteItemsList items={q.items} />
           <QuoteTotalsBox totals={totals} vatMode={q.vatMode} />
         </div>
@@ -82,15 +82,15 @@ export default async function CustomerQuotePage({
       </section>
 
       {decided ? (
-        <section role="status" className="space-y-1 border-t-[3px] border-ink-900 pt-3">
-          <p className={`text-xl font-bold ${q.status === "ACCEPTED" ? "text-ok" : "text-bad"}`}>
+        <section role="status" className="panel panel-pad space-y-1">
+          <p className={`section-title ${q.status === "ACCEPTED" ? "text-ok" : "text-bad"}`}>
             {q.status === "ACCEPTED" ? "Ön elfogadta az ajánlatot." : "Ön elutasította az ajánlatot."}
           </p>
           <p className="text-ink-500">{formatDateTime(q.decidedAt)}</p>
           {q.status === "ACCEPTED" && <p>{sellerName} hamarosan felveszi Önnel a kapcsolatot.</p>}
         </section>
       ) : expired ? (
-        <section role="status" className="space-y-1 border-t-[3px] border-ink-900 pt-3">
+        <section role="status" className="panel panel-pad space-y-1">
           <p className="text-lg font-semibold text-brand-700">Az ajánlat érvényessége lejárt ({formatDate(q.validUntil)}).</p>
           <p>Kérjen új ajánlatot{seller.phone ? ` a ${seller.phone} számon` : ""}.</p>
         </section>

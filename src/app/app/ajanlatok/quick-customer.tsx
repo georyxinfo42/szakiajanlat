@@ -35,7 +35,7 @@ export function QuickCustomerForm({
   };
 
   return (
-    <div className="mt-2 space-y-3 border-l-[3px] border-ink-900 py-1 pl-3" role="group" aria-label="Új ügyfél">
+    <div className="mt-2 space-y-3 rounded-2xl bg-field p-4" role="group" aria-label="Új ügyfél">
       <div>
         <label htmlFor="qc-name" className="label">
           Új ügyfél neve

@@ -11,7 +11,7 @@ export default async function NewPasswordPage({ searchParams }: PageProps<"/uj-j
   const valid = await resetTokenValid(token);
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl">Új jelszó</h1>
+      <h1 className="page-title">Új jelszó</h1>
       {valid ? (
         <NewPasswordForm token={token} />
       ) : (

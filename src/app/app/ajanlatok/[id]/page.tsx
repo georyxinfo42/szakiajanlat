@@ -48,7 +48,7 @@ export default async function QuotePage({
   const lastEvent = history.at(-1)!;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex items-center justify-between gap-3">
         <BackLink href="/app/ajanlatok" label="Ajánlatok" />
         <Link href={`/app/ajanlatok/${q.id}/szerkesztes`} className="btn-ghost">
@@ -62,15 +62,15 @@ export default async function QuotePage({
             <p className="eyebrow">
               {q.number} · <StatusBadge status={q.status} />
             </p>
-            <h1 id="quote-h" className="mt-1 text-2xl [overflow-wrap:anywhere]">
+            <h1 id="quote-h" className="mt-2 page-title">
               {q.title || "Árajánlat"}
             </h1>
             {q.customer ? (
-              <Link href={`/app/ugyfelek/${q.customer.id}`} className="text-ink-500 underline-offset-4 hover:underline">
+              <Link href={`/app/ugyfelek/${q.customer.id}`} className="mt-2 inline-block text-ink-500 underline-offset-4 hover:underline">
                 {[q.customer.name, q.customer.address].filter(Boolean).join(", ")}
               </Link>
             ) : (
-              <p className="text-ink-500">Nincs ügyfél megadva.</p>
+              <p className="mt-2 text-ink-500">Nincs ügyfél megadva.</p>
             )}
           </div>
           {pdfQuote.seller.logoUrl && (
@@ -83,7 +83,7 @@ export default async function QuotePage({
             <VehicleInfo vehicle={q.vehicle} odometerKm={q.odometerKm} />
           </div>
         )}
-        <div className="mt-4">
+        <div className="mt-6">
           <QuoteItemsList items={q.items} />
           <QuoteTotalsBox totals={totals} vatMode={q.vatMode} />
         </div>
@@ -95,8 +95,8 @@ export default async function QuotePage({
       </section>
 
       {q.customerComment && (
-        <div className={`notice ${q.status === "REJECTED" ? "border-bad" : "border-ok"}`}>
-          <p className="text-sm font-semibold">Az ügyfél megjegyzése:</p>
+        <div className="notice">
+          <p className={`text-sm font-semibold ${q.status === "REJECTED" ? "text-bad" : "text-ok"}`}>Az ügyfél megjegyzése:</p>
           <p className="whitespace-pre-line">{q.customerComment}</p>
         </div>
       )}
@@ -131,8 +131,8 @@ export default async function QuotePage({
         email={q.customer?.email ?? ""}
       />
 
-      <section className="space-y-2 border-t border-line pt-4">
-        <h2 className="text-xl">PDF</h2>
+      <section className="panel panel-pad space-y-3">
+        <h2 className="section-title">PDF</h2>
         <div className="grid grid-cols-2 gap-2">
           <PdfButton quote={pdfQuote} fileName={pdfFileName(q.number)} mode="open">
             PDF megnyitása
@@ -143,8 +143,8 @@ export default async function QuotePage({
         </div>
       </section>
 
-      <section className="space-y-3 border-t border-line pt-4" aria-labelledby="hist-h">
-        <h2 id="hist-h" className="text-xl">
+      <section className="space-y-3" aria-labelledby="hist-h">
+        <h2 id="hist-h" className="section-title">
           Előzmények
         </h2>
         <ol className="rows">
@@ -175,7 +175,7 @@ export default async function QuotePage({
         </form>
       </section>
 
-      <div className="flex flex-wrap justify-between gap-3 border-t border-line pt-4">
+      <div className="flex flex-wrap justify-between gap-3">
         <form action={duplicateQuoteAction}>
           <input type="hidden" name="id" value={q.id} />
           <SubmitButton className="btn-ghost" pendingText="Másolás…">

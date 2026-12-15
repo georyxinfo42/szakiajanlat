@@ -38,11 +38,11 @@ export function ReminderPanel({
     );
   }
   return (
-    <section className="space-y-2 border-t-[3px] border-brand-600 pt-3" aria-labelledby="rem-h">
-      <h2 id="rem-h" className="text-lg text-brand-700">
+    <section className="panel-pad space-y-2 rounded-[24px] bg-brand-600 text-ink-900" aria-labelledby="rem-h">
+      <h2 id="rem-h" className="section-title">
         {daysWaiting} napja nincs válasz. Emlékeztető:
       </h2>
-      <p className="text-[15px] text-ink-500">„{message}”</p>
+      <p className="text-[15px]">„{message}”</p>
       <div className="flex flex-wrap gap-x-4">
         {phone && (
           <a href={`sms:${phone.replace(/[^\d+]/g, "")}?body=${encodeURIComponent(message)}`} onClick={mark} className="btn-ghost">

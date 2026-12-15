@@ -28,7 +28,7 @@ export default async function PublicCalculatorPage({ params, searchParams }: Pag
     return (
       <main className="mx-auto w-full max-w-xl flex-1 space-y-4 px-4 py-10">
         <section className="space-y-3" role="status">
-          <h1 className="text-xl">{pc ? "Ez a kalkulátor most szünetel" : "Ez a kalkulátor nem található"}</h1>
+          <h1 className="page-title">{pc ? "Ez a kalkulátor most szünetel" : "Ez a kalkulátor nem található"}</h1>
           <p className="text-ink-700">
             {pc
               ? `Elnézést kérünk, ${name} árkalkulátora most nem érhető el.`
@@ -58,7 +58,7 @@ export default async function PublicCalculatorPage({ params, searchParams }: Pag
           Előnézet: az ügyfeleid ezt még nem látják.
         </p>
       )}
-      <header className="flex items-center gap-3 border-b border-line pb-2">
+      <header className="flex items-center gap-3 pb-2">
         {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={logo} alt={`${sellerName} logója`} className="h-10 w-10 shrink-0 object-contain" />

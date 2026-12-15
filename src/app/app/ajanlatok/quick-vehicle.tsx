@@ -37,7 +37,7 @@ export function QuickVehicleForm({
   };
 
   return (
-    <div className="col-span-2 space-y-3 border-l-[3px] border-ink-900 py-1 pl-3" role="group" aria-label="Új jármű">
+    <div className="col-span-2 space-y-3 rounded-2xl bg-field p-4" role="group" aria-label="Új jármű">
       <div>
         <label htmlFor="qv-plate" className="label">
           Rendszám

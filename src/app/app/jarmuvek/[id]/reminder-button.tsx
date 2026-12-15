@@ -10,7 +10,7 @@ export function ReminderButton({ vehicleId }: { vehicleId: string }) {
     <form action={action} className="space-y-2">
       <input type="hidden" name="id" value={vehicleId} />
       <FormMessage state={state} />
-      <SubmitButton className="btn-primary w-full" pendingText="Küldés…">
+      <SubmitButton className="btn-dark w-full" pendingText="Küldés…">
         Emlékeztető küldése az ügyfélnek
       </SubmitButton>
     </form>

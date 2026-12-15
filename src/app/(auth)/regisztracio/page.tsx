@@ -10,7 +10,7 @@ export default async function RegisterPage() {
   if (await getCurrentUser()) redirect("/app");
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl">Regisztráció</h1>
+      <h1 className="page-title">Regisztráció</h1>
       <RegisterForm />
       <p className="text-base text-ink-700">
         Van már fiókod?{" "}

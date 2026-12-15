@@ -35,9 +35,9 @@ export default async function SubscriptionPage({ searchParams }: PageProps<"/app
   const tone = s.status === "EXPIRED" ? "text-bad" : s.status === "TRIAL" ? "text-brand-700" : "text-ok";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <BackLink href="/app/profil" label="Profil" />
-      <h1 className="text-3xl">Előfizetés</h1>
+      <h1 className="page-title">Előfizetés</h1>
 
       {sp.siker === "1" &&
         (s.status === "ACTIVE" ? (
@@ -48,8 +48,8 @@ export default async function SubscriptionPage({ searchParams }: PageProps<"/app
           <p role="status">Ha a fizetés sikerült, perceken belül itt látod.</p>
         ))}
 
-      <section className="space-y-1 border-t-[3px] border-ink-900 pt-3">
-        <p className={`text-2xl font-bold ${tone}`}>{SUBSCRIPTION_LABELS[s.status]}</p>
+      <section className="panel panel-pad space-y-3">
+        <p className={`display text-[32px] md:text-[40px] ${tone}`}>{SUBSCRIPTION_LABELS[s.status]}</p>
         {s.status === "TRIAL" && (
           <p>
             Még {s.daysLeft} nap próba (lejárat: {formatDate(s.endsAt)}).
@@ -97,7 +97,7 @@ export default async function SubscriptionPage({ searchParams }: PageProps<"/app
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl">Csomagváltás</h2>
+            <h2 className="section-title">Csomagváltás</h2>
             {PLAN_IDS.filter((p) => p !== (isPlanId(sub.plan) ? sub.plan : userPlan)).map((p) => {
               const up = planRank(p) > planRank(userPlan);
               const keep = p === userPlan; // takes back a pending downgrade
@@ -120,7 +120,7 @@ export default async function SubscriptionPage({ searchParams }: PageProps<"/app
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl">Kártya és lemondás</h2>
+            <h2 className="section-title">Kártya és lemondás</h2>
             <form action={openPortal}>
               <SubmitButton className="btn-secondary w-full sm:w-auto" pendingText="Megnyitás…">
                 {provider?.isTest ? "Teszt portál megnyitása" : "Kártya, lemondás, Stripe-számlák"}
@@ -131,7 +131,7 @@ export default async function SubscriptionPage({ searchParams }: PageProps<"/app
       )}
 
       {s.status !== "BETA" && !live && provider && (
-        <section className="block-sep">
+        <section>
           <CheckoutForm
             isTest={provider.isTest}
             plans={PLAN_IDS.map((p) => ({
@@ -151,11 +151,11 @@ export default async function SubscriptionPage({ searchParams }: PageProps<"/app
           />
         </section>
       )}
-      {s.status !== "BETA" && !live && !provider && <p className="block-sep">Az online fizetés még nem érhető el.</p>}
+      {s.status !== "BETA" && !live && !provider && <p className="notice">Az online fizetés még nem érhető el.</p>}
 
       {docs.length > 0 && (
         <section className="space-y-2">
-          <h2 className="text-xl">Számlák</h2>
+          <h2 className="section-title">Számlák</h2>
           <div className="rows">
             {docs.map((d) => {
               const st = INVOICE_STATUS[d.status] ?? INVOICE_STATUS.PENDING;
@@ -175,8 +175,8 @@ export default async function SubscriptionPage({ searchParams }: PageProps<"/app
       )}
 
       {s.status !== "BETA" && live && provider?.isTest && process.env.NODE_ENV !== "production" && (
-        <section className="block-sep space-y-2">
-          <h2 className="text-xl">Teszt eszközök</h2>
+        <section className="panel panel-pad space-y-2">
+          <h2 className="section-title">Teszt eszközök</h2>
           <p className="text-sm text-ink-500">Csak a gépeden látszik. A Stripe eseményeit játssza el.</p>
           <div className="flex flex-wrap gap-x-5">
             {(

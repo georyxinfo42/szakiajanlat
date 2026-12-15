@@ -67,8 +67,8 @@ export function SendPanel({
   };
 
   return (
-    <section className="space-y-3 border-t border-line pt-4" aria-labelledby="send-h" id="kuldes">
-      <h2 id="send-h" className="text-xl">
+    <section className="panel panel-pad space-y-3" aria-labelledby="send-h" id="kuldes">
+      <h2 id="send-h" className="section-title">
         Küldés az ügyfélnek
       </h2>
       <div className="flex gap-2">

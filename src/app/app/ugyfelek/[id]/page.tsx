@@ -24,9 +24,9 @@ export default async function CustomerPage({ params }: PageProps<"/app/ugyfelek/
   if (!customer) notFound();
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-8">
       <BackLink href="/app/ugyfelek" label="Ügyfelek" />
-      <h1 className="text-2xl">{customer.name}</h1>
+      <h1 className="page-title">{customer.name}</h1>
       <div className="grid grid-cols-2 gap-2">
         {customer.phone ? (
           <a href={`tel:${customer.phone.replace(/[^\d+]/g, "")}`} className="btn-secondary">
@@ -41,14 +41,14 @@ export default async function CustomerPage({ params }: PageProps<"/app/ugyfelek/
       </div>
 
       <section className="space-y-2">
-        <h2 className="text-lg">Ajánlatok</h2>
+        <h2 className="section-title">Ajánlatok</h2>
         {customer.quotes.length === 0 ? (
           <p className="text-ink-500">Még nincs ajánlat.</p>
         ) : (
-          <ul className="rows">
+          <ul className="hover-list">
             {customer.quotes.map((q) => (
               <li key={q.id}>
-                <Link href={`/app/ajanlatok/${q.id}`} className="row hover:bg-field">
+                <Link href={`/app/ajanlatok/${q.id}`} className="hover-row flex min-h-14 items-center justify-between gap-3">
                   <span className="font-semibold">{q.number}</span>
                   <span className="text-ink-500">{q.title || formatDate(q.createdAt)}</span>
                 </Link>
@@ -60,11 +60,11 @@ export default async function CustomerPage({ params }: PageProps<"/app/ugyfelek/
 
       {customer.vehicles.length > 0 && (
         <section className="space-y-2">
-          <h2 className="text-lg">Járművek</h2>
-          <ul className="rows">
+          <h2 className="section-title">Járművek</h2>
+          <ul className="hover-list">
             {customer.vehicles.map((v) => (
               <li key={v.id}>
-                <Link href={`/app/jarmuvek/${v.id}`} className="row hover:bg-field">
+                <Link href={`/app/jarmuvek/${v.id}`} className="hover-row flex min-h-14 items-center justify-between gap-3">
                   <span className="font-semibold">{v.plate}</span>
                   <span className="text-ink-500">{[v.make, v.model].filter(Boolean).join(" ")}</span>
                 </Link>
@@ -75,7 +75,7 @@ export default async function CustomerPage({ params }: PageProps<"/app/ugyfelek/
       )}
 
       <section className="space-y-2">
-        <h2 className="text-lg">Adatok</h2>
+        <h2 className="section-title">Adatok</h2>
         <CustomerForm
           customer={{
             id: customer.id,

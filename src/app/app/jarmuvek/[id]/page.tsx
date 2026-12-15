@@ -33,7 +33,7 @@ export default async function VehiclePage({ params }: PageProps<"/app/jarmuvek/[
     <div className="space-y-5">
       <BackLink href="/app/jarmuvek" label="Járművek" />
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="rounded-md border-2 border-ink-900 bg-white px-3 py-1 font-mono text-2xl tracking-wider">
+        <h1 className="rounded-lg border-[3px] border-ink-900 bg-white px-3 py-1 font-mono text-[28px] font-bold tracking-wider md:text-[34px]">
           {v.plate}
         </h1>
         <InspectionBadge expiry={v.inspectionExpiry} />
@@ -52,8 +52,8 @@ export default async function VehiclePage({ params }: PageProps<"/app/jarmuvek/[
       </p>
 
       {(status === "due" || status === "expired") && v.customer && (
-        <div className="space-y-3 border-t-[3px] border-brand-600 pt-3">
-          <p className="status-late text-base">
+        <div className="panel-pad space-y-3 rounded-[24px] bg-brand-600">
+          <p className="text-base font-semibold">
             A műszaki vizsga {formatDate(v.inspectionExpiry)} napon {status === "expired" ? "lejárt" : "lejár"}.
           </p>
           <ReminderButton vehicleId={v.id} />
@@ -66,11 +66,11 @@ export default async function VehiclePage({ params }: PageProps<"/app/jarmuvek/[
 
       {v.quotes.length > 0 && (
         <section className="space-y-2">
-          <h2 className="text-lg">Korábbi ajánlatok</h2>
-          <ul className="rows">
+          <h2 className="section-title">Korábbi ajánlatok</h2>
+          <ul className="hover-list">
             {v.quotes.map((q) => (
               <li key={q.id}>
-                <Link href={`/app/ajanlatok/${q.id}`} className="row hover:bg-field">
+                <Link href={`/app/ajanlatok/${q.id}`} className="hover-row flex min-h-14 items-center justify-between gap-3">
                   <span className="font-semibold">{q.number}</span>
                   <span className="text-ink-500">{q.title || formatDate(q.createdAt)}</span>
                 </Link>
@@ -81,7 +81,7 @@ export default async function VehiclePage({ params }: PageProps<"/app/jarmuvek/[
       )}
 
       <section className="space-y-2">
-        <h2 className="text-lg">Adatok</h2>
+        <h2 className="section-title">Adatok</h2>
         <VehicleForm
           customers={customers}
           vehicle={{

@@ -20,26 +20,26 @@ export default async function LeadsPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-3xl">Érdeklődők</h1>
+        <h1 className="page-title">Érdeklődők</h1>
         <Link href="/app/kalkulator" className="btn-ghost">
           Kalkulátor
         </Link>
       </div>
       {leads.length > 0 && <p className="text-ink-500">12 hónap után a személyes adataik törlődnek.</p>}
       {leads.length === 0 ? (
-        <div className="space-y-3 border-t border-line py-6">
+        <div className="panel panel-pad space-y-4">
           <p className="text-lg font-semibold">Itt lesznek, akik a kalkulátorodban visszahívást kérnek.</p>
           <Link href="/app/kalkulator" className="btn-primary">
             Kalkulátor beállítása
           </Link>
         </div>
       ) : (
-        <ul className="rows">
+        <ul className="hover-list">
           {leads.map((l) => (
             <li key={l.id}>
               <Link
                 href={`/app/erdeklodok/${l.id}`}
-                className="flex items-center justify-between gap-3 py-3 hover:bg-field"
+                className="hover-row flex min-h-14 items-center justify-between gap-3"
               >
                 <span className="min-w-0">
                   <span className="block truncate text-base font-semibold">{l.name}</span>

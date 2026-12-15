@@ -146,8 +146,8 @@ export function DictationPanel({ onAccept }: { onAccept: (items: SuggestedItem[]
   const selectedCount = suggestions?.filter((s) => s.selected).length ?? 0;
 
   return (
-    <section className="space-y-3" aria-labelledby="dict-h">
-      <h2 id="dict-h" className="text-xl">
+    <section className="panel panel-pad space-y-3" aria-labelledby="dict-h">
+      <h2 id="dict-h" className="section-title">
         Mondd el, mi a munka
       </h2>
 

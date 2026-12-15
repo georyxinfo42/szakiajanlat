@@ -43,18 +43,20 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
         <p className="eyebrow">
           {tradeLabel(lead.trade)} · {formatDateTime(lead.createdAt)}
         </p>
-        <h1 className="text-3xl [overflow-wrap:anywhere]">{lead.name}</h1>
+        <h1 className="page-title">{lead.name}</h1>
         <p className="text-ink-500">{[lead.city, lead.email].filter(Boolean).join(" · ")}</p>
-        <p className="pt-2 text-ink-500">Ezt az ársávot látta:</p>
-        <p className="text-2xl font-bold">{bandDisplay(lead.bandMin, lead.bandMax).text}</p>
+        <div className="panel-dark panel-pad mt-5 rounded-[20px]">
+          <p className="text-[15px] text-white/70">Ezt az ársávot látta:</p>
+          <p className="mt-1 text-[26px] leading-tight font-[750] tabular-nums md:text-[32px]">{bandDisplay(lead.bandMin, lead.bandMax).text}</p>
+        </div>
         {tel && (
-          <a href={`tel:${tel}`} className="btn-primary mt-3 w-full">
+          <a href={`tel:${tel}`} className="btn-primary mt-4 w-full">
             Hívás: {lead.phone}
           </a>
         )}
       </section>
 
-      <section className="space-y-4 border-t border-line pt-4">
+      <section className="space-y-4">
         {lead.quoteId ? (
           <Link href={`/app/ajanlatok/${lead.quoteId}`} className="btn-secondary w-full">
             Az ajánlat megnyitása
@@ -71,7 +73,7 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
         )}
         <div>
           <p className="label">Állapot</p>
-          <div className="grid grid-cols-4 overflow-clip rounded-lg border border-line-strong">
+          <div className="grid grid-cols-4 overflow-clip rounded-xl border border-line-strong">
             {LEAD_STATUSES.map((s) => (
               <form key={s} action={setLeadStatus} className="[&+&]:border-l [&+&]:border-line-strong">
                 <input type="hidden" name="id" value={lead.id} />
@@ -79,7 +81,7 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
                 <button
                   type="submit"
                   aria-pressed={lead.status === s}
-                  className={`min-h-12 w-full px-1 text-[15px] leading-tight ${lead.status === s ? "bg-ink-900 font-semibold text-white" : "hover:bg-field"}`}
+                  className={`min-h-12 w-full px-1 text-[15px] leading-tight transition-colors duration-150 ${lead.status === s ? "bg-ink-900 font-semibold text-white" : "hover:bg-field"}`}
                 >
                   {LEAD_STATUS_LABELS[s as LeadStatus]}
                 </button>
@@ -90,8 +92,8 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
       </section>
 
       {(labels.length > 0 || extraFields.length > 0 || lead.message) && (
-        <section className="space-y-2 border-t border-line pt-4">
-          <h2 className="text-xl">Az ügyfél válaszai</h2>
+        <section className="panel panel-pad space-y-3">
+          <h2 className="section-title">Az ügyfél válaszai</h2>
           <dl className="space-y-2">
             {labels.map((l) => (
               <div key={l.question}>
@@ -118,8 +120,8 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
       )}
 
       {draft.length > 0 && (
-        <section className="space-y-2 border-t border-line pt-4">
-          <h2 className="text-xl">Becsült tételek</h2>
+        <section className="space-y-2">
+          <h2 className="section-title">Becsült tételek</h2>
           <p className="text-sm text-ink-500">Az ajánlatba ezek kerülnek, a mostani áraiddal.</p>
           <ul className="rows">
             {draft.map((d) => (

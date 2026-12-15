@@ -12,7 +12,7 @@ export default function ForgotPasswordPage() {
   if (!emailAvailable()) redirect("/belepes");
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl">Elfelejtett jelszó</h1>
+      <h1 className="page-title">Elfelejtett jelszó</h1>
       <ResetRequestForm turnstileSiteKey={turnstileSiteKey()} />
       <p>
         <Link href="/belepes" className="font-semibold underline underline-offset-4">

@@ -18,7 +18,7 @@ export default async function NewVehiclePage({ searchParams }: PageProps<"/app/j
   return (
     <div className="space-y-4">
       <BackLink href="/app/jarmuvek" label="Járművek" />
-      <h1 className="text-2xl">Új jármű</h1>
+      <h1 className="page-title">Új jármű</h1>
       <VehicleForm customers={customers} defaultCustomerId={ugyfel} />
     </div>
   );

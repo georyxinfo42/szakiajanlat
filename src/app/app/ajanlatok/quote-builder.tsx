@@ -180,10 +180,10 @@ export function QuoteBuilder({
   const lineErr = (i: number, f: string) => errors[`items.${i}.${f}`];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-8">
       <DictationPanel onAccept={addSuggestions} />
 
-      <section className="space-y-4 border-t border-line pt-4">
+      <section className="space-y-4">
         <div>
           <label htmlFor="title" className="label">
             Munka megnevezése
@@ -288,13 +288,13 @@ export function QuoteBuilder({
 
       <section className="space-y-3" aria-labelledby="items-h">
         <div className="flex items-center justify-between">
-          <h2 id="items-h" className="text-xl">
+          <h2 id="items-h" className="section-title">
             Tételek ({state.lines.length})
           </h2>
         </div>
         {errors.items && <p className="field-error">{errors.items}</p>}
         {state.lines.length === 0 && (
-          <p className="border-t border-line py-4 text-ink-500">Diktáld be, vagy válassz az árlistából.</p>
+          <p className="rounded-xl bg-field px-4 py-4 text-ink-500">Diktáld be, vagy válassz az árlistából.</p>
         )}
         {state.lines.map((l, i) => {
           const t = lineTotals({ quantity: num(l.quantity), materialUnitPrice: num(l.material), laborUnitPrice: num(l.labor) });
@@ -403,7 +403,7 @@ export function QuoteBuilder({
         </div>
       </section>
 
-      <section className="space-y-4 border-t border-line pt-4">
+      <section className="space-y-4 border-t border-line pt-6">
         <div className="grid grid-cols-2 gap-2">
           <div>
             <label htmlFor="discount" className="label">
@@ -535,14 +535,14 @@ function CatalogPicker({
         {trades.map((t) => (
           <div key={t} className="mb-4">
             {trades.length > 1 && <h3 className="mb-1 text-base">{tradeLabel(t)}</h3>}
-            <ul className="rows">
+            <ul>
               {filtered
                 .filter((c) => c.trade === t)
                 .map((c) => (
                   <li key={c.id}>
                     <button
                       type="button"
-                      className="flex min-h-14 w-full items-center justify-between gap-3 py-3 text-left hover:bg-field"
+                      className="-mx-3 flex min-h-14 w-[calc(100%+1.5rem)] items-center justify-between gap-3 rounded-2xl px-3 py-3 text-left transition-colors duration-150 hover:bg-field"
                       onClick={() => onPick(c)}
                     >
                       <span className="text-base font-semibold">{c.name}</span>

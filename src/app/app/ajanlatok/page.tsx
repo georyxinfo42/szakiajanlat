@@ -35,10 +35,10 @@ export default async function QuotesPage({ searchParams }: PageProps<"/app/ajanl
   const filterHref = (s: string) => `/app/ajanlatok${s ? `?allapot=${s}` : ""}`;
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-3xl">Ajánlatok</h1>
-        <Link href="/app/ajanlatok/uj" className="btn-primary">
+    <div className="space-y-5">
+      <div className="flex items-end justify-between gap-3">
+        <h1 className="page-title">Ajánlatok</h1>
+        <Link href="/app/ajanlatok/uj" className="btn-primary lg:hidden">
           Új ajánlat
         </Link>
       </div>
@@ -63,16 +63,16 @@ export default async function QuotesPage({ searchParams }: PageProps<"/app/ajanl
       </form>
 
       {quotes.length === 0 ? (
-        <p className="border-t border-line py-6 text-lg">{q || status ? "Nincs találat." : "Itt lesznek az ajánlataid."}</p>
+        <p className="panel panel-pad text-lg">{q || status ? "Nincs találat." : "Itt lesznek az ajánlataid."}</p>
       ) : (
-        <ul className="rows">
+        <ul className="hover-list">
           {quotes.map((qq) => {
             const late = waitingNote(qq).late;
             return (
               <li key={qq.id}>
-                <Link href={`/app/ajanlatok/${qq.id}`} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 py-3">
-                  <b className="truncate font-semibold">{qq.customer?.name ?? (qq.title || "Névtelen munka")}</b>
-                  <b className="font-semibold whitespace-nowrap">{formatHuf(totalsOf(qq).gross)}</b>
+                <Link href={`/app/ajanlatok/${qq.id}`} className="hover-row grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5">
+                  <b className="truncate text-[17px] font-semibold">{qq.customer?.name ?? (qq.title || "Névtelen munka")}</b>
+                  <b className="text-[17px] font-bold whitespace-nowrap tabular-nums">{formatHuf(totalsOf(qq).gross)}</b>
                   <span className="truncate text-[15px] text-ink-500">
                     {qq.number} · {qq.customer ? qq.title || "Névtelen munka" : formatDate(qq.createdAt)}
                   </span>

@@ -11,7 +11,7 @@ export default async function ProfilePage() {
   const user = await requireUser();
   return (
     <div className="space-y-5">
-      <h1 className="text-3xl">Profilom</h1>
+      <h1 className="page-title">Profilom</h1>
       <ProfileForm
         user={{
           name: user.name,
@@ -26,14 +26,14 @@ export default async function ProfilePage() {
           email: user.email,
         }}
       />
-      <ul className="rows">
+      <ul className="hover-list">
         {[
           ["/app/elofizetes", "Előfizetés"],
           ["/app/kalkulator", "Árkalkulátor"],
           ["/app/jarmuvek", "Járművek"],
         ].map(([href, label]) => (
           <li key={href}>
-            <Link href={href} className="row font-semibold hover:bg-field">
+            <Link href={href} className="hover-row flex min-h-14 items-center justify-between gap-3 font-semibold">
               {label}
             </Link>
           </li>

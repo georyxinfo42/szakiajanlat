@@ -16,7 +16,7 @@ export default async function LoginPage({
   const sp = await searchParams;
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl">Belépés</h1>
+      <h1 className="page-title">Belépés</h1>
       <LoginForm />
       {emailAvailable() && (
         <p>
@@ -33,11 +33,11 @@ export default async function LoginPage({
       </p>
 
       <section
-        className={`space-y-3 border-t pt-5 ${sp.demo ? "border-t-[3px] border-ink-900" : "border-line"}`}
+        className={`panel panel-pad mt-4 space-y-4 ${sp.demo ? "ring-[3px] ring-ink-900" : ""}`}
         aria-labelledby="demo-h"
         id="demo"
       >
-        <h2 id="demo-h" className="text-xl">
+        <h2 id="demo-h" className="section-title">
           Demó, kitalált adatokkal
         </h2>
         {sp.demo === "nincs" && (
