@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 /*
- * Look: the app is the quote sheet itself. White page, ruled rows, amounts aligned right, a heavy
- * rule above the total; the biggest text on a screen is the price. One orange button per screen
- * (black text on it), everything else outlined or underlined. No cards, pastel boxes or shadows
- * (only the quote sheet on the landing page has one). See DIZAJN.md.
+ * Look: white, warm grey #f4f4f2, ink #161616 and signal orange #ff6a13 (always black text on it).
+ * Surfaces are told apart by their fill, not by borders or shadows: big blocks have 20-28 px
+ * corners, buttons and fields 12 px. Bold size contrast: very large prices and headings, calm
+ * small text. Presses and choices answer within 150-200 ms. The quote sheet itself keeps its
+ * ruled rows and the heavy rule above the total.
  */
 @theme {
   /* orange: fill only, always with black text. As text colour only brand-700. */
@@ -16,12 +17,12 @@
   --color-ink-500: #666666;
   --color-line: #dcdcdc;
   --color-line-strong: #bdbdb8;
-  --color-field: #f3f3f1;
+  --color-field: #f4f4f2;
   --color-ok: #0b6b3a;
   --color-bad: #b3261e;
   /* neutral greys of the old look, mapped onto the new palette */
-  --color-slate-50: #f3f3f1;
-  --color-slate-100: #f3f3f1;
+  --color-slate-50: #f4f4f2;
+  --color-slate-100: #f4f4f2;
   --color-slate-200: #dcdcdc;
   --color-slate-300: #bdbdb8;
   --color-slate-400: #8a8a85;
@@ -52,6 +53,16 @@
     text-wrap: balance;
   }
 
+  ::selection {
+    background: var(--color-brand-600);
+    color: var(--color-ink-900);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-brand-700);
+  }
+
   :focus-visible {
     outline: 3px solid var(--color-ink-900);
     outline-offset: 3px;
@@ -68,7 +79,7 @@
 }
 
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-base font-bold text-ink-900 no-underline transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-base font-bold text-ink-900 no-underline transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100;
 }
 /* the one main action of a screen: orange with black text */
 @utility btn-primary {
@@ -89,7 +100,7 @@
   @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-1.5 text-base font-semibold text-ink-900 underline underline-offset-4 hover:text-black;
 }
 @utility input {
-  @apply block min-h-12 w-full rounded-lg border border-line-strong bg-white px-4 text-base text-ink-900 placeholder:text-ink-500 focus:border-ink-900 focus:outline-2 focus:outline-offset-0 focus:outline-ink-900;
+  @apply block min-h-12 w-full rounded-xl border border-line-strong bg-white px-4 text-base text-ink-900 placeholder:text-ink-500 focus:border-ink-900 focus:outline-2 focus:outline-offset-0 focus:outline-ink-900;
 }
 @utility label {
   @apply mb-1 block text-sm font-semibold text-ink-900;
@@ -131,9 +142,9 @@
 }
 /* segmented choice: one bar divided by lines, the chosen one black */
 @utility seg {
-  @apply grid auto-cols-fr grid-flow-col overflow-clip rounded-lg border border-line-strong;
+  @apply grid auto-cols-fr grid-flow-col overflow-clip rounded-xl border border-line-strong;
   & > label {
-    @apply relative grid min-h-12 cursor-pointer place-items-center px-1.5 py-1 text-center text-[15px] leading-tight;
+    @apply relative grid min-h-12 cursor-pointer place-items-center px-1.5 py-1 text-center text-[15px] leading-tight transition-colors duration-150 ease-out;
   }
   & > label + label {
     @apply border-l border-line-strong;
@@ -171,4 +182,37 @@
 /* a one-line notice: coloured text with a rule, no pastel box */
 @utility notice {
   @apply border-l-[3px] border-ink-900 py-1 pl-3 text-base;
+}
+/* a filled block: grey, or black with white text (no border, no shadow) */
+@utility panel {
+  @apply rounded-[24px] bg-field;
+}
+@utility panel-dark {
+  @apply rounded-[24px] bg-ink-900 text-white;
+}
+/* the display type: tight, wide, heavy */
+@utility display {
+  @apply font-[800] tracking-[-0.035em];
+  font-stretch: 112%;
+  line-height: 0.98;
+}
+/* landing page hero run: hidden only when scripts run and motion is welcome, so the finished
+   quote is there without JavaScript and with reduced motion */
+@layer components {
+  .lp-in,
+  .lp-out {
+    transition:
+      opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 220ms ease-out;
+  }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .lp-out {
+      opacity: 0;
+      filter: blur(3px);
+    }
+    p.lp-out {
+      transform: translateY(10px);
+    }
+  }
 }

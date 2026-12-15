@@ -4,11 +4,13 @@ import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { checkInspectionReminders } from "@/lib/notifications";
 import { anonymizeOldLeads } from "@/lib/leads";
-import { waitingNote } from "@/lib/status";
+import { needsReminder, waitingNote } from "@/lib/status";
 import { computeStats, periodStart, type StatsPeriod } from "@/lib/stats";
 import { totalsOf } from "@/lib/quotes";
 import { formatHuf } from "@/lib/format";
-import { BottomAction } from "@/components/bottom-action";
+import { quoteReminderMessage } from "@/lib/messages";
+import { customerLink, getBaseUrl } from "@/lib/url";
+import { ReminderButton } from "./reminder-button";
 
 const PERIODS: { id: StatsPeriod; label: string }[] = [
   { id: "honap", label: "Ez a hónap" },
@@ -41,11 +43,12 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
       openedAt: true,
       reminderSentAt: true,
       createdAt: true,
+      publicToken: true,
       discountPercent: true,
       vatMode: true,
       vatRate: true,
       items: { select: { quantity: true, materialUnitPrice: true, laborUnitPrice: true } },
-      customer: { select: { name: true } },
+      customer: { select: { name: true, phone: true, email: true } },
     },
     orderBy: { createdAt: "desc" },
   });
@@ -56,11 +59,86 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
     .filter((q) => q.status === "SENT" || q.status === "OPENED")
     .sort((a, b) => (a.sentAt ?? a.createdAt).getTime() - (b.sentAt ?? b.createdAt).getTime());
   const waitingSum = waiting.reduce((s, q) => s + q.gross, 0);
+  // one split bar: sent, opened, and waiting long enough for a reminder
+  const parts = [
+    { label: "Elküldve", cls: "bg-white", sum: 0 },
+    { label: "Megnyitva", cls: "bg-[#8a8a85]", sum: 0 },
+    { label: "Régóta vár", cls: "bg-brand-600", sum: 0 },
+  ];
+  for (const q of waiting) parts[needsReminder(q) ? 2 : q.status === "OPENED" ? 1 : 0].sum += q.gross;
+  const base = await getBaseUrl();
+  const seller = user.companyName || user.name;
   const vehicleCount = await db.vehicle.count({ where: { userId: user.id } });
   const showVehicles = user.trade === "autoszerelo" || vehicleCount > 0;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
+      {all.length === 0 ? (
+        <section className="panel-dark rounded-[20px] p-6 md:p-8">
+          <h1 className="display text-[32px] md:text-[44px]">Itt lesznek az ajánlataid.</h1>
+        </section>
+      ) : (
+        <section aria-labelledby="wait-h" className="space-y-3">
+          <div className="panel-dark rounded-[20px] p-6 md:p-9">
+            <h1 id="wait-h" className="text-[17px] font-semibold tracking-normal text-white/70 [font-stretch:100%]">
+              Válaszra vár
+            </h1>
+            <p className="display mt-2 text-[46px] whitespace-nowrap tabular-nums sm:text-[64px] md:text-[80px]">{formatHuf(waitingSum)}</p>
+            {waitingSum > 0 && (
+              <>
+                <div className="mt-6 flex h-3 gap-1 overflow-hidden rounded-full md:mt-8" aria-hidden="true">
+                  {parts.map(
+                    (p) => p.sum > 0 && <span key={p.label} className={`${p.cls} rounded-full`} style={{ flexGrow: p.sum, flexBasis: 0, minWidth: 8 }} />,
+                  )}
+                </div>
+                <dl className="mt-4 flex flex-wrap gap-x-7 gap-y-2 text-[15px]">
+                  {parts.map((p) => (
+                    <div key={p.label} className="flex items-center gap-2">
+                      <span className={`h-2.5 w-2.5 rounded-full ${p.cls}`} aria-hidden="true" />
+                      <dt className="text-white/70">{p.label}</dt>
+                      <dd className="font-semibold whitespace-nowrap">{formatHuf(p.sum)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
+            )}
+          </div>
+          {waiting.length > 0 && (
+            <ul className="-mx-3">
+              {waiting.map((q) => {
+                const note = waitingNote(q);
+                return (
+                  <li key={q.id} className="flex flex-wrap items-center gap-x-3 rounded-2xl px-3 py-1 has-[button]:pb-3 sm:has-[button]:pb-1 transition-colors duration-150 md:hover:bg-field">
+                    <Link href={`/app/ajanlatok/${q.id}`} className="grid min-w-0 flex-1 basis-full grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-3 sm:basis-0">
+                      <b className="truncate text-[17px] font-semibold">{q.customer?.name ?? (q.title || q.number)}</b>
+                      <b className="text-[17px] font-bold whitespace-nowrap">{formatHuf(q.gross)}</b>
+                      <span className={`col-span-2 text-[15px] sm:col-span-1 ${note.late ? "status-late" : "text-ink-500"}`}>
+                        {q.customer?.name && q.title ? `${q.title}, ` : ""}
+                        {note.text}
+                      </span>
+                    </Link>
+                    {note.late && (
+                      <ReminderButton
+                        quoteId={q.id}
+                        message={quoteReminderMessage({
+                          customerName: q.customer?.name,
+                          number: q.number,
+                          link: customerLink(base, q.publicToken),
+                          seller,
+                        })}
+                        subject={`Emlékeztető: árajánlat ${q.number}`}
+                        phone={q.customer?.phone ?? ""}
+                        email={q.customer?.email ?? ""}
+                      />
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      )}
+
       {(newLeads > 0 || unread.length > 0) && (
         <ul className="rows" aria-label="Új">
           {newLeads > 0 && (
@@ -79,35 +157,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
             </li>
           ))}
         </ul>
-      )}
-
-      {all.length === 0 ? (
-        <section className="space-y-2">
-          <h1 className="text-2xl">Itt lesznek az ajánlataid.</h1>
-        </section>
-      ) : (
-        <section aria-labelledby="wait-h">
-          <h1 id="wait-h" className="text-[15px] font-normal tracking-normal text-ink-500 [font-stretch:100%]">
-            Válaszra vár
-          </h1>
-          <p className="big mt-1 text-[38px]">{formatHuf(waitingSum)}</p>
-          {waiting.length > 0 && (
-            <ul className="rows mt-5">
-              {waiting.map((q) => {
-                const note = waitingNote(q);
-                return (
-                  <li key={q.id}>
-                    <Link href={`/app/ajanlatok/${q.id}`} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 py-3">
-                      <b className="truncate font-semibold">{q.customer?.name ?? (q.title || q.number)}</b>
-                      <b className="font-semibold whitespace-nowrap">{formatHuf(q.gross)}</b>
-                      <span className={`text-[15px] ${note.late ? "status-late" : "text-ink-500"}`}>{note.text}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
       )}
 
       {all.length > 0 && (
@@ -163,11 +212,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
         )}
       </ul>
 
-      <BottomAction>
-        <Link href="/app/ajanlatok/uj" className="btn-primary">
-          Új ajánlat
-        </Link>
-      </BottomAction>
     </div>
   );
 }

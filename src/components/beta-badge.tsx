@@ -1,9 +1,7 @@
 import { betaActive } from "@/lib/beta";
 
-/** Small "béta" word next to the logo while the public beta runs. */
+/** Small, faint "béta" next to the logo while the public beta runs. */
 export function BetaBadge({ className = "" }: { className?: string }) {
   if (!betaActive()) return null;
-  return (
-    <small className={`ml-1.5 shrink-0 align-baseline text-sm font-medium tracking-normal ${className}`}>béta</small>
-  );
+  return <small className={`-ml-0.5 self-start pt-1 text-xs font-medium tracking-normal text-ink-500 ${className}`}>béta</small>;
 }
