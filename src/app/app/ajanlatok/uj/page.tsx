@@ -9,16 +9,20 @@ import { subscriptionState } from "@/lib/subscription";
 
 export const metadata: Metadata = { title: "Új ajánlat" };
 
-export default async function NewQuotePage({ searchParams }: PageProps<"/app/ajanlatok/uj">) {
+export default async function NewQuotePage({
+  searchParams,
+}: PageProps<"/app/ajanlatok/uj">) {
   const user = await requireUser();
   const sp = await searchParams;
   if (!subscriptionState(user).canCreateQuotes) {
     return (
       <div className="space-y-4">
-        <BackLink href="/app/ajanlatok" label="Ajánlatok" />
+        <BackLink href="/app" label="Kezdőlap" />
         <div className="space-y-3">
           <h1 className="page-title text-bad">Lejárt az előfizetésed</h1>
-          <p>A régi ajánlataidat továbbra is elküldheted. Újhoz előfizetés kell.</p>
+          <p>
+            A régi ajánlataidat továbbra is elküldheted. Újhoz előfizetés kell.
+          </p>
           <Link href="/app/elofizetes" className="btn-primary w-full">
             Előfizetek
           </Link>
@@ -27,33 +31,39 @@ export default async function NewQuotePage({ searchParams }: PageProps<"/app/aja
     );
   }
   const opts = await loadBuilderOptions(user.id, user.trade);
-  const ugyfel = typeof sp.ugyfel === "string" && opts.customers.some((c) => c.id === sp.ugyfel) ? sp.ugyfel : "";
-  const jarmu = typeof sp.jarmu === "string" ? opts.vehicles.find((v) => v.id === sp.jarmu) : undefined;
+  const ugyfel =
+    typeof sp.ugyfel === "string" &&
+    opts.customers.some((c) => c.id === sp.ugyfel)
+      ? sp.ugyfel
+      : "";
+  const jarmu =
+    typeof sp.jarmu === "string"
+      ? opts.vehicles.find((v) => v.id === sp.jarmu)
+      : undefined;
   const validUntil = new Date();
   validUntil.setDate(validUntil.getDate() + 30);
 
   return (
-    <div className="space-y-4">
-      <BackLink href="/app/ajanlatok" label="Ajánlatok" />
-      <h1 className="page-title">Új árajánlat</h1>
-      <QuoteBuilder
-        initial={{
-          id: null,
-          title: "",
-          customerId: ugyfel || jarmu?.customerId || "",
-          vehicleId: jarmu?.id ?? "",
-          odometerKm: jarmu?.odometerKm != null ? String(jarmu.odometerKm) : "",
-          discountPercent: "0",
-          validUntil: toDateInput(validUntil),
-          notes: "",
-          lines: [],
-        }}
-        catalog={opts.catalog}
-        customers={opts.customers}
-        vehicles={opts.vehicles}
-        vat={{ mode: user.vatMode, rate: user.vatRate }}
-        showVehicle={opts.showVehicle}
-      />
-    </div>
+    <QuoteBuilder
+      initial={{
+        id: null,
+        title: "",
+        customerId: ugyfel || jarmu?.customerId || "",
+        vehicleId: jarmu?.id ?? "",
+        odometerKm: jarmu?.odometerKm != null ? String(jarmu.odometerKm) : "",
+        discountPercent: "0",
+        validUntil: toDateInput(validUntil),
+        notes: "",
+        lines: [],
+      }}
+      catalog={opts.catalog}
+      customers={opts.customers}
+      vehicles={opts.vehicles}
+      vat={{ mode: user.vatMode, rate: user.vatRate }}
+      showVehicle={opts.showVehicle}
+      backHref="/app"
+      backLabel="Kezdőlap"
+      eyebrow="Új árajánlat"
+    />
   );
 }

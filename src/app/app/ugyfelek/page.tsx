@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BackLink } from "@/components/back-link";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -20,6 +21,7 @@ export default async function CustomersPage({ searchParams }: PageProps<"/app/ug
 
   return (
     <div className="space-y-4">
+      <div className="-mb-3"><BackLink href="/app" label="Kezdőlap" /></div>
       <div className="flex items-center justify-between gap-3">
         <h1 className="page-title">Ügyfelek</h1>
         <Link href="/app/ugyfelek/uj" className="btn-primary">

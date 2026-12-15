@@ -7,6 +7,14 @@ import { formatDate, formatHuf } from "@/lib/format";
 import { QUOTE_STATUSES, statusLabel } from "@/lib/quote-number";
 import { StatusBadge } from "@/components/status-badge";
 import { waitingNote } from "@/lib/status";
+import { computeStats, periodStart, type StatsPeriod } from "@/lib/stats";
+import { BackLink } from "@/components/back-link";
+
+const PERIODS: { id: StatsPeriod; label: string }[] = [
+  { id: "honap", label: "Ez a hónap" },
+  { id: "ev", label: "Idén" },
+  { id: "mind", label: "Összes" },
+];
 
 export const metadata: Metadata = { title: "Ajánlatok" };
 
@@ -34,13 +42,38 @@ export default async function QuotesPage({ searchParams }: PageProps<"/app/ajanl
 
   const filterHref = (s: string) => `/app/ajanlatok${s ? `?allapot=${s}` : ""}`;
 
+  // the summary of a period, at the bottom of the list
+  const period: StatsPeriod = PERIODS.some((p) => p.id === sp.idoszak) ? (sp.idoszak as StatsPeriod) : "honap";
+  const forStats = await db.quote.findMany({
+    where: { userId: user.id },
+    select: {
+      status: true,
+      sentAt: true,
+      createdAt: true,
+      discountPercent: true,
+      vatMode: true,
+      vatRate: true,
+      items: { select: { quantity: true, materialUnitPrice: true, laborUnitPrice: true } },
+    },
+  });
+  const stats = computeStats(
+    forStats.map((x) => ({ ...x, gross: totalsOf(x).gross })),
+    periodStart(period),
+  );
+  const periodHref = (id: StatsPeriod) => {
+    const p = new URLSearchParams();
+    if (status) p.set("allapot", status);
+    if (q) p.set("q", q);
+    if (id !== "honap") p.set("idoszak", id);
+    const s = p.toString();
+    return `/app/ajanlatok${s ? `?${s}` : ""}#osszesito`;
+  };
+
   return (
     <div className="space-y-5">
-      <div className="flex items-end justify-between gap-3">
+      <div>
+        <BackLink href="/app" label="Kezdőlap" />
         <h1 className="page-title">Ajánlatok</h1>
-        <Link href="/app/ajanlatok/uj" className="btn-primary lg:hidden">
-          Új ajánlat
-        </Link>
       </div>
       <nav className="-mx-4 flex gap-4 overflow-x-auto px-4" aria-label="Szűrés állapot szerint">
         {["", ...QUOTE_STATUSES].map((s) => (
@@ -59,7 +92,7 @@ export default async function QuotesPage({ searchParams }: PageProps<"/app/ajanl
       <form className="flex gap-2" role="search">
         {status && <input type="hidden" name="allapot" value={status} />}
         <input name="q" defaultValue={q} placeholder="Szám, munka vagy ügyfél…" className="input" aria-label="Keresés" />
-        <button className="btn-secondary shrink-0">Keres</button>
+        <button className="btn-dark shrink-0">Keres</button>
       </form>
 
       {quotes.length === 0 ? (
@@ -84,6 +117,39 @@ export default async function QuotesPage({ searchParams }: PageProps<"/app/ajanl
             );
           })}
         </ul>
+      )}
+
+      {forStats.length > 0 && (
+        <section id="osszesito" aria-labelledby="period-h" className="scroll-mt-4 pt-4">
+          <h2 id="period-h" className="mx-1 mb-1 text-[15px] font-semibold tracking-normal text-ink-500 [font-stretch:100%]">
+            Összesítő
+          </h2>
+          <nav className="flex gap-4 px-1" aria-label="Időszak">
+            {PERIODS.map((p) => (
+              <Link
+                key={p.id}
+                href={periodHref(p.id)}
+                aria-current={p.id === period ? "page" : undefined}
+                className={`flex min-h-11 items-center border-b-2 font-semibold ${p.id === period ? "border-ink-900" : "border-transparent text-ink-500"}`}
+              >
+                {p.label}
+              </Link>
+            ))}
+          </nav>
+          <dl className="rows mt-2">
+            <div className="row">
+              <dt className="text-ink-500">Elküldve, {stats.sent} ajánlat</dt>
+              <dd className="font-semibold whitespace-nowrap">{formatHuf(stats.sentValue)}</dd>
+            </div>
+            <div className="row">
+              <dt className="text-ink-500">
+                Elfogadva, {stats.accepted} ajánlat
+                {stats.acceptanceRate != null && ` (${stats.acceptanceRate}%)`}
+              </dt>
+              <dd className="font-semibold whitespace-nowrap">{formatHuf(stats.acceptedValue)}</dd>
+            </div>
+          </dl>
+        </section>
       )}
     </div>
   );
