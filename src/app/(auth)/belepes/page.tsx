@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { SubmitButton } from "@/components/ui";
+import { emailAvailable } from "@/lib/messaging";
 import { LoginForm } from "./login-form";
 import { demoLogin } from "../actions";
 
@@ -17,6 +18,13 @@ export default async function LoginPage({
     <div className="space-y-6">
       <h1 className="text-3xl">Belépés</h1>
       <LoginForm />
+      {emailAvailable() && (
+        <p>
+          <Link href="/elfelejtett-jelszo" className="font-semibold underline underline-offset-4">
+            Elfelejtett jelszó
+          </Link>
+        </p>
+      )}
       <p className="text-base text-ink-700">
         Még nincs fiókod?{" "}
         <Link href="/regisztracio" className="font-semibold text-ink-900 underline underline-offset-4">

@@ -17,6 +17,12 @@ import { TERMS_VERSION } from "@/lib/legal";
 import { TRADE_IDS } from "@/lib/trades";
 import { seedCatalogForUser } from "@/lib/catalog";
 import { TRIAL_DAYS } from "@/lib/subscription";
+import { emailAvailable } from "@/lib/messaging";
+import { RESET_LIMITS, requestPasswordReset, resetPassword } from "@/lib/password-reset";
+import { verifyTurnstile } from "@/lib/turnstile";
+import { hitDbLimit } from "@/lib/db-rate-limit";
+import { ipHash } from "@/lib/ip-hash";
+import { getBaseUrl } from "@/lib/url";
 
 const registerSchema = z.object({
   name: z
@@ -136,5 +142,45 @@ export async function demoLogin(fd: FormData) {
   });
   if (!user) redirect("/belepes?demo=nincs");
   await createSession(user.id);
+  redirect("/app");
+}
+
+// ---- forgot password (src/lib/password-reset.ts) ----
+
+export type ResetRequestState = { done?: boolean; message?: string; errors?: Record<string, string> } | undefined;
+
+/** Always the same answer for known and unknown addresses. */
+export async function requestReset(_prev: ResetRequestState, fd: FormData): Promise<ResetRequestState> {
+  if (!emailAvailable()) redirect("/belepes");
+  const parsed = z.email("Érvénytelen e-mail cím.").max(200, "Túl hosszú e-mail cím.").safeParse(str(fd, "email").toLowerCase());
+  if (!parsed.success) return { errors: { email: parsed.error.issues[0]?.message ?? "Érvénytelen e-mail cím." } };
+  const ip = await clientIp();
+  if (!(await verifyTurnstile(str(fd, "cf-turnstile-response"), ip))) return { message: "A robotellenőrzés nem sikerült. Próbáld újra." };
+  const { perEmail, perIp, windowMs } = RESET_LIMITS;
+  const byIp = await hitDbLimit(`reset:ip:${ipHash(ip)}`, perIp, windowMs);
+  const byEmail = byIp.ok ? await hitDbLimit(`reset:email:${ipHash(parsed.data)}`, perEmail, windowMs) : { ok: false };
+  if (!byIp.ok) return { message: "Túl sok kérés innen. Próbáld újra egy óra múlva." };
+  // over the per-address limit: the same answer, just no new e-mail
+  if (byEmail.ok) await requestPasswordReset(parsed.data, await getBaseUrl());
+  return { done: true };
+}
+
+export async function setNewPassword(_prev: FormState, fd: FormData): Promise<FormState> {
+  const parsed = z
+    .object({
+      token: z.string().min(10).max(200),
+      password: z
+        .string()
+        .min(8, "A jelszó legalább 8 karakter legyen.")
+        .max(MAX_PASSWORD_LENGTH, `Legfeljebb ${MAX_PASSWORD_LENGTH} karakter.`),
+    })
+    .safeParse({ token: str(fd, "token"), password: typeof fd.get("password") === "string" ? (fd.get("password") as string) : "" });
+  if (!parsed.success) {
+    const errors = fieldErrors(parsed.error);
+    return errors.token ? { message: "Ez a link már nem érvényes. Kérj újat." } : { errors };
+  }
+  const res = await resetPassword(parsed.data.token, parsed.data.password);
+  if (!res.ok) return { message: "Ez a link már nem érvényes. Kérj újat." };
+  await createSession(res.userId);
   redirect("/app");
 }

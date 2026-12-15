@@ -14,3 +14,8 @@ SESSION_SECRET=ide-masold-az-npm-run-secret-kimenetet
 # Nem kötelező: Turnstile robotvédelem kulcsai (mindkettő kell; nélkülük csapdamező és korlát véd)
 # TURNSTILE_SITE_KEY=
 # TURNSTILE_SECRET_KEY=
+
+# Nem kötelező: e-mail küldés Resenddel (mindkettő kell; nélkülük a levelek a konzolra mennek)
+# RESEND_API_KEY=
+# A feladó címe, pl.: SzakiAjánlat <ertesites@sajatdomain.hu>
+# EMAIL_FROM=
