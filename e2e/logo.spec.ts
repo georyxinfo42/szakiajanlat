@@ -37,7 +37,7 @@ test("logo: SVG refused, big PNG resized and shown everywhere incl. the PDF @log
   await page.goto("/belepes");
   await page.getByRole("button", { name: "Autószerelő demó" }).click();
   await page.waitForURL("**/app");
-  await page.goto("/app/profil");
+  await page.goto("/app/profil/cegadatok");
   await page.waitForLoadState("networkidle"); // React must be hydrated before a file is picked
   await expect(page.getByText("Logó feltöltés hamarosan")).toHaveCount(0);
 
@@ -65,7 +65,7 @@ test("logo: SVG refused, big PNG resized and shown everywhere incl. the PDF @log
   );
   await page.getByRole("button", { name: "Mentés" }).click();
   await expect(
-    page.getByRole("status").filter({ hasText: "Profil elmentve." }),
+    page.getByRole("status").filter({ hasText: "Cégadatok elmentve." }),
   ).toBeVisible();
 
   // what got stored: small, max 400 px, served from /logo/...

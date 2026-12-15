@@ -237,3 +237,39 @@
     }
   }
 }
+
+/* The app (/app): white rounded panels on a light grey ground. Unlayered on purpose, so it wins
+   over the shared utilities only inside the app frame; the landing page and the customer pages
+   keep their look. */
+.app-shell {
+  background: #eeeeeb;
+}
+.app-shell .panel {
+  background: #fff;
+}
+.app-shell .hover-list,
+.app-shell .rows {
+  margin-inline: 0;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  overflow: hidden;
+}
+.app-shell .hover-list > * + *,
+.app-shell .rows > * + * {
+  border-top: 1px solid var(--color-line);
+}
+.app-shell .rows > :first-child {
+  border-top: 0;
+}
+.app-shell .rows > * {
+  padding-inline: 1rem;
+}
+.app-shell .panel .rows > * {
+  padding-inline: 0;
+}
+.app-shell .hover-row {
+  border-radius: 0;
+  padding-inline: 1rem;
+  min-height: 60px;
+}

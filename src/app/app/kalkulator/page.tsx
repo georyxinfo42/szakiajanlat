@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BackLink } from "@/components/back-link";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -43,6 +44,7 @@ export default async function CalculatorSettingsPage({ searchParams }: PageProps
 
   return (
     <div className="space-y-8">
+      <div className="-mb-7"><BackLink href="/app" label="Kezdőlap" /></div>
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="page-title">Árkalkulátor</h1>

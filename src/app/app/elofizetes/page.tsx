@@ -36,7 +36,7 @@ export default async function SubscriptionPage({ searchParams }: PageProps<"/app
 
   return (
     <div className="space-y-8">
-      <BackLink href="/app/profil" label="Profil" />
+      <BackLink href="/app/profil" label="Beállítások" />
       <h1 className="page-title">Előfizetés</h1>
 
       {sp.siker === "1" &&

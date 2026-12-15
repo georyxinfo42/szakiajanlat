@@ -91,5 +91,5 @@ export async function saveProfile(
   if (logoKey !== undefined) await removeLogo(storage, user.logoKey);
   if (d.trade !== user.trade) await seedCatalogForUser(user.id, d.trade);
   revalidatePath("/app", "layout");
-  return { ok: true, message: "Profil elmentve." };
+  return { ok: true, message: "Cégadatok elmentve." };
 }
