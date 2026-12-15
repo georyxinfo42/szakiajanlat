@@ -97,3 +97,11 @@ export async function anonymizeOldLeads(userId: string, now = new Date()) {
   return res.count;
 }
 
+
+/** Phone numbers compared by their national part: "+36 30 123 4567" = "06301234567" = "301234567". */
+export function phoneKey(phone: string): string {
+  const d = phone.replace(/\D/g, "");
+  if (d.startsWith("36")) return d.slice(2);
+  if (d.startsWith("06")) return d.slice(2);
+  return d;
+}

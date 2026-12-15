@@ -1,0 +1,144 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { requireUser } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { formatDateTime, formatQty } from "@/lib/format";
+import { isTradeId, tradeLabel } from "@/lib/trades";
+import { bandDisplay } from "@/lib/calculator/band";
+import { TEMPLATES } from "@/lib/calculator/templates";
+import { LEAD_STATUSES, LEAD_STATUS_LABELS, parseDraftItems, parseJsonObject, type LeadStatus } from "@/lib/leads";
+import { BackLink } from "@/components/back-link";
+import { ConfirmForm, SubmitButton } from "@/components/ui";
+import { deleteLead, makeQuoteFromLead, setLeadStatus } from "../actions";
+
+export const metadata: Metadata = { title: "Érdeklődő" };
+
+export default async function LeadPage({ params, searchParams }: PageProps<"/app/erdeklodok/[id]">) {
+  const user = await requireUser();
+  const { id } = await params;
+  const sp = await searchParams;
+  const lead = await db.lead.findFirst({ where: { id, userId: user.id } });
+  if (!lead) notFound();
+  if (!lead.readAt) {
+    await db.lead.updateMany({ where: { id, userId: user.id, readAt: null }, data: { readAt: new Date() } });
+  }
+
+  const answers = parseJsonObject(lead.answers);
+  const labels = Array.isArray(answers.labels) ? (answers.labels as { question: string; answer: string }[]) : [];
+  const extra = parseJsonObject(lead.extra);
+  const extraFields = isTradeId(lead.trade) ? (TEMPLATES[lead.trade].extraFields ?? []) : [];
+  const draft = parseDraftItems(lead.draftItems);
+  const tel = lead.phone.replace(/[^\d+]/g, "");
+
+  return (
+    <div className="space-y-4">
+      <BackLink href="/app/erdeklodok" label="Érdeklődők" />
+      {sp.hiba === "1" && (
+        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
+          Nem sikerült ajánlatot készíteni. Próbáld újra.
+        </p>
+      )}
+      <section className="card space-y-2">
+        <p className="text-sm font-semibold text-brand-700 uppercase">
+          {tradeLabel(lead.trade)} · {formatDateTime(lead.createdAt)}
+        </p>
+        <h1 className="text-2xl font-bold">{lead.name}</h1>
+        <p className="text-ink-700">{[lead.city, lead.email].filter(Boolean).join(" · ")}</p>
+        <p className="text-lg font-semibold">Látott ársáv: {bandDisplay(lead.bandMin, lead.bandMax).text}</p>
+        {tel && (
+          <a href={`tel:${tel}`} className="btn-primary w-full text-lg">
+            Hívás: {lead.phone}
+          </a>
+        )}
+      </section>
+
+      <section className="card space-y-3">
+        {lead.quoteId ? (
+          <Link href={`/app/ajanlatok/${lead.quoteId}`} className="btn-secondary w-full">
+            Az ajánlat megnyitása
+          </Link>
+        ) : lead.anonymizedAt ? (
+          <p className="text-ink-700">Ennek az érdeklődőnek a személyes adatait már töröltük.</p>
+        ) : (
+          <form action={makeQuoteFromLead}>
+            <input type="hidden" name="id" value={lead.id} />
+            <SubmitButton className="btn-primary w-full" pendingText="Ajánlat készül…">
+              Ajánlat készítése ebből
+            </SubmitButton>
+          </form>
+        )}
+        <div>
+          <p className="label">Állapot</p>
+          <div className="grid grid-cols-2 gap-2">
+            {LEAD_STATUSES.map((s) => (
+              <form key={s} action={setLeadStatus}>
+                <input type="hidden" name="id" value={lead.id} />
+                <input type="hidden" name="status" value={s} />
+                <button
+                  type="submit"
+                  aria-pressed={lead.status === s}
+                  className={`w-full ${lead.status === s ? "btn-primary" : "btn-secondary"}`}
+                >
+                  {LEAD_STATUS_LABELS[s as LeadStatus]}
+                </button>
+              </form>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {(labels.length > 0 || extraFields.length > 0 || lead.message) && (
+        <section className="card space-y-2">
+          <h2 className="text-lg font-bold">Az ügyfél válaszai</h2>
+          <dl className="space-y-2">
+            {labels.map((l) => (
+              <div key={l.question}>
+                <dt className="text-sm text-ink-500">{l.question}</dt>
+                <dd className="font-semibold">{l.answer}</dd>
+              </div>
+            ))}
+            {extraFields.map((f) =>
+              typeof extra[f.id] === "string" && extra[f.id] ? (
+                <div key={f.id}>
+                  <dt className="text-sm text-ink-500">{f.label}</dt>
+                  <dd className="font-semibold">{String(extra[f.id])}</dd>
+                </div>
+              ) : null,
+            )}
+            {lead.message && (
+              <div>
+                <dt className="text-sm text-ink-500">Megjegyzés</dt>
+                <dd className="whitespace-pre-line">{lead.message}</dd>
+              </div>
+            )}
+          </dl>
+        </section>
+      )}
+
+      {draft.length > 0 && (
+        <section className="card space-y-2">
+          <h2 className="text-lg font-bold">Becsült tételek</h2>
+          <p className="text-sm text-ink-500">Az ajánlat-piszkozatba ezek kerülnek, a mostani áraiddal.</p>
+          <ul className="divide-y divide-slate-200">
+            {draft.map((d) => (
+              <li key={d.key} className="flex justify-between gap-3 py-2">
+                <span>{d.name}</span>
+                <span className="shrink-0 tabular-nums">
+                  {formatQty(d.quantity)} {d.unit}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <ConfirmForm action={deleteLead} message="Biztosan törlöd ezt az érdeklődőt?">
+        <input type="hidden" name="id" value={lead.id} />
+        <button type="submit" className="btn-danger w-full">
+          Érdeklődő törlése
+        </button>
+      </ConfirmForm>
+    </div>
+  );
+}

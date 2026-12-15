@@ -2,7 +2,7 @@ import Link from "next/link";
 import { LegalLinks } from "@/components/legal";
 import { requireUser } from "@/lib/auth";
 import { BottomNav } from "@/components/bottom-nav";
-import { BellIcon, UserIcon } from "@/components/icons";
+import { BellIcon, InboxIcon, UserIcon } from "@/components/icons";
 import { db } from "@/lib/db";
 import { subscriptionState } from "@/lib/subscription";
 import { BetaBadge } from "@/components/beta-badge";
@@ -12,6 +12,7 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
   const unread = await db.notification.count({
     where: { userId: user.id, readAt: null },
   });
+  const newLeads = await db.lead.count({ where: { userId: user.id, readAt: null } });
   const sub = subscriptionState(user);
   const subBanner =
     sub.status === "EXPIRED"
@@ -36,6 +37,18 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
             <BottomNav />
           </div>
           <div className="flex items-center gap-1">
+            <Link
+              href="/app/erdeklodok"
+              className="relative flex h-11 w-11 items-center justify-center rounded-full text-ink-700 hover:bg-slate-100"
+              aria-label={newLeads ? `Érdeklődők (${newLeads} új)` : "Érdeklődők"}
+            >
+              <InboxIcon />
+              {newLeads > 0 && (
+                <span className="absolute top-1 right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-600 px-1 text-xs font-bold text-white">
+                  {newLeads > 9 ? "9+" : newLeads}
+                </span>
+              )}
+            </Link>
             <Link
               href="/app/ertesitesek"
               className="relative flex h-11 w-11 items-center justify-center rounded-full text-ink-700 hover:bg-slate-100"

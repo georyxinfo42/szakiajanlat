@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { checkInspectionReminders } from "@/lib/notifications";
+import { anonymizeOldLeads } from "@/lib/leads";
 import { CarIcon } from "@/components/icons";
 import { daysSince, needsReminder } from "@/lib/status";
 import { computeStats, periodStart, type StatsPeriod } from "@/lib/stats";
@@ -23,6 +24,8 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
   const sp = await searchParams;
   const period: StatsPeriod = PERIODS.some((p) => p.id === sp.idoszak) ? (sp.idoszak as StatsPeriod) : "honap";
   await checkInspectionReminders(user.id);
+  await anonymizeOldLeads(user.id);
+  const newLeads = await db.lead.count({ where: { userId: user.id, readAt: null } });
   const unread = await db.notification.findMany({
     where: { userId: user.id, readAt: null },
     orderBy: { createdAt: "desc" },
@@ -64,6 +67,12 @@ export default async function DashboardPage({ searchParams }: PageProps<"/app">)
       <Link href="/app/ajanlatok/uj" className="btn-primary w-full text-lg">
         + Új árajánlat
       </Link>
+      {newLeads > 0 && (
+        <Link href="/app/erdeklodok" className="card flex items-center justify-between gap-3 border-brand-500 bg-brand-50">
+          <span className="font-semibold">{newLeads} új érdeklődő vár visszahívásra</span>
+          <span className="shrink-0 font-semibold text-brand-700">Megnézem</span>
+        </Link>
+      )}
       {unread.length > 0 && (
         <section className="space-y-2" aria-label="Értesítések">
           {unread.map((n) => (

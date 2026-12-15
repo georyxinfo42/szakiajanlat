@@ -53,3 +53,6 @@ export const CheckIcon = (p: P) => (
 export const XIcon = (p: P) => (
   <svg {...base(p)}><path d="M6 6l12 12M18 6L6 18" /></svg>
 );
+export const InboxIcon = (p: P) => (
+  <svg {...base(p)}><path d="M3 13l3-8h12l3 8v6a1 1 0 01-1 1H4a1 1 0 01-1-1z" /><path d="M3 13h5l1 3h6l1-3h5" /></svg>
+);
