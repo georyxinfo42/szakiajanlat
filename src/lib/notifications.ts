@@ -9,6 +9,8 @@ export type NotificationType =
   | "QUOTE_REJECTED"
   | "QUOTE_REMINDER"
   | "INSPECTION_DUE"
+  | "LEAD_NEW"
+  | "BILLING"
   | "SYSTEM";
 
 /** Creates an in-app notification. With a `key`, the same notification is only created once. */

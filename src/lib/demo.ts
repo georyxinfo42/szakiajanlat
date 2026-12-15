@@ -7,3 +7,8 @@ export const DEMO_ACCOUNTS = {
 export const DEMO_PASSWORD = "demo1234";
 
 export type DemoAccount = keyof typeof DEMO_ACCOUNTS;
+
+/** Demo accounts have a public password: they must not pay, send e-mail or collect real data. */
+export function isDemoEmail(email: string): boolean {
+  return email.trim().toLowerCase().endsWith("@demo.szakiajanlat.hu");
+}

@@ -14,6 +14,8 @@ const DOT: Record<string, string> = {
   QUOTE_OPENED: "bg-violet-600",
   INSPECTION_DUE: "bg-amber-500",
   QUOTE_REMINDER: "bg-blue-600",
+  LEAD_NEW: "bg-brand-600",
+  BILLING: "bg-slate-600",
 };
 
 export default async function NotificationsPage() {
