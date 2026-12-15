@@ -36,6 +36,14 @@ export default function PrivacyPage() {
           ügyfélként kaptál ajánlatot, a kérdéseiddel elsősorban a szakemberhez
           fordulj.
         </p>
+        <p>
+          Ugyanez érvényes, ha egy szakember árkalkulátorában visszahívást
+          kértél: a megadott nevedet, telefonszámodat, településedet, e-mail
+          címedet, megjegyzésedet és a válaszaidat a szakember kezeli, mi az ő
+          megbízásából tároljuk. Ezeket 12 hónap után automatikusan töröljük. A
+          visszaélések kiszűrésére az IP-címedből képzett, vissza nem fejthető
+          kódot legfeljebb 24 óráig tároljuk.
+        </p>
       </Section>
 
       <Section
@@ -79,12 +87,21 @@ export default function PrivacyPage() {
           érdek, illetve a szerződés teljesítése.
         </p>
         <p>
-          <strong>Számlázás (díjköteles előfizetés esetén).</strong> Számlázási
-          név, cím, adószám, a fizetés adatai. Cél: a számla kiállítása.
-          Jogalap: jogi kötelezettség (GDPR 6. cikk (1) c) pont, a számvitelről
-          szóló 2000. évi C. törvény és az általános forgalmi adóról szóló 2007.
-          évi CXXVII. törvény). Bankkártyaadatot nem tárolunk. A béta időszakban
-          nincs díjfizetés, ezért ilyen adatot jelenleg nem kezelünk.
+          <strong>Elfelejtett jelszó.</strong> Ha új jelszót kérsz, egy egyszer
+          használható, 1 óráig érvényes link titkosított változatát tároljuk, és
+          a linket e-mailben elküldjük. Cél: a fiókod visszaszerzése. Jogalap: a
+          szerződés teljesítése.
+        </p>
+        <p>
+          <strong>Előfizetés és számlázás (díjköteles előfizetés esetén).</strong>{" "}
+          Számlázási név, cím, adószám, e-mail cím, a választott csomag, az
+          előfizetés állapota, a fizetések azonosítója és összege, valamint az
+          ÁSZF elfogadásának ideje és változata. Cél: az előfizetés kezelése és a
+          számla kiállítása. Jogalap: a szerződés teljesítése, a számlánál jogi
+          kötelezettség (GDPR 6. cikk (1) c) pont, a számvitelről szóló 2000.
+          évi C. törvény és az általános forgalmi adóról szóló 2007. évi CXXVII.
+          törvény). Bankkártyaadatot nem tárolunk: a kártyát a Stripe kezeli. A
+          béta időszakban nincs díjfizetés.
         </p>
         <p>
           Hirdetési vagy elemző célra nem használjuk az adataidat, nem adjuk el
@@ -111,7 +128,9 @@ export default function PrivacyPage() {
             elévülési időig).
           </li>
           <li>Levelezés: a kérdés lezárása után legfeljebb 1 évig.</li>
-          <li>Számlák: a számviteli törvény szerint 8 évig.</li>
+          <li>Számlák és a számlázáshoz szükséges adatok: a számviteli törvény szerint 8 évig, a fiók törlése után is.</li>
+          <li>Új jelszó linkje: 1 óráig érvényes, használat után érvénytelen.</li>
+          <li>Kalkulátoros visszahívási kérések: 12 hónapig.</li>
         </List>
       </Section>
 
@@ -131,11 +150,39 @@ export default function PrivacyPage() {
             Cloudflare csatlakozott, valamint az Európai Bizottság általános
             szerződési feltételei alapján történik.
           </li>
+          <li>
+            <strong>Cloudflare Turnstile</strong> (a Cloudflare, Inc.
+            szolgáltatása): robotellenőrzés a nyilvános űrlapokon (árkalkulátor,
+            elfelejtett jelszó), ha be van kapcsolva. A böngésző technikai
+            jellemzőit vizsgálja.
+          </li>
+          <li>
+            <strong>Stripe Payments Europe, Limited</strong> (Írország):
+            bankkártyás fizetés és az előfizetés megújítása, díjköteles
+            előfizetés esetén. A Stripe a fizetéshez szükséges adatokat a saját
+            adatkezelési tájékoztatója szerint is kezeli.
+          </li>
+          <li>
+            <strong>KBOSS.hu Kft.</strong> (Számlázz.hu, Magyarország): a
+            számlák kiállítása és e-mailben küldése, díjköteles előfizetés
+            esetén.
+          </li>
+          <li>
+            <strong>Resend, Inc.</strong> (USA): e-mailek küldése (például új
+            jelszó linkje, értesítések), ha be van kapcsolva. Az adattovábbítás
+            az Európai Bizottság általános szerződési feltételei alapján
+            történik.
+          </li>
+          <li>
+            <strong>Anthropic</strong> (USA): csak ha a szöveges tételfelismerés
+            be van kapcsolva, a beírt vagy diktált szöveget dolgozza fel, hogy
+            árlistatételeket ismerjen fel benne. Az adattovábbítás az Európai
+            Bizottság általános szerződési feltételei alapján történik.
+          </li>
         </List>
         <p>
-          A béta időszakban más külső szolgáltatót (például mesterséges
-          intelligencia szolgáltatást vagy hírlevélküldőt) nem használunk. Ha ez
-          változik, ezt a tájékoztatót előre frissítjük.
+          Ha új szolgáltatót veszünk igénybe, ezt a tájékoztatót előre
+          frissítjük.
         </p>
         <p>
           A diktálás funkció a böngésződ beépített beszédfelismerését használja.

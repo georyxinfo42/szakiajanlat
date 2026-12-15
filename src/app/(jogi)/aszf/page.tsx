@@ -3,8 +3,11 @@ import Link from "next/link";
 import { LegalDoc, List, Section } from "@/components/legal";
 import { PROVIDER } from "@/lib/legal";
 import { TRIAL_DAYS } from "@/lib/subscription";
-import { PLANS } from "@/lib/plans";
+import { PLAN_IDS, PLANS, planGrossHuf } from "@/lib/plans";
 import { formatHuf } from "@/lib/format";
+import { SELLER } from "@/lib/seller";
+
+// DRAFT, to be reviewed by a lawyer before the paid launch (see src/lib/legal.ts).
 
 export const metadata: Metadata = { title: "Általános Szerződési Feltételek" };
 
@@ -41,6 +44,12 @@ export default function TermsPage() {
           az ajánlatot.
         </p>
         <p>
+          A Kalkulátor csomagban a Felhasználó nyilvános árkalkulátor linket is
+          kap. Ezen a Felhasználó ügyfelei a Felhasználó árai alapján
+          tájékoztató ársávot látnak, és visszahívást kérhetnek. Az ársáv nem
+          ajánlat; a pontos árat a Felhasználó adja meg.
+        </p>
+        <p>
           A Szolgáltatás vállalkozásoknak, egyéni vállalkozóknak és más,
           gazdasági tevékenységük körében eljáró személyeknek szól (a
           továbbiakban: Felhasználó). A Szolgáltatást fogyasztóként, saját
@@ -69,24 +78,57 @@ export default function TermsPage() {
           a Szolgáltatás átmenetileg nem érhető el.
         </p>
         <p>
-          A béta időszak végét és az utána érvényes díjakat a Szolgáltató
-          legalább 30 nappal előre, e-mailben és a Szolgáltatásban jelzi. A
-          tervezett előfizetési díj {formatHuf(PLANS.BASIC.netHuf)} havonta
-          (nettó), új felhasználóknak {TRIAL_DAYS} napos ingyenes próbaidővel.
+          A béta időszak végét a Szolgáltató legalább 30 nappal előre, e-mailben
+          és a Szolgáltatásban jelzi. Utána új felhasználóknak {TRIAL_DAYS}{" "}
+          napos ingyenes próbaidő jár, majd a következő havi díjak érvényesek:
+        </p>
+        <List>
+          {PLAN_IDS.map((p) => (
+            <li key={p}>
+              {PLANS[p].name} csomag: {formatHuf(PLANS[p].netHuf)} + áfa, azaz{" "}
+              {formatHuf(planGrossHuf(p))} havonta{SELLER.vat === "AAM" ? " (alanyi adómentes)" : ""}
+            </li>
+          ))}
+        </List>
+        <p>
           Díjköteles előfizetés csak a Felhasználó kifejezett megrendelésével
-          jön létre: ha a Felhasználó nem fizet elő, a fiókja a béta időszak
-          után sem terheli díjjal, de új ajánlatot nem tud készíteni.
+          jön létre: ha a Felhasználó nem fizet elő, a fiókja díjjal nem
+          terheli, de új ajánlatot nem tud készíteni.
         </p>
       </Section>
 
-      <Section n={5} title="Előfizetés (a béta időszak után)">
+      <Section n={5} title="Előfizetés, fizetés, számla">
         <p>
-          Az előfizetés havonta, előre fizetendő, és a Felhasználó lemondásáig
-          havonta megújul. A lemondás a folyó időszak végén lép hatályba, a már
-          kifizetett időszakra a Szolgáltatás tovább használható. A díjról a
-          Szolgáltató számlát állít ki. A díjak változását a Szolgáltató
-          legalább 30 nappal előre jelzi; ha a Felhasználó ezt nem fogadja el,
-          az előfizetését a változás előtt lemondhatja.
+          Az előfizetést a Felhasználó a Szolgáltatás Előfizetés oldalán, a
+          számlázási adatai és adószáma megadásával és ennek az ÁSZF-nek az
+          elfogadásával rendeli meg. A díjat bankkártyával, a Stripe fizetési
+          szolgáltatón keresztül, havonta előre kell megfizetni. Az előfizetés a
+          Felhasználó lemondásáig havonta, ugyanazon a napon megújul, és a
+          Stripe a díjat automatikusan levonja.
+        </p>
+        <p>
+          A Szolgáltatás a díj sikeres levonása után érhető el a megfizetett
+          időszakra. Ha a levonás nem sikerül, a Stripe néhány napon belül
+          újrapróbálja; ha ez sem sikerül, az előfizetés megszűnik, és a
+          Szolgáltatás a megfizetett időszak végéig használható.
+        </p>
+        <p>
+          Csomagváltás: magasabb csomagra váltáskor az új csomag azonnal
+          használható, a magasabb díjat a következő fordulónaptól kell fizetni;
+          alacsonyabb csomagra váltáskor a váltás a következő fordulónapon lép
+          életbe. Részarányos díj vagy visszatérítés egyik esetben sincs.
+        </p>
+        <p>
+          A lemondás a folyó időszak végén lép hatályba, a már kifizetett
+          időszakra a Szolgáltatás tovább használható, a díj nem jár vissza.
+          Lemondani és bankkártyát cserélni az Előfizetés oldalon lehet.
+        </p>
+        <p>
+          A Szolgáltató minden levont díjról számlát állít ki a Számlázz.hu
+          rendszerében, amelyet a Felhasználó e-mailben kap meg. A díjak
+          változását a Szolgáltató legalább 30 nappal előre jelzi; ha a
+          Felhasználó ezt nem fogadja el, az előfizetését a változás előtt
+          lemondhatja.
         </p>
       </Section>
 
@@ -115,7 +157,10 @@ export default function TermsPage() {
           <Link href="/adatfeldolgozas" className="underline">
             Adatfeldolgozási feltételek
           </Link>{" "}
-          vonatkoznak, amelyek ennek az ÁSZF-nek a részei.
+          vonatkoznak, amelyek ennek az ÁSZF-nek az 1. mellékletét képezik. Ez
+          vonatkozik a kalkulátorban visszahívást kérő érdeklődők adataira is:
+          ezeknek az adatkezelője a Felhasználó, a Szolgáltató az
+          adatfeldolgozó.
         </p>
       </Section>
 
@@ -214,6 +259,14 @@ export default function TermsPage() {
           elsősorban egyeztetéssel rendezik. Ha ez nem vezet eredményre, a
           jogvitára a Szolgáltató székhelye szerint illetékes magyar bíróság
           dönt, ha jogszabály ettől eltérően nem rendelkezik.
+        </p>
+      </Section>
+      <Section n={14} title="Mellékletek">
+        <p>
+          1. melléklet:{" "}
+          <Link href="/adatfeldolgozas" className="underline">
+            Adatfeldolgozási feltételek (adatfeldolgozói megállapodás)
+          </Link>
         </p>
       </Section>
     </LegalDoc>

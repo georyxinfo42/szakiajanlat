@@ -55,6 +55,13 @@ export default function CookiesPage() {
           biztonsági sütit (például __cf_bm vagy cf_clearance), amely legfeljebb
           néhány óráig marad meg, és nem követ téged más weboldalakon.
         </p>
+        <p>
+          Az árkalkulátor és az elfelejtett jelszó űrlapján, ha be van
+          kapcsolva, a Cloudflare Turnstile robotellenőrzése fut. Ez a böngésző
+          technikai jellemzőit vizsgálja, hogy kiszűrje a gépi kitöltést. Az
+          űrlap védelméhez feltétlenül szükséges, hirdetésre vagy követésre nem
+          használjuk.
+        </p>
       </Section>
 
       <Section n={2} title="Hogyan tudod törölni a sütiket">

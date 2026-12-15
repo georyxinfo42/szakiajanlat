@@ -6,6 +6,7 @@ const PAGES = [
   ["/adatkezeles", "Adatkezelési tájékoztató"],
   ["/adatfeldolgozas", "Adatfeldolgozási feltételek"],
   ["/sutik", "Sütik (cookie-k)"],
+  ["/impresszum", "Impresszum"],
 ] as const;
 
 test("legal pages load and are linked from the landing page footer", async ({

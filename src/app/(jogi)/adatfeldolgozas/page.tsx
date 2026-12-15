@@ -41,13 +41,17 @@ export default function DataProcessingPage() {
         <List>
           <li>
             Érintettek köre: az Adatkezelő ügyfelei és az ügyfelek
-            kapcsolattartói, akiknek az Adatkezelő árajánlatot készít.
+            kapcsolattartói, akiknek az Adatkezelő árajánlatot készít, valamint
+            akik az Adatkezelő árkalkulátorában visszahívást kérnek
+            (érdeklődők).
           </li>
           <li>
             Adatok köre: név, telefonszám, e-mail cím, cím, megjegyzés, jármű
             adatai (rendszám, gyártmány, típus, évjárat, kilométeróra állás,
             műszaki vizsga lejárata), az ajánlatok tartalma, az ajánlat
-            megnyitásának és elfogadásának ideje, az ügyfél megjegyzése.
+            megnyitásának és elfogadásának ideje, az ügyfél megjegyzése;
+            érdeklődőknél a név, telefonszám, település, e-mail cím,
+            megjegyzés és a kalkulátorban adott válaszok.
           </li>
           <li>
             Műveletek: tárolás, megjelenítés az Adatkezelő számára, árajánlat
@@ -60,7 +64,8 @@ export default function DataProcessingPage() {
           </li>
           <li>
             Időtartam: a szerződés fennállása, utána a 8. pont szerinti
-            törlésig.
+            törlésig. Az érdeklődők személyes adatait az Adatfeldolgozó 12
+            hónap után automatikusan törli.
           </li>
         </List>
         <p>
@@ -115,11 +120,13 @@ export default function DataProcessingPage() {
         <p>
           Az Adatkezelő általános felhatalmazást ad arra, hogy az Adatfeldolgozó
           további adatfeldolgozót vegyen igénybe. A jelenlegi további
-          adatfeldolgozó: Cloudflare, Inc. (101 Townsend St, San Francisco, CA
-          94107, USA), tárhely és adatbázis. Az Európai Unión kívülre történő
-          adattovábbítás az EU és az USA közötti adatvédelmi keretrendszer (Data
-          Privacy Framework) és az Európai Bizottság általános szerződési
-          feltételei alapján történik.
+          adatfeldolgozók: Cloudflare, Inc. (101 Townsend St, San Francisco, CA
+          94107, USA), tárhely, adatbázis és robotellenőrzés (Turnstile);
+          Resend, Inc. (USA), e-mail értesítések, ha be van kapcsolva;
+          Anthropic (USA), szöveges tételfelismerés, csak ha be van kapcsolva.
+          Az Európai Unión kívülre történő adattovábbítás az EU és az USA közötti
+          adatvédelmi keretrendszer (Data Privacy Framework) és az Európai
+          Bizottság általános szerződési feltételei alapján történik.
         </p>
         <p>
           Új további adatfeldolgozó bevonásáról az Adatfeldolgozó legalább 15
