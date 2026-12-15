@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/panels";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { BackLink } from "@/components/back-link";
 import { ConfirmForm, SubmitButton } from "@/components/ui";
 import { CustomerForm } from "../customer-form";
 import { deleteCustomer } from "../actions";
@@ -25,8 +25,7 @@ export default async function CustomerPage({ params }: PageProps<"/app/ugyfelek/
 
   return (
     <div className="space-y-8">
-      <BackLink href="/app/ugyfelek" label="Ügyfelek" />
-      <h1 className="page-title">{customer.name}</h1>
+      <PageHeader color="pi" title={customer.name} back={{ href: "/app/ugyfelek", label: "Ügyfelek" }} />
       <div className="grid grid-cols-2 gap-2">
         {customer.phone ? (
           <a href={`tel:${customer.phone.replace(/[^\d+]/g, "")}`} className="btn-secondary">

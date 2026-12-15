@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BackLink } from "@/components/back-link";
+import { PageHeader } from "@/components/panels";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatDateTime } from "@/lib/format";
@@ -19,9 +19,8 @@ export default async function NotificationsPage() {
 
   return (
     <div className="space-y-4">
-      <div className="-mb-3"><BackLink href="/app" label="Kezdőlap" /></div>
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="page-title">Értesítések</h1>
+      <PageHeader color="gy" title="Értesítések" />
+      <div className="flex justify-end">
         {unread > 0 && (
           <form action={markAllRead}>
             <SubmitButton className="btn-secondary" pendingText="…">

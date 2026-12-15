@@ -53,10 +53,11 @@ export default async function EditQuotePage({
       showVehicle={opts.showVehicle}
       backHref={`/app/ajanlatok/${q.id}`}
       backLabel={q.number}
+      trade={user.trade}
       eyebrow={`Szerkesztés · ${q.number}`}
       notice={
         q.status === "ACCEPTED" ? (
-          <p className="status-late mt-3">
+          <p className="status-late mt-4">
             Ezt az ügyfél már elfogadta. Módosítás helyett inkább készíts
             másolatot.
           </p>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BackLink } from "@/components/back-link";
+import { Monogram, PageHeader } from "@/components/panels";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -21,13 +21,11 @@ export default async function CustomersPage({ searchParams }: PageProps<"/app/ug
 
   return (
     <div className="space-y-4">
-      <div className="-mb-3"><BackLink href="/app" label="Kezdőlap" /></div>
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="page-title">Ügyfelek</h1>
-        <Link href="/app/ugyfelek/uj" className="btn-primary">
+      <PageHeader color="pi" title="Ügyfelek">
+        <Link href="/app/ugyfelek/uj" className="pbtn mt-3">
           Új ügyfél
         </Link>
-      </div>
+      </PageHeader>
       <form className="flex gap-2" role="search">
         <input name="q" defaultValue={q} placeholder="Név, telefon vagy e-mail…" className="input" aria-label="Keresés" />
         <button className="btn-secondary shrink-0">Keres</button>
@@ -44,7 +42,8 @@ export default async function CustomersPage({ searchParams }: PageProps<"/app/ug
           {customers.map((c) => (
             <li key={c.id}>
               <Link href={`/app/ugyfelek/${c.id}`} className="hover-row flex min-h-14 items-center justify-between gap-3">
-                <span className="min-w-0">
+                <Monogram name={c.name} />
+                <span className="min-w-0 flex-1">
                   <span className="block truncate text-base font-semibold">{c.name}</span>
                   <span className="block truncate text-sm text-ink-500">
                     {[c.phone, c.address].filter(Boolean).join(" · ") || "Nincs elérhetőség"}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/panels";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { BackLink } from "@/components/back-link";
 import { VehicleForm } from "../vehicle-form";
 
 export const metadata: Metadata = { title: "Új jármű" };
@@ -17,8 +17,7 @@ export default async function NewVehiclePage({ searchParams }: PageProps<"/app/j
   const ugyfel = typeof sp.ugyfel === "string" ? sp.ugyfel : undefined;
   return (
     <div className="space-y-4">
-      <BackLink href="/app/jarmuvek" label="Járművek" />
-      <h1 className="page-title">Új jármű</h1>
+      <PageHeader color="gy" title="Új jármű" back={{ href: "/app/jarmuvek", label: "Járművek" }} />
       <VehicleForm customers={customers} defaultCustomerId={ugyfel} />
     </div>
   );

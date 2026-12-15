@@ -9,7 +9,8 @@ import { formatHuf, parseHuNumber } from "@/lib/format";
 import { UNITS } from "@/lib/units";
 import { tradeLabel } from "@/lib/trades";
 import { Spinner } from "@/components/ui";
-import { CheckIcon, ChevronLeftIcon, PlusIcon, TrashIcon, XIcon } from "@/components/icons";
+import { CheckIcon, PlusIcon, TrashIcon, XIcon } from "@/components/icons";
+import { ListHeading, Monogram, PageHeader, PIcon, Shape } from "@/components/panels";
 import { DictationPanel, type SuggestedItem } from "./dictation-panel";
 import { QuickCustomerForm } from "./quick-customer";
 import { useUnsavedGuard } from "@/components/use-unsaved-guard";
@@ -48,13 +49,6 @@ export type BuilderInitial = {
 
 type Step = 1 | 2 | 3;
 const STEPS = ["Kinek lesz?", "Mi a munka?", "Így kapja meg"] as const;
-const backCls =
-  "-ml-1.5 inline-flex min-h-11 items-center gap-1 rounded-lg px-1.5 text-base font-semibold text-ink-900 underline-offset-4 hover:underline";
-const groupH = "mx-1 mb-2 text-[15px] font-semibold tracking-normal text-ink-500 [font-stretch:100%]";
-const whiteBtn =
-  "btn min-h-[54px] w-full rounded-2xl bg-white hover:bg-[#fafaf8]";
-const stepBtn =
-  "h-11 w-11 rounded-xl bg-field text-center text-[22px] font-bold transition-transform duration-150 active:scale-95";
 
 let keySeq = 0;
 export const newKey = () => `l${Date.now().toString(36)}${(keySeq++).toString(36)}`;
@@ -75,6 +69,9 @@ export function QuoteBuilder({
   backLabel,
   eyebrow,
   notice,
+  trade,
+  startStep = 1,
+  autoDictate = false,
 }: {
   initial: BuilderInitial;
   catalog: CatalogOption[];
@@ -87,6 +84,11 @@ export function QuoteBuilder({
   backLabel: string;
   eyebrow?: string;
   notice?: ReactNode;
+  /** the user's trade, for the pattern of the orange header */
+  trade: string;
+  startStep?: 1 | 2 | 3;
+  /** "Bemondom" on the home page: open the work step with dictation running */
+  autoDictate?: boolean;
 }) {
   const router = useRouter();
   const [state, setState] = useState(initial);
@@ -101,7 +103,7 @@ export function QuoteBuilder({
   const [message, setMessage] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   // all three steps live in this one component, so going back and forth keeps every value
-  const [step, setStep] = useState<Step>(1);
+  const [step, setStep] = useState<Step>(startStep);
   const [openLines, setOpenLines] = useState<Set<string>>(() => new Set());
   const [customerQuery, setCustomerQuery] = useState("");
   const [moreOpen, setMoreOpen] = useState(false);
@@ -228,10 +230,11 @@ export function QuoteBuilder({
     ? customers.filter((c) => c.name.toLowerCase().includes(customerQuery.toLowerCase()))
     : customers;
 
+  // sticky only on the long item list; on the short steps it would cover the last field
   const goBar = (children: ReactNode) => (
-    <div className="sticky bottom-[calc(88px+env(safe-area-inset-bottom))] z-10 mt-6 space-y-2">
+    <div className={`${step === 2 ? "go" : "mt-[18px]"} space-y-2`}>
       {message && (
-        <p role="alert" className="status-bad rounded-xl bg-white px-4 py-3">
+        <p role="alert" className="status-bad rounded-[15px] bg-[#f4f4f1] px-4 py-3">
           {message}
         </p>
       )}
@@ -240,46 +243,45 @@ export function QuoteBuilder({
   );
 
   return (
-    <div>
-      {step > 1 ? (
-        <button type="button" onClick={() => go((step - 1) as Step)} className={backCls}>
-          <ChevronLeftIcon className="h-5 w-5" />
-          Vissza
-        </button>
-      ) : (
-        <Link href={backHref} className={backCls}>
-          <ChevronLeftIcon className="h-5 w-5" />
-          {backLabel}
-        </Link>
-      )}
-      <ol className="mt-3.5 mb-4 flex gap-1.5" aria-label="Lépések">
-        {STEPS.map((t, i) => {
-          const n = (i + 1) as Step;
-          return (
-            <li key={t} className="flex-1">
-              <button
-                type="button"
-                onClick={() => go(n)}
-                aria-current={n === step ? "step" : undefined}
-                aria-label={`${n}. lépés: ${t}`}
-                className="block w-full py-2"
-              >
-                <span className={`block h-1.5 rounded-full transition-colors duration-200 ${n <= step ? "bg-brand-600" : "bg-[#d3d3ce]"}`} />
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h1 className="page-title">{STEPS[step - 1]}</h1>
+    <div className="nar">
+      <PageHeader
+        color="or"
+        trade={trade}
+        title={STEPS[step - 1]}
+        backButton={
+          step > 1 ? (
+            <button type="button" onClick={() => go((step - 1) as Step)} className="bk">
+              <PIcon name="bk" />
+              Vissza
+            </button>
+          ) : (
+            <Link href={backHref} className="bk">
+              <PIcon name="bk" />
+              {backLabel}
+            </Link>
+          )
+        }
+      >
+        {eyebrow && <p className="pm mt-1">{eyebrow}</p>}
+        <ol className="steps" aria-label="Lépések">
+          {STEPS.map((t, i) => {
+            const n = (i + 1) as Step;
+            return (
+              <li key={t}>
+                <button type="button" onClick={() => go(n)} aria-current={n === step ? "step" : undefined} aria-label={`${n}. lépés: ${t}`}>
+                  <i className={n === step ? "c" : n < step ? "a" : ""} />
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </PageHeader>
       {notice}
 
       {step === 1 && (
-        <div className="mt-6 space-y-6">
+        <div>
           <section aria-labelledby="cust-h">
-            <h2 id="cust-h" className={groupH}>
-              Ügyfél
-            </h2>
+            <ListHeading id="cust-h">Ügyfeleid</ListHeading>
             {customers.length > 6 && (
               <input
                 className="input mb-2"
@@ -289,53 +291,51 @@ export function QuoteBuilder({
                 onChange={(e) => setCustomerQuery(e.target.value)}
               />
             )}
-            {customers.length > 0 && (
-              <ul className="hover-list max-h-[420px] overflow-y-auto" aria-label="Ügyfelek">
-                {shownCustomers.map((c) => {
-                  const on = c.id === state.customerId;
-                  return (
-                    <li key={c.id}>
-                      <button
-                        type="button"
-                        aria-pressed={on}
-                        onClick={() => set("customerId", on ? "" : c.id)}
-                        className={`hover-row flex w-full items-center justify-between gap-3 text-left ${on ? "bg-field" : ""}`}
-                      >
-                        <b className="font-semibold">{c.name}</b>
-                        {on && <CheckIcon className="h-6 w-6 shrink-0 text-ok" strokeWidth={2.6} />}
-                      </button>
-                    </li>
-                  );
-                })}
-                {shownCustomers.length === 0 && <li className="flex min-h-[60px] items-center px-4 text-ink-500">Nincs ilyen ügyfél.</li>}
-              </ul>
-            )}
-            {addingCustomer ? (
-              <div className="mt-2 rounded-[22px] bg-white p-2">
-                <QuickCustomerForm
-                  onCancel={() => setAddingCustomer(false)}
-                  onCreated={(c) => {
-                    setCustomers((list) => [...list, c].sort((a, b) => a.name.localeCompare(b.name, "hu")));
-                    set("customerId", c.id);
-                    setAddingCustomer(false);
-                  }}
-                />
-              </div>
-            ) : (
-              <button type="button" className={`${whiteBtn} mt-2`} onClick={() => setAddingCustomer(true)}>
-                <PlusIcon className="h-5 w-5" />
-                Új ügyfél
-              </button>
-            )}
+            <div className="ls max-h-[460px] overflow-y-auto">
+              {shownCustomers.map((c) => {
+                const on = c.id === state.customerId;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => set("customerId", on ? "" : c.id)}
+                    className={`hover-row ${on ? "bg-[#ebebe6]" : ""}`}
+                  >
+                    <Monogram name={c.name} />
+                    <b className="g [overflow-wrap:anywhere]">{c.name}</b>
+                    {on && <CheckIcon className="h-6 w-6 shrink-0 text-ok" strokeWidth={2.6} />}
+                  </button>
+                );
+              })}
+              {addingCustomer ? (
+                <div className="!block">
+                  <QuickCustomerForm
+                    onCancel={() => setAddingCustomer(false)}
+                    onCreated={(c) => {
+                      setCustomers((list) => [...list, c].sort((a, b) => a.name.localeCompare(b.name, "hu")));
+                      set("customerId", c.id);
+                      setAddingCustomer(false);
+                    }}
+                  />
+                </div>
+              ) : (
+                <button type="button" className="hover-row font-semibold" onClick={() => setAddingCustomer(true)}>
+                  <span className="av a2" aria-hidden="true">
+                    <PlusIcon className="h-5 w-5" />
+                  </span>
+                  Új ügyfél
+                </button>
+              )}
+            </div>
+            {customerQuery && shownCustomers.length === 0 && <p className="sm2 mx-1 mt-2">Nincs ilyen ügyfél.</p>}
             {errors.customerId && <p className="field-error">{errors.customerId}</p>}
           </section>
 
           {showVehicle && (
             <section aria-labelledby="veh-h">
-              <h2 id="veh-h" className={groupH}>
-                Jármű
-              </h2>
-              <div className="grid grid-cols-2 gap-2 rounded-[22px] bg-white p-4">
+              <ListHeading id="veh-h">Jármű</ListHeading>
+              <div className="grid grid-cols-2 gap-2 rounded-[24px] bg-[#f4f4f1] p-4">
                 <div>
                   <label htmlFor="vehicle" className="label">
                     Jármű
@@ -388,79 +388,73 @@ export function QuoteBuilder({
           )}
 
           <section>
-            <h2 className={groupH}>
+            <ListHeading>
               <label htmlFor="title">Munka megnevezése</label>
-            </h2>
-            <input
-              id="title"
-              className="input"
-              placeholder="pl. Fürdőszoba felújítás"
-              value={state.title}
-              onChange={(e) => set("title", e.target.value)}
-            />
+            </ListHeading>
+            <div className="rounded-[24px] bg-[#f4f4f1] p-2">
+              <input
+                id="title"
+                className="fi"
+                placeholder="pl. Fürdőszoba felújítás"
+                value={state.title}
+                onChange={(e) => set("title", e.target.value)}
+              />
+            </div>
             {errors.title && <p className="field-error">{errors.title}</p>}
           </section>
 
           {goBar(
-            <button type="button" className="btn-primary min-h-[54px] w-full rounded-2xl" onClick={() => go(2)}>
-              {customerName ? `Tovább, ${customerName}` : "Tovább"}
+            <button type="button" className="pbtn o f" onClick={() => go(2)}>
+              <span className="truncate">{customerName ? `Tovább, ${customerName}` : "Tovább"}</span>
             </button>,
           )}
         </div>
       )}
 
       {step === 2 && (
-        <div className="mt-6 space-y-6">
-          <DictationPanel onAccept={addSuggestions} />
+        <div className="mt-3">
+          <DictationPanel onAccept={addSuggestions} autoStart={autoDictate} />
 
           <section aria-labelledby="items-h">
-            <h2 id="items-h" className={groupH}>
-              Tételek ({state.lines.length})
-            </h2>
+            <ListHeading id="items-h">Tételek ({state.lines.length})</ListHeading>
             {errors.items && <p className="field-error mb-2">{errors.items}</p>}
             {state.lines.length === 0 ? (
-              <p className="rounded-[22px] bg-white px-4 py-4 text-ink-500">Diktáld be, vagy válassz az árlistából.</p>
+              <p className="rounded-[24px] bg-[#f4f4f1] px-4 py-5 text-[#5c5c59]">Mondd be, vagy válassz az árlistából.</p>
             ) : (
-              <ul className="hover-list">
+              <div className="ls">
                 {state.lines.map((l, i) => {
                   const t = lineTotals({ quantity: num(l.quantity), materialUnitPrice: num(l.material), laborUnitPrice: num(l.labor) });
                   const hasErr = ["name", "quantity", "materialUnitPrice", "laborUnitPrice"].some((f) => lineErr(i, f));
                   const open = openLines.has(l.key) || hasErr;
                   return (
-                    <li key={l.key} className="space-y-3 px-4 py-3">
-                      <div className="flex items-start justify-between gap-3">
-                        <span className="min-w-0">
-                          <b className="block font-semibold [overflow-wrap:anywhere]">{l.name || "Névtelen tétel"}</b>
-                          <span className="block text-[15px] text-ink-500">
+                    <div key={l.key} className="!block space-y-2">
+                      <div className="flex items-start gap-3">
+                        <span className="g min-w-0">
+                          <b className="[overflow-wrap:anywhere]">{l.name || "Névtelen tétel"}</b>
+                          <small>
                             {formatHuf(num(l.material) + num(l.labor))} / {l.unit || "egység"}
-                          </span>
+                          </small>
                         </span>
-                        <b className="shrink-0 whitespace-nowrap">{formatHuf(t.total)}</b>
+                        <b className="r">{formatHuf(t.total)}</b>
                       </div>
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="flex items-center gap-1">
-                          <button type="button" className={stepBtn} onClick={() => bump(l, -1)} aria-label={`${l.name || "Tétel"}: kevesebb`}>
+                        <span className="q">
+                          <button type="button" onClick={() => bump(l, -1)} aria-label={`${l.name || "Tétel"}: kevesebb`}>
                             −
                           </button>
                           <input
-                            className="h-11 w-16 rounded-lg bg-transparent text-center font-bold"
                             inputMode="decimal"
                             value={l.quantity}
                             aria-label={`${l.name || "Tétel"} mennyisége`}
                             onChange={(e) => setLine(l.key, { quantity: e.target.value })}
                           />
-                          <button type="button" className={stepBtn} onClick={() => bump(l, 1)} aria-label={`${l.name || "Tétel"}: több`}>
+                          <button type="button" onClick={() => bump(l, 1)} aria-label={`${l.name || "Tétel"}: több`}>
                             +
                           </button>
-                          <span className="ml-1 text-[15px] text-ink-500">{l.unit}</span>
+                          <small className="ml-1">{l.unit}</small>
                         </span>
                         <span className="flex items-center">
-                          <button
-                            type="button"
-                            className="btn-ghost"
-                            aria-expanded={open}
-                            onClick={() => toggleLine(l.key)}
-                          >
+                          <button type="button" className="btn-ghost" aria-expanded={open} onClick={() => toggleLine(l.key)}>
                             {open ? "Kész" : "Ár átírása"}
                           </button>
                           <button
@@ -475,7 +469,7 @@ export function QuoteBuilder({
                       </div>
                       {lineErr(i, "quantity") && <p className="field-error">{lineErr(i, "quantity")}</p>}
                       {open && (
-                        <div className="grid grid-cols-2 gap-2 rounded-2xl bg-field p-3">
+                        <div className="grid grid-cols-2 gap-2 rounded-2xl bg-white p-3">
                           <div className="col-span-2">
                             <label className="label" htmlFor={`${l.key}-name`}>
                               Tétel neve
@@ -493,13 +487,7 @@ export function QuoteBuilder({
                             <label className="label" htmlFor={`${l.key}-u`}>
                               Egység
                             </label>
-                            <input
-                              id={`${l.key}-u`}
-                              className="input"
-                              list="quote-units"
-                              value={l.unit}
-                              onChange={(e) => setLine(l.key, { unit: e.target.value })}
-                            />
+                            <input id={`${l.key}-u`} className="input" list="quote-units" value={l.unit} onChange={(e) => setLine(l.key, { unit: e.target.value })} />
                           </div>
                           <div>
                             <label className="label" htmlFor={`${l.key}-m`}>
@@ -529,23 +517,23 @@ export function QuoteBuilder({
                           </div>
                         </div>
                       )}
-                    </li>
+                    </div>
                   );
                 })}
-              </ul>
+              </div>
             )}
             <datalist id="quote-units">
               {UNITS.map((u) => (
                 <option key={u} value={u} />
               ))}
             </datalist>
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              <button type="button" className={whiteBtn} onClick={() => setPickerOpen(true)}>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <button type="button" className="pbtn" onClick={() => setPickerOpen(true)}>
                 Árlistából
               </button>
               <button
                 type="button"
-                className={whiteBtn}
+                className="pbtn"
                 onClick={() => {
                   const key = newKey();
                   addLines([{ key, name: "", unit: "db", quantity: "1", material: "0", labor: "0", catalogItemId: null }]);
@@ -558,46 +546,39 @@ export function QuoteBuilder({
           </section>
 
           {goBar(
-            <button
-              type="button"
-              className="btn-primary min-h-[54px] w-full rounded-2xl"
-              disabled={state.lines.length === 0}
-              onClick={() => go(3)}
-            >
-              {state.lines.length ? `Tovább, ${formatHuf(totals.gross)}` : "Adj hozzá legalább egy tételt"}
+            <button type="button" className="pbtn o f" disabled={state.lines.length === 0} onClick={() => go(3)}>
+              {state.lines.length ? `Tovább, ${formatHuf(totals.gross)}` : "Válassz legalább egy tételt"}
             </button>,
           )}
         </div>
       )}
 
       {step === 3 && (
-        <div className="mt-6">
-          <div className="rounded-[22px] bg-white px-4" aria-label="Összesítés">
-            <button type="button" onClick={() => go(1)} className="flex min-h-[60px] w-full items-center justify-between gap-3 py-3 text-left">
-              <span className="min-w-0">
-                <span className="block text-[15px] text-ink-500">Ügyfél</span>
-                <b className="block font-semibold">{customerName ?? "Nincs megadva"}</b>
-                {vehicleLabel && <span className="block text-[15px] text-ink-500">{vehicleLabel}</span>}
+        <div>
+          <ListHeading>Ügyfél</ListHeading>
+          <div className="ls">
+            <button type="button" onClick={() => go(1)} className="hover-row">
+              {customerName ? <Monogram name={customerName} /> : null}
+              <span className="g min-w-0">
+                <b className="[overflow-wrap:anywhere]">{customerName ?? "Nincs megadva"}</b>
+                {(vehicleLabel || state.title) && <small>{[state.title, vehicleLabel].filter(Boolean).join(", ")}</small>}
               </span>
-              <span className="shrink-0 text-[15px] text-ink-500 underline underline-offset-4">Módosítás</span>
+              <small className="underline underline-offset-4">Módosítás</small>
             </button>
-            {state.title && (
-              <div className="border-t border-line py-3">
-                <span className="block text-[15px] text-ink-500">Munka</span>
-                <b className="block font-semibold">{state.title}</b>
-              </div>
-            )}
+          </div>
+          <ListHeading>Tételek</ListHeading>
+          <div className="ls" aria-label="Összesítés">
             {state.lines.map((l) => {
               const t = lineTotals({ quantity: num(l.quantity), materialUnitPrice: num(l.material), laborUnitPrice: num(l.labor) });
               return (
-                <div key={l.key} className="flex items-center justify-between gap-3 border-t border-line py-3">
-                  <span className="min-w-0">
-                    <b className="block font-semibold [overflow-wrap:anywhere]">{l.name || "Névtelen tétel"}</b>
-                    <span className="block text-[15px] text-ink-500">
+                <div key={l.key}>
+                  <span className="g min-w-0">
+                    <b className="[overflow-wrap:anywhere]">{l.name || "Névtelen tétel"}</b>
+                    <small>
                       {l.quantity} {l.unit} × {formatHuf(num(l.material) + num(l.labor))}
-                    </span>
+                    </small>
                   </span>
-                  <b className="shrink-0 whitespace-nowrap">{formatHuf(t.total)}</b>
+                  <b className="r">{formatHuf(t.total)}</b>
                 </div>
               );
             })}
@@ -606,27 +587,28 @@ export function QuoteBuilder({
             {totals.discount > 0 && <Row label={`Kedvezmény (${totals.discountPercent}%)`} value={`−${formatHuf(totals.discount)}`} />}
             <Row label="Nettó összesen" value={formatHuf(totals.net)} />
             <Row label={vatLabel(vat.mode, vat.rate)} value={vat.mode === "AAM" ? "nincs" : formatHuf(totals.vat)} />
-            <p className="total pb-4 text-lg">
-              <span>Fizetendő</span>
-              <b className="big text-[28px]">{formatHuf(totals.gross)}</b>
-            </p>
           </div>
+          <section className="pn c-nv mt-3">
+            <Shape color="nv" size={130} />
+            <h2>Fizetendő</h2>
+            <strong className="pbig block text-[clamp(32px,10vw,42px)] [overflow-wrap:anywhere]">{formatHuf(totals.gross)}</strong>
+          </section>
 
           <details
-            className="mt-3 rounded-[22px] bg-white"
+            className="dt"
             open={moreOpen || !!errors.discountPercent || !!errors.validUntil || !!errors.notes}
             onToggle={(e) => setMoreOpen(e.currentTarget.open)}
           >
-            <summary className="flex min-h-[60px] cursor-pointer items-center px-4 font-semibold">Kedvezmény, határidő, megjegyzés</summary>
+            <summary>Kedvezmény, határidő, megjegyzés</summary>
             <div className="space-y-4 px-4 pb-4">
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label htmlFor="discount" className="label">
+                  <label htmlFor="discount" className="text-[15px] font-semibold">
                     Kedvezmény (%)
                   </label>
                   <input
                     id="discount"
-                    className="input"
+                    className="fi mt-1.5"
                     inputMode="decimal"
                     value={state.discountPercent}
                     onChange={(e) => set("discountPercent", e.target.value)}
@@ -634,27 +616,21 @@ export function QuoteBuilder({
                   {errors.discountPercent && <p className="field-error">{errors.discountPercent}</p>}
                 </div>
                 <div>
-                  <label htmlFor="valid" className="label">
+                  <label htmlFor="valid" className="text-[15px] font-semibold">
                     Érvényes eddig
                   </label>
-                  <input
-                    id="valid"
-                    type="date"
-                    className="input"
-                    value={state.validUntil}
-                    onChange={(e) => set("validUntil", e.target.value)}
-                  />
+                  <input id="valid" type="date" className="fi mt-1.5" value={state.validUntil} onChange={(e) => set("validUntil", e.target.value)} />
                   {errors.validUntil && <p className="field-error">{errors.validUntil}</p>}
                 </div>
               </div>
               <div>
-                <label htmlFor="notes" className="label">
+                <label htmlFor="notes" className="text-[15px] font-semibold">
                   Megjegyzés az ügyfélnek
                 </label>
                 <textarea
                   id="notes"
                   rows={3}
-                  className="input py-3"
+                  className="fi mt-1.5"
                   placeholder="pl. Az anyagot a megrendelő biztosítja. Kezdés egyeztetés szerint."
                   value={state.notes}
                   onChange={(e) => set("notes", e.target.value)}
@@ -664,10 +640,10 @@ export function QuoteBuilder({
             </div>
           </details>
 
-          <p className="mx-1 mt-4 text-[15px] text-ink-500">Mentés után küldheted el az ügyfélnek, linkben vagy PDF-ben.</p>
+          <p className="sm2 mx-1 mt-4">Mentés után küldheted el az ügyfélnek, linkben vagy PDF-ben.</p>
 
           {goBar(
-            <button type="button" className="btn-primary min-h-[54px] w-full rounded-2xl" onClick={submit} disabled={pending}>
+            <button type="button" className="pbtn o f" onClick={submit} disabled={pending}>
               {pending ? (
                 <>
                   <Spinner /> Mentés…
@@ -696,9 +672,9 @@ export function QuoteBuilder({
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between gap-4 border-t border-line py-2.5 text-ink-500">
-      <span>{label}</span>
-      <span className="whitespace-nowrap">{value}</span>
+    <div className="!min-h-[48px] text-[15px] text-[#5c5c59]">
+      <span className="g">{label}</span>
+      <span className="r">{value}</span>
     </div>
   );
 }

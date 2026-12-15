@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { requireUser } from "@/lib/auth";
 import { logout } from "@/app/(auth)/actions";
 import { db } from "@/lib/db";
-import { BackLink } from "@/components/back-link";
+import { ListHeading, PageHeader } from "@/components/panels";
 import { tradeLabel } from "@/lib/trades";
 import { vatLabel } from "@/lib/calc";
 import { subscriptionState } from "@/lib/subscription";
@@ -17,7 +17,7 @@ const rowCls = "hover-row flex items-center justify-between gap-3";
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="mx-1 mt-6 mb-2 text-[15px] font-semibold tracking-normal text-ink-500 [font-stretch:100%]">{title}</h2>
+      <ListHeading>{title}</ListHeading>
       <ul className="hover-list">{children}</ul>
     </section>
   );
@@ -27,8 +27,8 @@ function Row({ href, label, value }: { href: string; label: string; value?: Reac
   return (
     <li>
       <Link href={href} className={rowCls}>
-        <b className="font-semibold">{label}</b>
-        {value != null && <span className="min-w-0 truncate text-right text-[15px] text-ink-500">{value}</span>}
+        <b className="min-w-0 flex-1 font-semibold">{label}</b>
+        {value != null && <span className="max-w-[55%] text-right text-[15px] [overflow-wrap:anywhere] text-[#5c5c59]">{value}</span>}
       </Link>
     </li>
   );
@@ -48,8 +48,7 @@ export default async function SettingsPage() {
   const sub = subscriptionState(user);
   return (
     <div>
-      <BackLink href="/app" label="Kezdőlap" />
-      <h1 className="page-title">Beállítások</h1>
+      <PageHeader color="gy" title="Beállítások" />
 
       <Group title="Céged">
         <Row href="/app/profil/cegadatok" label="Név és cégadatok" value={user.companyName || user.name || "Nincs megadva"} />

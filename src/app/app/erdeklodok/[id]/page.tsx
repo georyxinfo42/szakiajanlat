@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/panels";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
@@ -8,7 +9,6 @@ import { isTradeId, tradeLabel } from "@/lib/trades";
 import { bandDisplay } from "@/lib/calculator/band";
 import { TEMPLATES } from "@/lib/calculator/templates";
 import { LEAD_STATUSES, LEAD_STATUS_LABELS, parseDraftItems, parseJsonObject, type LeadStatus } from "@/lib/leads";
-import { BackLink } from "@/components/back-link";
 import { ConfirmForm, SubmitButton } from "@/components/ui";
 import { deleteLead, makeQuoteFromLead, setLeadStatus } from "../actions";
 
@@ -33,18 +33,18 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
 
   return (
     <div className="space-y-4">
-      <BackLink href="/app/erdeklodok" label="Érdeklődők" />
       {sp.hiba === "1" && (
         <p role="alert" className="status-bad">
           Nem sikerült ajánlatot készíteni. Próbáld újra.
         </p>
       )}
       <section className="space-y-1">
-        <p className="eyebrow">
-          {tradeLabel(lead.trade)} · {formatDateTime(lead.createdAt)}
-        </p>
-        <h1 className="page-title">{lead.name}</h1>
-        <p className="text-ink-500">{[lead.city, lead.email].filter(Boolean).join(" · ")}</p>
+        <PageHeader color="ye" title={lead.name} back={{ href: "/app/erdeklodok", label: "Érdeklődők" }}>
+          <p className="pm mt-2">
+            {tradeLabel(lead.trade)} · {formatDateTime(lead.createdAt)}
+          </p>
+          <p className="pm">{[lead.city, lead.email].filter(Boolean).join(" · ")}</p>
+        </PageHeader>
         <div className="panel-dark panel-pad mt-5 rounded-[20px]">
           <p className="text-[15px] text-white/70">Ezt az ársávot látta:</p>
           <p className="mt-1 text-[26px] leading-tight font-[750] tabular-nums md:text-[32px]">{bandDisplay(lead.bandMin, lead.bandMax).text}</p>

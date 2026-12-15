@@ -1,54 +1,61 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ComponentType, ReactNode, SVGProps } from "react";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { checkInspectionReminders } from "@/lib/notifications";
 import { anonymizeOldLeads } from "@/lib/leads";
 import { waitingNote } from "@/lib/status";
 import { totalsOf } from "@/lib/quotes";
-import { formatHuf } from "@/lib/format";
+import { formatDateTime, formatHuf } from "@/lib/format";
 import { quoteReminderMessage } from "@/lib/messages";
 import { customerLink, getBaseUrl } from "@/lib/url";
-import { tradeLabel } from "@/lib/trades";
-import { CarIcon, DocIcon, InboxIcon, ListIcon, PlusIcon, UsersIcon } from "@/components/icons";
+import { isTradeId } from "@/lib/trades";
+import { TEMPLATES, estimate } from "@/lib/calculator/templates";
+import { bandDisplay } from "@/lib/calculator/band";
+import { calculatorHealth, customerVatRate, loadCalculatorItems, priceMap } from "@/lib/calculator/setup";
+import { initials, PIcon, Shape, TradePattern } from "@/components/panels";
 import { ReminderButton } from "./reminder-button";
+import { HomeCalc } from "./home-calc";
 
 export const metadata: Metadata = { title: "Kezdőlap" };
 
-type Icon = ComponentType<SVGProps<SVGSVGElement>>;
+/** The slider of the calculator panel: bands for the template's first quantity question. */
+async function calculatorPreview(user: Awaited<ReturnType<typeof requireUser>>) {
+  const calc = await db.calculator.findFirst({
+    where: { userId: user.id, enabled: true },
+    orderBy: { updatedAt: "desc" },
+  });
+  if (!calc || !isTradeId(calc.trade)) return null;
+  const rows = await loadCalculatorItems(calc.id, calc.trade);
+  if (calculatorHealth(calc.trade, rows).missing.length) return null;
+  const t = TEMPLATES[calc.trade];
+  const prices = priceMap(rows);
+  const vat = customerVatRate(user);
+  const band = (a: Record<string, string>) => {
+    const e = estimate(t, a, (k) => prices[k] ?? 0, vat);
+    return bandDisplay(e.min, e.max).text;
+  };
+  const q = t.questions.find((x) => x.kind === "range" && (!x.show || x.show(t.defaults)));
+  if (!q || q.kind !== "range") return { values: [0], texts: [band(t.defaults)], unit: "", start: 0 };
+  let values: number[] = [];
+  for (let v = q.min; v <= q.max + 1e-9; v += q.step) values.push(Math.round(v * 100) / 100);
+  if (values.length > 60) {
+    const n = values.length;
+    values = Array.from({ length: 60 }, (_, i) => values[Math.round((i * (n - 1)) / 59)]);
+  }
+  const def = Number(t.defaults[q.id]);
+  const start = Math.max(0, values.findIndex((v) => v >= def));
+  return { values, texts: values.map((v) => band({ ...t.defaults, [q.id]: String(v) })), unit: q.unit, start };
+}
 
-const CalcIcon: Icon = (p) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden {...p}>
-    <rect x="5" y="3" width="14" height="18" rx="2" />
-    <path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" />
-  </svg>
-);
-const SlidersIcon: Icon = (p) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden {...p}>
-    <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
-    <circle cx="15" cy="7" r="2" />
-    <circle cx="9" cy="17" r="2" />
-  </svg>
-);
-
-const tileCls =
-  "relative flex min-h-[132px] flex-col justify-between rounded-[24px] p-4 transition-transform duration-150 active:scale-[0.97] sm:min-h-[150px]";
-
-function Tile({ href, Icon, title, sub, badge }: { href: string; Icon: Icon; title: string; sub: ReactNode; badge?: number }) {
+function Empty({ text, href, cta }: { text: string; href: string; cta: string }) {
   return (
-    <Link href={href} className={`${tileCls} bg-white hover:bg-[#fafaf8]`}>
-      <Icon className="h-[26px] w-[26px]" />
-      {badge ? (
-        <span className="absolute top-3.5 right-3.5 min-w-[26px] rounded-xl bg-brand-600 px-2 text-center text-[15px] leading-[26px] font-bold">
-          {badge} új
-        </span>
-      ) : null}
-      <span>
-        <b className="block text-lg leading-tight font-bold tracking-[-0.01em]">{title}</b>
-        <span className="text-[15px] text-ink-500">{sub}</span>
-      </span>
-    </Link>
+    <>
+      <p className="mt-3 mb-4 max-w-[30ch] text-[17px] font-semibold">{text}</p>
+      <Link href={href} className="pbtn">
+        {cta}
+      </Link>
+    </>
   );
 }
 
@@ -56,116 +63,258 @@ export default async function DashboardPage() {
   const user = await requireUser();
   await checkInspectionReminders(user.id);
   await anonymizeOldLeads(user.id);
-  const [newLeads, unread, all, customerCount, catalogCount, calcOn, vehicleCount] = await Promise.all([
-    db.lead.count({ where: { userId: user.id, readAt: null } }),
-    db.notification.findMany({ where: { userId: user.id, readAt: null }, orderBy: { createdAt: "desc" }, take: 5 }),
-    db.quote.findMany({
-      where: { userId: user.id },
-      select: {
-        id: true,
-        number: true,
-        title: true,
-        status: true,
-        sentAt: true,
-        openedAt: true,
-        reminderSentAt: true,
-        createdAt: true,
-        publicToken: true,
-        discountPercent: true,
-        vatMode: true,
-        vatRate: true,
-        items: { select: { quantity: true, materialUnitPrice: true, laborUnitPrice: true } },
-        customer: { select: { name: true, phone: true, email: true } },
-      },
-      orderBy: { createdAt: "desc" },
-    }),
-    db.customer.count({ where: { userId: user.id } }),
-    db.catalogItem.count({ where: { userId: user.id, active: true } }),
-    db.calculator.count({ where: { userId: user.id, enabled: true } }),
-    db.vehicle.count({ where: { userId: user.id } }),
-  ]);
-  const waiting = all
-    .filter((q) => q.status === "SENT" || q.status === "OPENED")
-    .map((q) => ({ ...q, gross: totalsOf(q).gross }))
-    // oldest first: the ones waiting longest need a reminder first
-    .sort((a, b) => (a.sentAt ?? a.createdAt).getTime() - (b.sentAt ?? b.createdAt).getTime());
+  const [newLeads, lead, unreadCount, unread, waitingRaw, quoteCount, customers, customerCount, catalog, catalogCount, vehicleCount, calc] =
+    await Promise.all([
+      db.lead.count({ where: { userId: user.id, readAt: null } }),
+      db.lead
+        .findFirst({ where: { userId: user.id, readAt: null, anonymizedAt: null }, orderBy: { createdAt: "desc" } })
+        .then((l) => l ?? db.lead.findFirst({ where: { userId: user.id, anonymizedAt: null }, orderBy: { createdAt: "desc" } })),
+      db.notification.count({ where: { userId: user.id, readAt: null } }),
+      db.notification.findMany({ where: { userId: user.id, readAt: null }, orderBy: { createdAt: "desc" }, take: 3 }),
+      db.quote.findMany({
+        where: { userId: user.id, status: { in: ["SENT", "OPENED"] } },
+        select: {
+          id: true,
+          number: true,
+          title: true,
+          status: true,
+          sentAt: true,
+          openedAt: true,
+          reminderSentAt: true,
+          createdAt: true,
+          publicToken: true,
+          discountPercent: true,
+          vatMode: true,
+          vatRate: true,
+          items: { select: { quantity: true, materialUnitPrice: true, laborUnitPrice: true } },
+          customer: { select: { name: true, phone: true, email: true } },
+        },
+      }),
+      db.quote.count({ where: { userId: user.id } }),
+      db.customer.findMany({ where: { userId: user.id }, select: { name: true }, orderBy: { createdAt: "desc" }, take: 3 }),
+      db.customer.count({ where: { userId: user.id } }),
+      db.catalogItem.findMany({
+        where: { userId: user.id, active: true },
+        select: { name: true, unit: true, materialPrice: true, laborPrice: true, trade: true },
+        orderBy: { name: "asc" },
+      }),
+      db.catalogItem.count({ where: { userId: user.id, active: true } }),
+      db.vehicle.count({ where: { userId: user.id } }),
+      calculatorPreview(user),
+    ]);
+  const waiting = waitingRaw
+    .map((q) => ({ ...q, gross: totalsOf(q).gross, note: waitingNote(q) }))
+    // the ones needing a reminder first, then the longest waiting
+    .sort((a, b) => Number(b.note.late) - Number(a.note.late) || (a.sentAt ?? a.createdAt).getTime() - (b.sentAt ?? b.createdAt).getTime());
   const waitingSum = waiting.reduce((s, q) => s + q.gross, 0);
-  const late = waiting.filter((q) => waitingNote(q).late);
+  const priceItems = [...catalog.filter((c) => c.trade === user.trade), ...catalog.filter((c) => c.trade !== user.trade)].slice(0, 2);
   const base = await getBaseUrl();
   const seller = user.companyName || user.name;
   const showVehicles = user.trade === "autoszerelo" || vehicleCount > 0;
-  const hasTodo = late.length > 0 || unread.length > 0;
 
   return (
-    <div>
-      <h1 className="sr-only">Kezdőlap</h1>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Link href="/app/ajanlatok/uj" className={`${tileCls} col-span-2 bg-brand-600 hover:bg-[#ff8640]`}>
-          <PlusIcon className="h-[38px] w-[38px]" strokeWidth={2.6} />
-          <b className="display text-[26px]">Új ajánlat</b>
-        </Link>
-        <Link href="/app/ajanlatok" className={`${tileCls} col-span-2 bg-ink-900 text-white`}>
-          <span className="text-[15px] text-[#bbb]">Válaszra vár</span>
-          <span>
-            <strong className="display block text-[clamp(34px,10vw,44px)] leading-none whitespace-nowrap">{formatHuf(waitingSum)}</strong>
-            <span className="text-[15px] text-[#bbb]">{waiting.length} ajánlat</span>
-          </span>
-        </Link>
-        <Tile href="/app/ajanlatok" Icon={DocIcon} title="Ajánlatok" sub={`${all.length} ajánlat`} />
-        <Tile href="/app/erdeklodok" Icon={InboxIcon} title="Érdeklődők" sub="Kalkulátorból" badge={newLeads} />
-        <Tile href="/app/ugyfelek" Icon={UsersIcon} title="Ügyfelek" sub={`${customerCount} ügyfél`} />
-        <Tile href="/app/arlista" Icon={ListIcon} title="Árlista" sub={`${catalogCount} tétel`} />
-        <Tile
-          href="/app/kalkulator"
-          Icon={CalcIcon}
-          title="Kalkulátor"
-          sub={calcOn > 0 ? <span className="status-ok">Bekapcsolva</span> : "Kikapcsolva"}
-        />
-        {showVehicles && <Tile href="/app/jarmuvek" Icon={CarIcon} title="Járművek" sub={`${vehicleCount} jármű`} />}
-        <Tile href="/app/profil" Icon={SlidersIcon} title="Beállítások" sub={seller || tradeLabel(user.trade)} />
-      </div>
-
-      <h2 className="mx-1 mt-6 mb-2 text-[15px] font-semibold tracking-normal text-ink-500 [font-stretch:100%]">Teendő</h2>
-      <ul className="hover-list" aria-label="Teendő">
-        {late.map((q) => {
-          const note = waitingNote(q);
-          return (
-            <li key={q.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
-              <Link href={`/app/ajanlatok/${q.id}`} className="min-w-0 flex-1">
-                <b className="block truncate font-semibold">{q.customer?.name ?? (q.title || q.number)}</b>
-                <span className="block text-[15px] status-late">
-                  {formatHuf(q.gross)}, {note.text}
-                </span>
-              </Link>
-              <ReminderButton
-                quoteId={q.id}
-                message={quoteReminderMessage({
-                  customerName: q.customer?.name,
-                  number: q.number,
-                  link: customerLink(base, q.publicToken),
-                  seller,
-                })}
-                subject={`Emlékeztető: árajánlat ${q.number}`}
-                phone={q.customer?.phone ?? ""}
-                email={q.customer?.email ?? ""}
-              />
-            </li>
-          );
-        })}
-        {unread.map((n) => (
-          <li key={n.id}>
-            <a href={`/app/ertesitesek/${n.id}`} className="hover-row flex items-center font-semibold">
-              {n.message}
-            </a>
-          </li>
-        ))}
-        {!hasTodo && <li className="flex min-h-[60px] items-center px-4 text-ink-500">Most nincs teendőd.</li>}
-        <li>
-          <Link href="/app/ertesitesek" className="hover-row flex items-center font-semibold">
-            Összes értesítés
+    <div className="home">
+      <section className="pn c-or hero w2">
+        <TradePattern trade={user.trade} />
+        <h1 className="pbig">
+          Új
+          <br />
+          ajánlat
+        </h1>
+        <div>
+          <Link href="/app/ajanlatok/uj?diktal=1" className="pbtn">
+            <PIcon name="mic" />
+            Bemondom
           </Link>
-        </li>
-      </ul>
+          <Link href="/app/ajanlatok/uj" className="pbtn w">
+            Beírom
+          </Link>
+        </div>
+      </section>
+
+      <section className="pn c-nv w2">
+        <Shape color="nv" size={190} />
+        <h2>
+          <Link href="/app/ajanlatok" className="stretch">
+            Válaszra vár
+          </Link>
+        </h2>
+        {waiting.length > 0 ? (
+          <>
+            <strong className="pbig sum">{formatHuf(waitingSum)}</strong>
+            <ul>
+              {waiting.slice(0, 2).map((q) => (
+                <li key={q.id}>
+                  <Link href={`/app/ajanlatok/${q.id}`} className="min-w-0">
+                    <b className="block truncate">{q.customer?.name ?? (q.title || q.number)}</b>
+                    <span className="pm">
+                      {formatHuf(q.gross)}, {q.note.text.toLowerCase()}
+                    </span>
+                  </Link>
+                  {q.note.late && (
+                    <ReminderButton
+                      quoteId={q.id}
+                      message={quoteReminderMessage({
+                        customerName: q.customer?.name,
+                        number: q.number,
+                        link: customerLink(base, q.publicToken),
+                        seller,
+                      })}
+                      subject={`Emlékeztető: árajánlat ${q.number}`}
+                      phone={q.customer?.phone ?? ""}
+                      email={q.customer?.email ?? ""}
+                    />
+                  )}
+                </li>
+              ))}
+            </ul>
+            {waiting.length > 2 && (
+              <p className="pm relative mt-1">
+                és még {waiting.length - 2} ajánlat
+              </p>
+            )}
+          </>
+        ) : quoteCount === 0 ? (
+          <>
+            <p className="mt-3 mb-4 max-w-[30ch] text-[17px] font-semibold">Itt látod, mennyi pénz vár az ügyfeleid válaszára.</p>
+            <Link href="/app/ajanlatok/uj" className="pbtn o">
+              Első ajánlat
+            </Link>
+          </>
+        ) : (
+          <>
+            <p className="mt-3 mb-4 max-w-[30ch] text-[17px] font-semibold">Most egyik ajánlatod sem vár válaszra.</p>
+            <Link href="/app/ajanlatok" className="pbtn w">
+              Ajánlatok
+            </Link>
+          </>
+        )}
+      </section>
+
+      <section className="pn c-ye w2">
+        <Shape color="ye" size={165} />
+        {newLeads > 0 && <span className="dot">{newLeads} új</span>}
+        <h2>
+          <Link href="/app/erdeklodok" className="stretch">
+            Érdeklődők
+          </Link>
+        </h2>
+        {lead ? (
+          <>
+            <p className="pbig lt">{lead.name}</p>
+            <p className="pm">
+              {[isTradeId(lead.trade) ? TEMPLATES[lead.trade].quoteTitle : "", lead.city, formatDateTime(lead.createdAt)].filter(Boolean).join(", ")}
+            </p>
+            <Link href={`/app/erdeklodok/${lead.id}`} className="pbtn f mt-5">
+              Ajánlat neki
+            </Link>
+          </>
+        ) : (
+          <Empty text="Ha valaki kitölti a kalkulátorodat, itt jelenik meg." href="/app/kalkulator" cta="Kalkulátor" />
+        )}
+      </section>
+
+      <section className="pn c-bl w2">
+        <Shape color="bl" size={140} />
+        <h2>
+          <Link href="/app/kalkulator" className="stretch">
+            Kalkulátor
+          </Link>
+        </h2>
+        {calc ? (
+          <HomeCalc {...calc} />
+        ) : (
+          <Empty text="Egy link, ahol az ügyfél a te áraidból látja, kb. mennyibe kerül a munka." href="/app/kalkulator" cta="Beállítom" />
+        )}
+      </section>
+
+      <section className="pn c-pi w2s">
+        <Shape color="pi" size={120} />
+        <h2>
+          <Link href="/app/ugyfelek" className="stretch">
+            Ügyfelek
+          </Link>
+        </h2>
+        {customerCount > 0 ? (
+          <>
+            <div className="avs">
+              {customers.map((c, i) => (
+                <span key={i} className={`av a${i}`} aria-hidden="true">
+                  {initials(c.name)}
+                </span>
+              ))}
+            </div>
+            <p className="pm">{customerCount} ügyfél</p>
+          </>
+        ) : (
+          <Empty text="Még nincs ügyfeled." href="/app/ugyfelek/uj" cta="Új ügyfél" />
+        )}
+      </section>
+
+      <section className="pn c-gr w2s">
+        <Shape color="gr" size={110} />
+        <h2>
+          <Link href="/app/arlista" className="stretch">
+            Árlista
+          </Link>
+        </h2>
+        {catalogCount > 0 ? (
+          <>
+            <div className="mini">
+              {priceItems.map((c) => (
+                <p key={c.name}>
+                  {c.name}
+                  <b>
+                    {formatHuf(c.materialPrice + c.laborPrice)} / {c.unit}
+                  </b>
+                </p>
+              ))}
+            </div>
+            <p className="pm mt-1">{catalogCount} tétel</p>
+          </>
+        ) : (
+          <Empty text="Még üres az árlistád." href="/app/arlista" cta="Árlista" />
+        )}
+      </section>
+
+      <section className={`pn c-gy ${showVehicles ? "w2s" : "w2"}`}>
+        <Shape color="gy" size={110} />
+        {unreadCount > 0 && <span className="dot">{unreadCount} új</span>}
+        <h2>
+          <Link href="/app/ertesitesek" className="stretch">
+            Értesítések
+          </Link>
+        </h2>
+        {unread.length > 0 ? (
+          <div className="mini">
+            {unread.map((n) => (
+              <p key={n.id} className="relative z-[1]">
+                <a href={`/app/ertesitesek/${n.id}`} className="block truncate font-semibold">
+                  {n.message}
+                </a>
+              </p>
+            ))}
+          </div>
+        ) : (
+          <Empty text="Itt látod, ha valaki megnyitja vagy elfogadja az ajánlatodat." href="/app/ertesitesek" cta="Értesítések" />
+        )}
+      </section>
+
+      {showVehicles && (
+        <section className="pn c-gy w2s">
+          <Shape color="gy" size={110} />
+          <h2>
+            <Link href="/app/jarmuvek" className="stretch">
+              Járművek
+            </Link>
+          </h2>
+          {vehicleCount > 0 ? (
+            <p className="pbig lt">{vehicleCount} jármű</p>
+          ) : (
+            <Empty text="Itt tartod számon az autókat és a műszaki vizsgát." href="/app/jarmuvek/uj" cta="Új jármű" />
+          )}
+        </section>
+      )}
     </div>
   );
 }

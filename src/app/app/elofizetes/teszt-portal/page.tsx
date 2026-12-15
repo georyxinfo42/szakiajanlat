@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/panels";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { getPaymentProvider } from "@/lib/payments";
 import { formatDate } from "@/lib/format";
 import { LIVE_STATUSES } from "@/lib/billing/types";
-import { BackLink } from "@/components/back-link";
 import { SubmitButton } from "@/components/ui";
 import { testTool } from "../actions";
 
@@ -19,8 +19,7 @@ export default async function TestPortalPage() {
   const live = !!sub?.stripeSubscriptionId && LIVE_STATUSES.has(sub.status);
   return (
     <div className="space-y-6">
-      <BackLink href="/app/elofizetes" label="Előfizetés" />
-      <h1 className="page-title">Teszt portál</h1>
+      <PageHeader color="gy" title="Teszt portál" back={{ href: "/app/elofizetes", label: "Előfizetés" }} />
       <p className="text-ink-500">Élesben itt a Stripe oldala nyílik meg: kártyacsere, lemondás, Stripe-számlák.</p>
       {!live || !sub ? (
         <p>Nincs élő előfizetés.</p>

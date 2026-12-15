@@ -1,14 +1,14 @@
 import { statusLabel } from "@/lib/quote-number";
 
-/** Status as a coloured word in the row (no pill). */
-const STYLES: Record<string, string> = {
-  DRAFT: "text-ink-500",
-  SENT: "text-ink-900",
-  OPENED: "text-brand-700",
-  ACCEPTED: "text-ok",
-  REJECTED: "text-bad",
+/** Status as shape + colour + word (PANEL-MINTA-2): half pill sent, corner late, dot accepted. */
+const SHAPE: Record<string, string> = {
+  DRAFT: "dr",
+  SENT: "sent",
+  OPENED: "sent",
+  ACCEPTED: "ok",
+  REJECTED: "no",
 };
 
-export function StatusBadge({ status }: { status: string }) {
-  return <span className={`shrink-0 text-sm font-semibold ${STYLES[status] ?? STYLES.DRAFT}`}>{statusLabel(status)}</span>;
+export function StatusBadge({ status, late, text }: { status: string; late?: boolean; text?: string }) {
+  return <span className={`s shrink-0 ${late ? "late" : (SHAPE[status] ?? "dr")}`}>{text ?? statusLabel(status)}</span>;
 }

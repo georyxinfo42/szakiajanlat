@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Monogram, PageHeader } from "@/components/panels";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -8,7 +9,6 @@ import { QUOTE_STATUSES, statusLabel } from "@/lib/quote-number";
 import { StatusBadge } from "@/components/status-badge";
 import { waitingNote } from "@/lib/status";
 import { computeStats, periodStart, type StatsPeriod } from "@/lib/stats";
-import { BackLink } from "@/components/back-link";
 
 const PERIODS: { id: StatsPeriod; label: string }[] = [
   { id: "honap", label: "Ez a hónap" },
@@ -71,11 +71,8 @@ export default async function QuotesPage({ searchParams }: PageProps<"/app/ajanl
 
   return (
     <div className="space-y-5">
-      <div>
-        <BackLink href="/app" label="Kezdőlap" />
-        <h1 className="page-title">Ajánlatok</h1>
-      </div>
-      <nav className="-mx-4 flex gap-4 overflow-x-auto px-4" aria-label="Szűrés állapot szerint">
+      <PageHeader color="nv" title="Ajánlatok" />
+      <nav className="-mx-4 flex gap-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Szűrés állapot szerint">
         {["", ...QUOTE_STATUSES].map((s) => (
           <Link
             key={s || "all"}
@@ -103,14 +100,17 @@ export default async function QuotesPage({ searchParams }: PageProps<"/app/ajanl
             const late = waitingNote(qq).late;
             return (
               <li key={qq.id}>
-                <Link href={`/app/ajanlatok/${qq.id}`} className="hover-row grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5">
-                  <b className="truncate text-[17px] font-semibold">{qq.customer?.name ?? (qq.title || "Névtelen munka")}</b>
-                  <b className="text-[17px] font-bold whitespace-nowrap tabular-nums">{formatHuf(totalsOf(qq).gross)}</b>
-                  <span className="truncate text-[15px] text-ink-500">
-                    {qq.number} · {qq.customer ? qq.title || "Névtelen munka" : formatDate(qq.createdAt)}
+                <Link href={`/app/ajanlatok/${qq.id}`} className="hover-row flex items-center gap-3">
+                  <Monogram name={qq.customer?.name ?? (qq.title || "?")} />
+                  <span className="min-w-0 flex-1">
+                    <b className="block truncate font-semibold">{qq.customer?.name ?? (qq.title || "Névtelen munka")}</b>
+                    <span className="sm2 truncate">
+                      {qq.number} · {qq.customer ? qq.title || "Névtelen munka" : formatDate(qq.createdAt)}
+                    </span>
                   </span>
-                  <span className="text-right">
-                    {late ? <span className="status-late text-sm">Emlékeztess</span> : <StatusBadge status={qq.status} />}
+                  <span className="flex shrink-0 flex-col items-end">
+                    <b className="font-bold whitespace-nowrap tabular-nums">{formatHuf(totalsOf(qq).gross)}</b>
+                    <StatusBadge status={qq.status} late={late} text={late ? "Emlékeztess" : undefined} />
                   </span>
                 </Link>
               </li>
@@ -121,7 +121,7 @@ export default async function QuotesPage({ searchParams }: PageProps<"/app/ajanl
 
       {forStats.length > 0 && (
         <section id="osszesito" aria-labelledby="period-h" className="scroll-mt-4 pt-4">
-          <h2 id="period-h" className="mx-1 mb-1 text-[15px] font-semibold tracking-normal text-ink-500 [font-stretch:100%]">
+          <h2 id="period-h" className="lh">
             Összesítő
           </h2>
           <nav className="flex gap-4 px-1" aria-label="Időszak">

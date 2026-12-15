@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
  */
 export function BottomAction({ children }: { children: ReactNode }) {
   return (
-    <div className="bottom-action fixed inset-x-0 bottom-[calc(88px+env(safe-area-inset-bottom))] z-20 px-4 md:static md:mt-6 md:p-0">
+    <div className="bottom-action fixed inset-x-0 bottom-[calc(96px+env(safe-area-inset-bottom))] z-20 px-4 md:static md:mt-6 md:p-0">
       <div className="mx-auto flex max-w-3xl flex-col gap-2 [&>*]:w-full md:[&>*]:w-auto md:flex-row">{children}</div>
     </div>
   );
