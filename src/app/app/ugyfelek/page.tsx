@@ -21,9 +21,9 @@ export default async function CustomersPage({ searchParams }: PageProps<"/app/ug
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Ügyfelek</h1>
+        <h1 className="text-2xl">Ügyfelek</h1>
         <Link href="/app/ugyfelek/uj" className="btn-primary">
-          + Új ügyfél
+          Új ügyfél
         </Link>
       </div>
       <form className="flex gap-2" role="search">
@@ -31,17 +31,17 @@ export default async function CustomersPage({ searchParams }: PageProps<"/app/ug
         <button className="btn-secondary shrink-0">Keres</button>
       </form>
       {customers.length === 0 ? (
-        <div className="card py-8 text-center">
-          <p className="text-lg font-semibold">{q ? "Nincs találat." : "Még nincs ügyfeled."}</p>
+        <div className="space-y-1 border-t border-line py-6">
+          <p className="text-lg font-semibold">{q ? "Nincs találat." : "Itt lesznek az ügyfeleid."}</p>
           {!q && (
-            <p className="mt-1 text-ink-700">Add hozzá az első ügyfeledet, vagy hozz létre egyet ajánlatkészítés közben.</p>
+            <p className="text-ink-500">Ajánlatkészítés közben is felveheted.</p>
           )}
         </div>
       ) : (
-        <ul className="space-y-2">
+        <ul className="rows">
           {customers.map((c) => (
             <li key={c.id}>
-              <Link href={`/app/ugyfelek/${c.id}`} className="card flex items-center justify-between gap-3 hover:border-brand-500">
+              <Link href={`/app/ugyfelek/${c.id}`} className="row hover:bg-field">
                 <span className="min-w-0">
                   <span className="block truncate text-base font-semibold">{c.name}</span>
                   <span className="block truncate text-sm text-ink-500">

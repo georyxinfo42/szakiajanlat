@@ -146,8 +146,8 @@ export function DictationPanel({ onAccept }: { onAccept: (items: SuggestedItem[]
   const selectedCount = suggestions?.filter((s) => s.selected).length ?? 0;
 
   return (
-    <section className="card space-y-3 border-brand-100 bg-brand-50/40" aria-labelledby="dict-h">
-      <h2 id="dict-h" className="text-lg font-semibold">
+    <section className="space-y-3" aria-labelledby="dict-h">
+      <h2 id="dict-h" className="text-xl">
         Mondd el, mi a munka
       </h2>
 
@@ -155,7 +155,7 @@ export function DictationPanel({ onAccept }: { onAccept: (items: SuggestedItem[]
         <button
           type="button"
           onClick={listening ? stopListening : startListening}
-          className={`btn w-full text-lg text-white ${listening ? "animate-pulse bg-red-600" : "bg-ink-900 hover:bg-ink-700"}`}
+          className={`btn w-full text-lg text-white ${listening ? "animate-pulse bg-bad" : "bg-ink-900 hover:bg-black"}`}
           aria-pressed={listening}
         >
           <MicIcon className="h-6 w-6" />
@@ -179,12 +179,12 @@ export function DictationPanel({ onAccept }: { onAccept: (items: SuggestedItem[]
       </div>
 
       {error && (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
+        <p role="alert" className="status-bad">
           {error}
         </p>
       )}
 
-      <button type="button" className="btn-primary w-full" onClick={recognize} disabled={pending || text.trim().length < 2}>
+      <button type="button" className="btn-secondary w-full" onClick={recognize} disabled={pending || text.trim().length < 2}>
         {pending ? (
           <>
             <Spinner /> Feldolgozás…
@@ -196,12 +196,12 @@ export function DictationPanel({ onAccept }: { onAccept: (items: SuggestedItem[]
 
       {suggestions && suggestions.length > 0 && (
         <div className="space-y-2">
-          <p className="text-base font-semibold">Javasolt tételek. Ellenőrizd, és add hozzá őket:</p>
-          <ul className="space-y-2">
+          <p className="text-base font-semibold">Ezt értettem:</p>
+          <ul className="rows">
             {suggestions.map((s) => (
               <li
                 key={s.key}
-                className={`rounded-xl border bg-white p-3 ${s.selected ? "border-brand-500" : "border-slate-200 opacity-60"}`}
+                className={`py-3 ${s.selected ? "" : "opacity-60"}`}
               >
                 <div className="flex items-start gap-3">
                   <button
@@ -213,14 +213,14 @@ export function DictationPanel({ onAccept }: { onAccept: (items: SuggestedItem[]
                       setSuggestions((all) => all!.map((x) => (x.key === s.key ? { ...x, selected: !x.selected } : x)))
                     }
                     className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 ${
-                      s.selected ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300"
+                      s.selected ? "border-ink-900 bg-ink-900 text-white" : "border-line-strong"
                     }`}
                   >
                     {s.selected && <CheckIcon className="h-5 w-5" />}
                   </button>
                   <div className="min-w-0 flex-1">
                     <p className="text-base font-semibold">{s.name}</p>
-                    {!s.catalogItemId && <p className="text-sm text-amber-700">Nincs az árlistádban, add meg az árat.</p>}
+                    {!s.catalogItemId && <p className="status-late text-sm">Nincs az árlistádban, add meg az árat.</p>}
                     <p className="truncate text-sm text-ink-500">„{s.sourceText}”</p>
                     <div className="mt-2 flex items-center gap-2">
                       <label className="sr-only" htmlFor={`${s.key}-q`}>
@@ -248,8 +248,8 @@ export function DictationPanel({ onAccept }: { onAccept: (items: SuggestedItem[]
           {unmatched.length > 0 && (
             <p className="text-sm text-ink-500">Nem értelmezett rész: „{unmatched.join("”, „")}”</p>
           )}
-          <button type="button" className="btn-primary w-full text-lg" onClick={() => accept(true)} disabled={selectedCount === 0}>
-            <CheckIcon /> {selectedCount} tétel hozzáadása
+          <button type="button" className="btn-dark w-full" onClick={() => accept(true)} disabled={selectedCount === 0}>
+            {selectedCount} tétel hozzáadása
           </button>
           <button type="button" className="btn-ghost w-full" onClick={() => setSuggestions(null)}>
             Elvetés

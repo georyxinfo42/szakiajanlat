@@ -41,11 +41,11 @@ export function SharePanel({ link, sellerName }: { link: string; sellerName: str
   return (
     <div className="space-y-3">
       <label className="block">
-        <span className="label">A kalkulátorod linkje</span>
+        <span className="label">Link</span>
         <input readOnly value={link} className="input text-sm" onFocus={(e) => e.currentTarget.select()} />
       </label>
       <div className="grid grid-cols-2 gap-2">
-        <button type="button" onClick={copy} className="btn-primary">
+        <button type="button" onClick={copy} className="btn-secondary">
           {copied ? "Másolva" : "Link másolása"}
         </button>
         {canShare ? (
@@ -62,7 +62,7 @@ export function SharePanel({ link, sellerName }: { link: string; sellerName: str
           </a>
         )}
       </div>
-      <div className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 p-3">
+      <div className="flex flex-col items-start gap-2">
         {qr ? (
           <>
             <div
@@ -71,12 +71,12 @@ export function SharePanel({ link, sellerName }: { link: string; sellerName: str
               aria-label="QR-kód a kalkulátor linkjével"
               dangerouslySetInnerHTML={{ __html: qr.svg }}
             />
-            <a href={qr.png} download="kalkulator-qr.png" className="btn-ghost min-h-11 text-sm">
+            <a href={qr.png} download="kalkulator-qr.png" className="btn-ghost text-sm">
               QR-kód letöltése (PNG)
             </a>
           </>
         ) : (
-          <div className="h-44 w-44 animate-pulse rounded-lg bg-slate-100" aria-hidden />
+          <div className="h-44 w-44 animate-pulse rounded bg-field" aria-hidden />
         )}
       </div>
     </div>

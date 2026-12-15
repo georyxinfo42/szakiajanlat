@@ -32,20 +32,20 @@ export function ReminderPanel({
   };
   if (done) {
     return (
-      <p role="status" className="rounded-xl bg-green-50 px-4 py-3 text-green-800">
+      <p role="status" className="status-ok">
         Emlékeztető elküldve. 3 nap múlva újra szólunk, ha addig sem válaszol.
       </p>
     );
   }
   return (
-    <section className="card space-y-3 border-amber-300 bg-amber-50" aria-labelledby="rem-h">
-      <h2 id="rem-h" className="text-lg font-semibold text-amber-900">
-        {daysWaiting} napja nincs válasz, küldj emlékeztetőt!
+    <section className="space-y-2 border-t-[3px] border-brand-600 pt-3" aria-labelledby="rem-h">
+      <h2 id="rem-h" className="text-lg text-brand-700">
+        {daysWaiting} napja nincs válasz. Emlékeztető:
       </h2>
-      <p className="text-sm text-amber-900">„{message}”</p>
-      <div className="grid grid-cols-2 gap-2">
+      <p className="text-[15px] text-ink-500">„{message}”</p>
+      <div className="flex flex-wrap gap-x-4">
         {phone && (
-          <a href={`sms:${phone.replace(/[^\d+]/g, "")}?body=${encodeURIComponent(message)}`} onClick={mark} className="btn-primary">
+          <a href={`sms:${phone.replace(/[^\d+]/g, "")}?body=${encodeURIComponent(message)}`} onClick={mark} className="btn-ghost">
             SMS
           </a>
         )}
@@ -53,13 +53,13 @@ export function ReminderPanel({
           <a
             href={`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`}
             onClick={mark}
-            className="btn-primary"
+            className="btn-ghost"
           >
             E-mail
           </a>
         )}
         {phone && (
-          <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} onClick={mark} className="btn-secondary">
+          <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} onClick={mark} className="btn-ghost">
             Felhívom
           </a>
         )}

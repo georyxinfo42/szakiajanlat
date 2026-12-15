@@ -35,7 +35,7 @@ export function QuickCustomerForm({
   };
 
   return (
-    <div className="mt-2 space-y-3 rounded-xl border border-brand-100 bg-brand-50 p-3" role="group" aria-label="Új ügyfél">
+    <div className="mt-2 space-y-3 border-l-[3px] border-ink-900 py-1 pl-3" role="group" aria-label="Új ügyfél">
       <div>
         <label htmlFor="qc-name" className="label">
           Új ügyfél neve
@@ -72,7 +72,7 @@ export function QuickCustomerForm({
         {errors.phone && <p className="field-error">{errors.phone}</p>}
       </div>
       {message && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="field-error">
           {message}
         </p>
       )}
@@ -80,7 +80,7 @@ export function QuickCustomerForm({
         <button type="button" className="btn-secondary" onClick={onCancel} disabled={pending}>
           Mégse
         </button>
-        <button type="button" className="btn-primary" onClick={save} disabled={pending}>
+        <button type="button" className="btn-dark" onClick={save} disabled={pending}>
           {pending ? <Spinner /> : null} Ügyfél mentése
         </button>
       </div>

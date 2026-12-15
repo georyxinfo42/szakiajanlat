@@ -10,7 +10,7 @@ export default async function NewCustomerPage() {
   return (
     <div className="space-y-4">
       <BackLink href="/app/ugyfelek" />
-      <h1 className="text-2xl font-bold">Új ügyfél</h1>
+      <h1 className="text-2xl">Új ügyfél</h1>
       <CustomerForm />
     </div>
   );

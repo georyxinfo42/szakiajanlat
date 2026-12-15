@@ -183,7 +183,7 @@ export function QuoteBuilder({
     <div className="space-y-5">
       <DictationPanel onAccept={addSuggestions} />
 
-      <section className="card space-y-4">
+      <section className="space-y-4 border-t border-line pt-4">
         <div>
           <label htmlFor="title" className="label">
             Munka megnevezése
@@ -276,7 +276,7 @@ export function QuoteBuilder({
             ) : (
               <button
                 type="button"
-                className="col-span-2 inline-flex min-h-11 items-center text-sm font-semibold text-brand-700 underline"
+                className="col-span-2 inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
                 onClick={() => setAddingVehicle(true)}
               >
                 + Új jármű felvétele
@@ -288,20 +288,18 @@ export function QuoteBuilder({
 
       <section className="space-y-3" aria-labelledby="items-h">
         <div className="flex items-center justify-between">
-          <h2 id="items-h" className="text-lg font-semibold">
+          <h2 id="items-h" className="text-xl">
             Tételek ({state.lines.length})
           </h2>
         </div>
         {errors.items && <p className="field-error">{errors.items}</p>}
         {state.lines.length === 0 && (
-          <div className="card border-dashed text-center text-ink-700">
-            Még nincs tétel. Diktáld be a munkát, vagy válassz az árlistádból.
-          </div>
+          <p className="border-t border-line py-4 text-ink-500">Diktáld be, vagy válassz az árlistából.</p>
         )}
         {state.lines.map((l, i) => {
           const t = lineTotals({ quantity: num(l.quantity), materialUnitPrice: num(l.material), laborUnitPrice: num(l.labor) });
           return (
-            <div key={l.key} className="card space-y-3">
+            <div key={l.key} className="space-y-3 border-t border-line pt-3">
               <div className="flex gap-2">
                 <div className="flex-1">
                   <label className="sr-only" htmlFor={`${l.key}-name`}>
@@ -318,7 +316,7 @@ export function QuoteBuilder({
                 </div>
                 <button
                   type="button"
-                  className="btn-ghost shrink-0 px-3 text-red-700"
+                  className="btn-ghost shrink-0 px-3 text-bad no-underline"
                   onClick={() => removeLine(l.key)}
                   aria-label={`${l.name || "Tétel"} törlése`}
                 >
@@ -378,8 +376,8 @@ export function QuoteBuilder({
                   {lineErr(i, "laborUnitPrice") && <p className="field-error">{lineErr(i, "laborUnitPrice")}</p>}
                 </div>
               </div>
-              <p className="text-right text-base">
-                Összesen: <strong>{formatHuf(t.total)}</strong>
+              <p className="text-right text-base text-ink-500">
+                Összesen: <strong className="text-ink-900">{formatHuf(t.total)}</strong>
               </p>
             </div>
           );
@@ -405,7 +403,7 @@ export function QuoteBuilder({
         </div>
       </section>
 
-      <section className="card space-y-4">
+      <section className="space-y-4 border-t border-line pt-4">
         <div className="grid grid-cols-2 gap-2">
           <div>
             <label htmlFor="discount" className="label">
@@ -448,26 +446,26 @@ export function QuoteBuilder({
         </div>
       </section>
 
-      <section className="card space-y-1 text-base" aria-label="Összesítés">
+      <section className="text-base" aria-label="Összesítés">
         <Row label="Anyagköltség" value={formatHuf(totals.materialTotal)} />
         <Row label="Munkadíj" value={formatHuf(totals.laborTotal)} />
         {totals.discount > 0 && <Row label={`Kedvezmény (${totals.discountPercent}%)`} value={`−${formatHuf(totals.discount)}`} />}
         <Row label="Nettó összesen" value={formatHuf(totals.net)} />
         <Row label={vatLabel(vat.mode, vat.rate)} value={vat.mode === "AAM" ? "nincs" : formatHuf(totals.vat)} />
-        <div className="mt-2 flex items-baseline justify-between border-t border-slate-200 pt-2">
-          <span className="text-lg font-semibold">Fizetendő</span>
-          <span className="text-2xl font-extrabold text-brand-700">{formatHuf(totals.gross)}</span>
-        </div>
+        <p className="total text-lg">
+          <span>Fizetendő</span>
+          <b className="big text-[28px]">{formatHuf(totals.gross)}</b>
+        </p>
       </section>
 
       {message && (
-        <div role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
+        <p role="alert" className="status-bad">
           {message}
-        </div>
+        </p>
       )}
 
-      <div className="sticky bottom-20 z-10 md:bottom-4">
-        <button type="button" className="btn-primary w-full text-lg shadow-lg" onClick={submit} disabled={pending}>
+      <div className="sticky bottom-[calc(3.5rem+1px+env(safe-area-inset-bottom))] z-10 -mx-4 border-t border-line bg-white px-4 py-2 md:static md:mx-0 md:border-0 md:p-0">
+        <button type="button" className="btn-primary w-full" onClick={submit} disabled={pending}>
           {pending ? (
             <>
               <Spinner /> Mentés…
@@ -494,9 +492,9 @@ export function QuoteBuilder({
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between gap-4">
-      <span className="text-ink-700">{label}</span>
-      <span className="font-semibold">{value}</span>
+    <div className="flex justify-between gap-4 border-t border-line py-2.5 text-ink-500">
+      <span>{label}</span>
+      <span className="whitespace-nowrap">{value}</span>
     </div>
   );
 }
@@ -515,7 +513,7 @@ function CatalogPicker({
   const trades = Array.from(new Set(filtered.map((c) => c.trade)));
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-white" role="dialog" aria-modal="true" aria-label="Tétel választása">
-      <div className="flex items-center gap-2 border-b border-slate-200 p-3">
+      <div className="flex items-center gap-2 border-b border-line p-3">
         <input
           autoFocus
           className="input"
@@ -536,15 +534,15 @@ function CatalogPicker({
         )}
         {trades.map((t) => (
           <div key={t} className="mb-4">
-            {trades.length > 1 && <h3 className="mb-2 text-sm font-semibold text-ink-500 uppercase">{tradeLabel(t)}</h3>}
-            <ul className="space-y-2">
+            {trades.length > 1 && <h3 className="mb-1 text-base">{tradeLabel(t)}</h3>}
+            <ul className="rows">
               {filtered
                 .filter((c) => c.trade === t)
                 .map((c) => (
                   <li key={c.id}>
                     <button
                       type="button"
-                      className="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 p-3 text-left hover:border-brand-500"
+                      className="flex min-h-14 w-full items-center justify-between gap-3 py-3 text-left hover:bg-field"
                       onClick={() => onPick(c)}
                     >
                       <span className="text-base font-semibold">{c.name}</span>

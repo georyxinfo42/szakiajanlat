@@ -1,17 +1,14 @@
 import { statusLabel } from "@/lib/quote-number";
 
+/** Status as a coloured word in the row (no pill). */
 const STYLES: Record<string, string> = {
-  DRAFT: "bg-slate-100 text-slate-700",
-  SENT: "bg-blue-50 text-blue-800",
-  OPENED: "bg-violet-50 text-violet-800",
-  ACCEPTED: "bg-green-100 text-green-800",
-  REJECTED: "bg-red-100 text-red-800",
+  DRAFT: "text-ink-500",
+  SENT: "text-ink-900",
+  OPENED: "text-brand-700",
+  ACCEPTED: "text-ok",
+  REJECTED: "text-bad",
 };
 
 export function StatusBadge({ status }: { status: string }) {
-  return (
-    <span className={`inline-block shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${STYLES[status] ?? STYLES.DRAFT}`}>
-      {statusLabel(status)}
-    </span>
-  );
+  return <span className={`shrink-0 text-sm font-semibold ${STYLES[status] ?? STYLES.DRAFT}`}>{statusLabel(status)}</span>;
 }

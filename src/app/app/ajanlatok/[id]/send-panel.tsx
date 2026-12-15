@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore, useTransition } from "react";
+import { BottomAction } from "@/components/bottom-action";
 import { markQuoteSent } from "../actions";
 
 const noopSubscribe = () => () => {};
@@ -56,44 +57,50 @@ export function SendPanel({
   const smsHref = `sms:${phone.replace(/[^\d+]/g, "")}?body=${encodeURIComponent(message)}`;
   const mailHref = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
 
+  const share = async () => {
+    try {
+      await navigator.share({ title: subject, text: message, url: link });
+      mark();
+    } catch {
+      /* user cancelled */
+    }
+  };
+
   return (
-    <section className="card space-y-3" aria-labelledby="send-h">
-      <h2 id="send-h" className="text-lg font-semibold">
+    <section className="space-y-3 border-t border-line pt-4" aria-labelledby="send-h" id="kuldes">
+      <h2 id="send-h" className="text-xl">
         Küldés az ügyfélnek
       </h2>
-      <p className="text-sm text-ink-700">
-        Az ügyfél a linken megnézi az ajánlatot, és egy gombnyomással elfogadja vagy elutasítja.
-      </p>
       <div className="flex gap-2">
         <input readOnly value={link} className="input text-sm" aria-label="Ügyfél link" onFocus={(e) => e.target.select()} />
         <button type="button" className="btn-secondary shrink-0" onClick={copy}>
-          {copied ? "Másolva ✓" : "Másol"}
+          {copied ? "Másolva" : "Másolás"}
         </button>
       </div>
-      <div className="grid grid-cols-2 gap-2">
-        <a href={smsHref} onClick={mark} className="btn-primary">
+      <div className="flex flex-wrap gap-x-4">
+        <a href={smsHref} onClick={mark} className="btn-ghost">
           SMS
         </a>
-        <a href={mailHref} onClick={mark} className="btn-primary">
+        <a href={mailHref} onClick={mark} className="btn-ghost">
           E-mail
         </a>
         {canShare && (
-          <button
-            type="button"
-            className="btn-secondary col-span-2"
-            onClick={async () => {
-              try {
-                await navigator.share({ title: subject, text: message, url: link });
-                mark();
-              } catch {
-                /* user cancelled */
-              }
-            }}
-          >
-            Megosztás (Viber, WhatsApp, Messenger…)
+          <button type="button" className="btn-ghost" onClick={share}>
+            Viber, WhatsApp, Messenger
           </button>
         )}
       </div>
+      <BottomAction>
+        {canShare ? (
+          <button type="button" className="btn-primary" onClick={share}>
+            Link küldése
+          </button>
+        ) : (
+          <a href={smsHref} onClick={mark} className="btn-primary">
+            Link küldése
+          </a>
+        )}
+      </BottomAction>
     </section>
   );
 }

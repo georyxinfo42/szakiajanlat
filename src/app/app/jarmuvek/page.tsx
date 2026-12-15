@@ -3,7 +3,6 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { InspectionBadge } from "@/components/inspection-badge";
-import { CarIcon } from "@/components/icons";
 
 export const metadata: Metadata = { title: "Járművek" };
 
@@ -21,9 +20,9 @@ export default async function VehiclesPage({ searchParams }: PageProps<"/app/jar
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Járművek</h1>
+        <h1 className="text-2xl">Járművek</h1>
         <Link href="/app/jarmuvek/uj" className="btn-primary">
-          + Új jármű
+          Új jármű
         </Link>
       </div>
       <form className="flex gap-2" role="search">
@@ -31,18 +30,17 @@ export default async function VehiclesPage({ searchParams }: PageProps<"/app/jar
         <button className="btn-secondary shrink-0">Keres</button>
       </form>
       {vehicles.length === 0 ? (
-        <div className="card py-8 text-center">
-          <CarIcon className="mx-auto h-10 w-10 text-ink-500" />
-          <p className="mt-2 text-lg font-semibold">{q ? "Nincs találat." : "Még nincs jármű."}</p>
-          {!q && <p className="text-ink-700">Add meg a műszaki vizsga lejáratát, és 30 nappal előtte szólunk.</p>}
+        <div className="space-y-1 border-t border-line py-6">
+          <p className="text-lg font-semibold">{q ? "Nincs találat." : "Itt lesznek a járművek."}</p>
+          {!q && <p className="text-ink-500">A műszaki lejárta előtt 30 nappal szólunk.</p>}
         </div>
       ) : (
-        <ul className="space-y-2">
+        <ul className="rows">
           {vehicles.map((v) => (
             <li key={v.id}>
-              <Link href={`/app/jarmuvek/${v.id}`} className="card block space-y-2 hover:border-brand-500">
+              <Link href={`/app/jarmuvek/${v.id}`} className="block space-y-1 py-3 hover:bg-field">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-md border-2 border-ink-900 px-2 py-0.5 font-mono text-base font-bold tracking-wider">
+                  <span className="rounded border-2 border-ink-900 px-2 py-0.5 font-mono text-base font-bold tracking-wider">
                     {v.plate}
                   </span>
                   <InspectionBadge expiry={v.inspectionExpiry} />

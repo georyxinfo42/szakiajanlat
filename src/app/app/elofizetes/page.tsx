@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth";
 import {
-
   SUBSCRIPTION_LABELS,
   subscriptionState,
 } from "@/lib/subscription";
@@ -10,7 +9,6 @@ import { PLANS } from "@/lib/plans";
 import { formatDate, formatHuf } from "@/lib/format";
 import { SubmitButton } from "@/components/ui";
 import { BackLink } from "@/components/back-link";
-import { CheckIcon } from "@/components/icons";
 import { startCheckout } from "./actions";
 
 export const metadata: Metadata = { title: "Előfizetés" };
@@ -22,90 +20,46 @@ export default async function SubscriptionPage({
   const sp = await searchParams;
   const s = subscriptionState(user);
   const provider = getPaymentProvider();
-  const tone =
-    s.status === "EXPIRED"
-      ? "border-red-200 bg-red-50"
-      : s.status === "TRIAL"
-        ? "border-amber-200 bg-amber-50"
-        : "border-green-200 bg-green-50";
+  const tone = s.status === "EXPIRED" ? "text-bad" : s.status === "TRIAL" ? "text-brand-700" : "text-ok";
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <BackLink href="/app/profil" label="Profil" />
-      <h1 className="text-2xl font-bold">Előfizetés</h1>
+      <h1 className="text-3xl">Előfizetés</h1>
 
       {sp.siker === "1" && s.status === "ACTIVE" && (
-        <p
-          role="status"
-          className="rounded-xl bg-green-50 px-4 py-3 text-green-800"
-        >
+        <p role="status" className="status-ok">
           Köszönjük! Az előfizetésed aktív. Lejárat: {formatDate(s.endsAt)}
         </p>
       )}
 
-      <section className={`card space-y-1 ${tone}`}>
-        <p className="text-sm font-semibold text-ink-700 uppercase">
-          Jelenlegi állapot
-        </p>
-        <p className="text-2xl font-bold">{SUBSCRIPTION_LABELS[s.status]}</p>
+      <section className="space-y-1 border-t-[3px] border-ink-900 pt-3">
+        <p className={`text-2xl font-bold ${tone}`}>{SUBSCRIPTION_LABELS[s.status]}</p>
         {s.status === "TRIAL" && (
           <p>
-            Még <strong>{s.daysLeft} nap</strong> ingyenes próba (lejárat:{" "}
-            {formatDate(s.endsAt)}).
+            Még {s.daysLeft} nap próba (lejárat: {formatDate(s.endsAt)}).
           </p>
         )}
-        {s.status === "BETA" && (
-          <p>
-            A nyilvános béta alatt minden funkció <strong>ingyenes</strong>,
-            bankkártya nélkül. Mielőtt fizetőssé válna, előre szólunk, és semmit
-            nem vonunk le automatikusan.
-          </p>
-        )}
+        {s.status === "BETA" && <p>A béta ingyenes. Szólunk, mielőtt fizetős lesz.</p>}
         {s.status === "ACTIVE" && <p>Lejárat: {formatDate(s.endsAt)}</p>}
         {s.status === "EXPIRED" && (
-          <p>
-            Lejárt: {formatDate(s.endsAt)}. A meglévő ajánlataidat látod, de új
-            ajánlatot csak előfizetéssel készíthetsz.
-          </p>
+          <p>Lejárt: {formatDate(s.endsAt)}. A régi ajánlataidat látod, újhoz előfizetés kell.</p>
         )}
       </section>
 
       {s.status !== "BETA" && (
-        <section className="card space-y-4">
+        <section className="space-y-4 border-t border-line pt-4">
           <p className="flex items-baseline gap-2">
-            <span className="text-4xl font-extrabold">
-              {formatHuf(PLANS.BASIC.netHuf)}
-            </span>
-            <span className="text-ink-500">/ 30 nap + ÁFA</span>
+            <span className="big">{formatHuf(PLANS.BASIC.netHuf)}</span>
+            <span className="text-ink-500">/ 30 nap + áfa</span>
           </p>
-          <ul className="space-y-2">
-            {[
-              "Korlátlan árajánlat és PDF",
-              "Diktálás, ügyfél-link, értesítések",
-              "Nincs hűségidő",
-            ].map((f) => (
-              <li key={f} className="flex gap-2">
-                <CheckIcon className="h-5 w-5 text-green-700" /> {f}
-              </li>
-            ))}
-          </ul>
+          <p className="text-ink-500">Korlátlan ajánlat és PDF. Nincs hűségidő.</p>
           <form action={startCheckout}>
-            <SubmitButton
-              className="btn-primary w-full text-lg"
-              pendingText="Átirányítás…"
-            >
-              {s.status === "ACTIVE"
-                ? "Meghosszabbítás 30 nappal"
-                : "Előfizetek"}
+            <SubmitButton className="btn-primary w-full" pendingText="Átirányítás…">
+              {s.status === "ACTIVE" ? "Meghosszabbítás 30 nappal" : "Előfizetek"}
             </SubmitButton>
           </form>
-          {provider.isTest && (
-            <p className="rounded-xl bg-slate-100 px-4 py-3 text-sm text-ink-700">
-              Fejlesztői mód: a „{provider.name}” nem terhel kártyát, azonnal
-              aktiválja a 30 napot. Éles fizetési szolgáltató a{" "}
-              <code>PaymentProvider</code> felületen keresztül köthető be.
-            </p>
-          )}
+          {provider.isTest && <p className="text-sm text-ink-500">Teszt mód: nem terhel kártyát.</p>}
         </section>
       )}
     </div>

@@ -35,25 +35,26 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
     <div className="space-y-4">
       <BackLink href="/app/erdeklodok" label="Érdeklődők" />
       {sp.hiba === "1" && (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
+        <p role="alert" className="status-bad">
           Nem sikerült ajánlatot készíteni. Próbáld újra.
         </p>
       )}
-      <section className="card space-y-2">
-        <p className="text-sm font-semibold text-brand-700 uppercase">
+      <section className="space-y-1">
+        <p className="eyebrow">
           {tradeLabel(lead.trade)} · {formatDateTime(lead.createdAt)}
         </p>
-        <h1 className="text-2xl font-bold">{lead.name}</h1>
-        <p className="text-ink-700">{[lead.city, lead.email].filter(Boolean).join(" · ")}</p>
-        <p className="text-lg font-semibold">Látott ársáv: {bandDisplay(lead.bandMin, lead.bandMax).text}</p>
+        <h1 className="text-3xl [overflow-wrap:anywhere]">{lead.name}</h1>
+        <p className="text-ink-500">{[lead.city, lead.email].filter(Boolean).join(" · ")}</p>
+        <p className="pt-2 text-ink-500">Ezt az ársávot látta:</p>
+        <p className="text-2xl font-bold">{bandDisplay(lead.bandMin, lead.bandMax).text}</p>
         {tel && (
-          <a href={`tel:${tel}`} className="btn-primary w-full text-lg">
+          <a href={`tel:${tel}`} className="btn-primary mt-3 w-full">
             Hívás: {lead.phone}
           </a>
         )}
       </section>
 
-      <section className="card space-y-3">
+      <section className="space-y-4 border-t border-line pt-4">
         {lead.quoteId ? (
           <Link href={`/app/ajanlatok/${lead.quoteId}`} className="btn-secondary w-full">
             Az ajánlat megnyitása
@@ -63,22 +64,22 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
         ) : (
           <form action={makeQuoteFromLead}>
             <input type="hidden" name="id" value={lead.id} />
-            <SubmitButton className="btn-primary w-full" pendingText="Ajánlat készül…">
+            <SubmitButton className="btn-dark w-full" pendingText="Ajánlat készül…">
               Ajánlat készítése ebből
             </SubmitButton>
           </form>
         )}
         <div>
           <p className="label">Állapot</p>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-4 overflow-clip rounded-lg border border-line-strong">
             {LEAD_STATUSES.map((s) => (
-              <form key={s} action={setLeadStatus}>
+              <form key={s} action={setLeadStatus} className="[&+&]:border-l [&+&]:border-line-strong">
                 <input type="hidden" name="id" value={lead.id} />
                 <input type="hidden" name="status" value={s} />
                 <button
                   type="submit"
                   aria-pressed={lead.status === s}
-                  className={`w-full ${lead.status === s ? "btn-primary" : "btn-secondary"}`}
+                  className={`min-h-12 w-full px-1 text-[15px] leading-tight ${lead.status === s ? "bg-ink-900 font-semibold text-white" : "hover:bg-field"}`}
                 >
                   {LEAD_STATUS_LABELS[s as LeadStatus]}
                 </button>
@@ -89,8 +90,8 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
       </section>
 
       {(labels.length > 0 || extraFields.length > 0 || lead.message) && (
-        <section className="card space-y-2">
-          <h2 className="text-lg font-bold">Az ügyfél válaszai</h2>
+        <section className="space-y-2 border-t border-line pt-4">
+          <h2 className="text-xl">Az ügyfél válaszai</h2>
           <dl className="space-y-2">
             {labels.map((l) => (
               <div key={l.question}>
@@ -117,10 +118,10 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
       )}
 
       {draft.length > 0 && (
-        <section className="card space-y-2">
-          <h2 className="text-lg font-bold">Becsült tételek</h2>
-          <p className="text-sm text-ink-500">Az ajánlat-piszkozatba ezek kerülnek, a mostani áraiddal.</p>
-          <ul className="divide-y divide-slate-200">
+        <section className="space-y-2 border-t border-line pt-4">
+          <h2 className="text-xl">Becsült tételek</h2>
+          <p className="text-sm text-ink-500">Az ajánlatba ezek kerülnek, a mostani áraiddal.</p>
+          <ul className="rows">
             {draft.map((d) => (
               <li key={d.key} className="flex justify-between gap-3 py-2">
                 <span>{d.name}</span>
@@ -135,7 +136,7 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
 
       <ConfirmForm action={deleteLead} message="Biztosan törlöd ezt az érdeklődőt?">
         <input type="hidden" name="id" value={lead.id} />
-        <button type="submit" className="btn-danger w-full">
+        <button type="submit" className="btn-ghost text-bad">
           Érdeklődő törlése
         </button>
       </ConfirmForm>

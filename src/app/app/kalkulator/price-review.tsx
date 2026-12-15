@@ -29,9 +29,9 @@ export function PriceReview({
   return (
     <form action={action} className="space-y-3">
       <input type="hidden" name="trade" value={trade} />
-      <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200">
+      <ul className="rows">
         {items.map((it) => (
-          <li key={it.id} className="space-y-2 p-3">
+          <li key={it.id} className="space-y-2 py-3">
             <p className="font-semibold">
               {it.name} <span className="font-normal text-ink-500">/ {it.unit}</span>
             </p>

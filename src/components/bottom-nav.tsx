@@ -17,7 +17,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Fő navigáció"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] md:static md:border-0 md:bg-transparent md:pb-0"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:static md:border-0 md:bg-transparent md:pb-0"
     >
       <ul className="mx-auto grid max-w-3xl grid-cols-5 md:flex md:gap-1">
         {items.map(({ href, label, Icon, exact, primary }) => {
@@ -31,11 +31,11 @@ export function BottomNav() {
               <li key={href} className="flex justify-center md:order-last md:ml-2">
                 <Link
                   href={href}
-                  className="-mt-5 flex h-14 w-14 flex-col items-center justify-center rounded-full bg-brand-600 text-white shadow-lg md:mt-0 md:h-10 md:w-auto md:shrink-0 md:flex-row md:gap-1 md:rounded-xl md:px-3 lg:px-4"
+                  className="my-1.5 flex h-11 w-14 flex-col items-center justify-center rounded-lg bg-ink-900 text-white hover:bg-black md:my-0 md:h-11 md:w-auto md:shrink-0 md:flex-row md:gap-1 md:px-3 lg:px-4"
                   aria-label="Új ajánlat"
                 >
                   <Icon className="h-7 w-7 md:h-5 md:w-5" />
-                  <span className="hidden whitespace-nowrap text-sm font-semibold lg:inline">Új ajánlat</span>
+                  <span className="hidden whitespace-nowrap text-sm font-bold lg:inline">Új ajánlat</span>
                 </Link>
               </li>
             );
@@ -45,8 +45,8 @@ export function BottomNav() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 py-2 text-xs font-medium md:flex-row md:gap-2 md:rounded-xl md:px-3 md:text-sm ${
-                  active ? "text-brand-700 md:bg-brand-50" : "text-ink-500 hover:text-ink-900"
+                className={`flex min-h-14 flex-col items-center justify-center gap-0.5 border-t-[3px] text-xs md:min-h-11 md:flex-row md:gap-2 md:border-t-0 md:border-b-2 md:px-2.5 md:text-sm ${
+                  active ? "border-ink-900 font-bold text-ink-900" : "border-transparent font-medium text-ink-500 hover:text-ink-900"
                 }`}
               >
                 <Icon className="h-6 w-6 md:h-5 md:w-5" />

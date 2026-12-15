@@ -55,30 +55,22 @@ export default async function CatalogPage({
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold">Árlistám</h1>
-        <p className="text-base text-ink-700">
-          Állítsd be a saját áraidat, az ajánlatok ezekből készülnek. Minden ár
-          nettó.
-        </p>
+        <h1 className="text-3xl">Árlistám</h1>
+        <p className="mt-1 text-ink-500">Nettó árak. Írd át a sajátodra.</p>
       </div>
-
-      <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-ink-800">
-        Az alapárak tájékoztató jellegűek, írd át őket a saját áraidra.
-      </p>
 
       {trades.length > 1 && (
         <nav
-          className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1"
+          className="-mx-4 flex gap-4 overflow-x-auto px-4"
           aria-label="Szakmák"
         >
           {trades.map((t) => (
             <Link
               key={t}
               href={`/app/arlista?szakma=${t}`}
-              className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold ${
-                t === trade
-                  ? "border-brand-600 bg-brand-600 text-white"
-                  : "border-slate-300 bg-white text-ink-700"
+              aria-current={t === trade ? "page" : undefined}
+              className={`flex min-h-11 shrink-0 items-center border-b-2 font-semibold ${
+                t === trade ? "border-ink-900" : "border-transparent text-ink-500"
               }`}
             >
               {tradeLabel(t)}
@@ -102,7 +94,7 @@ export default async function CatalogPage({
       <NewCatalogItem trade={trade} />
 
       {items.length === 0 ? (
-        <div className="card text-center text-ink-700">
+        <div className="border-t border-line py-4 text-ink-700">
           {q
             ? "Nincs találat."
             : `Még nincs tételed a(z) ${tradeLabel(trade)} szakmában.`}
@@ -119,13 +111,13 @@ export default async function CatalogPage({
         <div className="space-y-5">
           {grouped.map(([cat, list]) => (
             <section key={cat} aria-label={cat}>
-              <h2 className="mb-2 text-lg font-bold">
+              <h2 className="mb-1 text-lg">
                 {cat}{" "}
-                <span className="text-sm font-normal text-ink-600">
+                <span className="text-sm font-normal text-ink-500">
                   ({list.length})
                 </span>
               </h2>
-              <ul className="space-y-3">
+              <ul className="rows">
                 {list.map((it) => (
                   <li key={it.id}>
                     <CatalogItemRow
@@ -152,8 +144,8 @@ export default async function CatalogPage({
       )}
 
       {missingTrades.length > 0 && (
-        <details className="card">
-          <summary className="cursor-pointer text-base font-semibold">
+        <details className="border-t border-line pt-1">
+          <summary className="flex min-h-12 cursor-pointer items-center text-base font-semibold">
             Más szakma árlistájának betöltése
           </summary>
           <form action={loadTradeDefaults} className="mt-3 flex gap-2">

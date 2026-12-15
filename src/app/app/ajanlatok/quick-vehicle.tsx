@@ -37,7 +37,7 @@ export function QuickVehicleForm({
   };
 
   return (
-    <div className="col-span-2 space-y-3 rounded-xl border border-brand-100 bg-brand-50 p-3" role="group" aria-label="Új jármű">
+    <div className="col-span-2 space-y-3 border-l-[3px] border-ink-900 py-1 pl-3" role="group" aria-label="Új jármű">
       <div>
         <label htmlFor="qv-plate" className="label">
           Rendszám
@@ -69,19 +69,18 @@ export function QuickVehicleForm({
       </div>
       {errors.customerId && <p className="field-error">{errors.customerId}</p>}
       {message && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="field-error">
           {message}
         </p>
       )}
       <p className="text-sm text-ink-500">
-        {customerId ? "A kiválasztott ügyfélhez kerül." : "Tipp: előbb válassz ügyfelet, és hozzá kerül a jármű."} A többi adatot
-        (évjárat, műszaki) később a Járműveknél adhatod meg.
+        {customerId ? "A kiválasztott ügyfélhez kerül." : "Előbb válassz ügyfelet, és hozzá kerül."}
       </p>
       <div className="grid grid-cols-2 gap-2">
         <button type="button" className="btn-secondary" onClick={onCancel} disabled={pending}>
           Mégse
         </button>
-        <button type="button" className="btn-primary" onClick={save} disabled={pending}>
+        <button type="button" className="btn-dark" onClick={save} disabled={pending}>
           {pending ? <Spinner /> : null} Jármű mentése
         </button>
       </div>

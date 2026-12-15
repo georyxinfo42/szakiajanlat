@@ -26,7 +26,7 @@ export default async function CustomerPage({ params }: PageProps<"/app/ugyfelek/
   return (
     <div className="space-y-5">
       <BackLink href="/app/ugyfelek" label="Ügyfelek" />
-      <h1 className="text-2xl font-bold">{customer.name}</h1>
+      <h1 className="text-2xl">{customer.name}</h1>
       <div className="grid grid-cols-2 gap-2">
         {customer.phone ? (
           <a href={`tel:${customer.phone.replace(/[^\d+]/g, "")}`} className="btn-secondary">
@@ -36,19 +36,19 @@ export default async function CustomerPage({ params }: PageProps<"/app/ugyfelek/
           <span />
         )}
         <Link href={`/app/ajanlatok/uj?ugyfel=${customer.id}`} className="btn-primary">
-          + Ajánlat neki
+          Ajánlat neki
         </Link>
       </div>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold">Ajánlatok</h2>
+        <h2 className="text-lg">Ajánlatok</h2>
         {customer.quotes.length === 0 ? (
           <p className="text-ink-500">Még nincs ajánlat.</p>
         ) : (
-          <ul className="space-y-2">
+          <ul className="rows">
             {customer.quotes.map((q) => (
               <li key={q.id}>
-                <Link href={`/app/ajanlatok/${q.id}`} className="card flex justify-between hover:border-brand-500">
+                <Link href={`/app/ajanlatok/${q.id}`} className="row hover:bg-field">
                   <span className="font-semibold">{q.number}</span>
                   <span className="text-ink-500">{q.title || formatDate(q.createdAt)}</span>
                 </Link>
@@ -60,11 +60,11 @@ export default async function CustomerPage({ params }: PageProps<"/app/ugyfelek/
 
       {customer.vehicles.length > 0 && (
         <section className="space-y-2">
-          <h2 className="text-lg font-semibold">Járművek</h2>
-          <ul className="space-y-2">
+          <h2 className="text-lg">Járművek</h2>
+          <ul className="rows">
             {customer.vehicles.map((v) => (
               <li key={v.id}>
-                <Link href={`/app/jarmuvek/${v.id}`} className="card flex justify-between hover:border-brand-500">
+                <Link href={`/app/jarmuvek/${v.id}`} className="row hover:bg-field">
                   <span className="font-semibold">{v.plate}</span>
                   <span className="text-ink-500">{[v.make, v.model].filter(Boolean).join(" ")}</span>
                 </Link>
@@ -75,7 +75,7 @@ export default async function CustomerPage({ params }: PageProps<"/app/ugyfelek/
       )}
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold">Adatok</h2>
+        <h2 className="text-lg">Adatok</h2>
         <CustomerForm
           customer={{
             id: customer.id,

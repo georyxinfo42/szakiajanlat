@@ -22,10 +22,10 @@ export default async function EditQuotePage({ params, searchParams }: PageProps<
   return (
     <div className="space-y-4">
       <BackLink href={`/app/ajanlatok/${q.id}`} label={q.number} />
-      <h1 className="text-2xl font-bold">Ajánlat szerkesztése</h1>
+      <h1 className="text-3xl">Ajánlat szerkesztése</h1>
       {q.status === "ACCEPTED" && (
-        <p className="rounded-xl bg-amber-50 px-4 py-3 text-amber-900">
-          Ezt az ajánlatot az ügyfél már elfogadta. Módosítás helyett érdemes másolatot készíteni.
+        <p className="status-late">
+          Ezt az ügyfél már elfogadta. Módosítás helyett inkább készíts másolatot.
         </p>
       )}
       <QuoteBuilder

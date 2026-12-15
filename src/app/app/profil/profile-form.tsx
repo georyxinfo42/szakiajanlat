@@ -35,7 +35,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
     <form
       onSubmit={keepValues}
       action={action}
-      className="card space-y-4"
+      className="space-y-4"
       noValidate
     >
       <FormMessage state={state} />
@@ -113,23 +113,15 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
 
       <fieldset>
         <legend className="label">ÁFA</legend>
-        <div className="grid gap-2">
+        <div className="seg-col">
           {VAT_MODES.map((m) => (
-            <label
-              key={m.id}
-              className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 ${
-                vatMode === m.id
-                  ? "border-brand-500 bg-brand-50"
-                  : "border-slate-300 bg-white"
-              }`}
-            >
+            <label key={m.id}>
               <input
                 type="radio"
                 name="vatMode"
                 value={m.id}
                 checked={vatMode === m.id}
                 onChange={() => setVatMode(m.id)}
-                className="h-5 w-5 accent-brand-600"
               />
               <span className="text-base">{m.label}</span>
             </label>
@@ -179,7 +171,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
             name="logo"
             type="file"
             accept={ACCEPTED_LOGO_TYPES.join(",")}
-            className="block w-full text-sm file:mr-3 file:min-h-11 file:rounded-lg file:border-0 file:bg-slate-100 file:px-4 file:font-semibold"
+            className="block w-full text-sm file:mr-3 file:min-h-11 file:rounded-lg file:border file:border-ink-900 file:bg-white file:px-4 file:font-semibold"
             onChange={async (ev) => {
               const input = ev.currentTarget;
               const f = input.files?.[0];

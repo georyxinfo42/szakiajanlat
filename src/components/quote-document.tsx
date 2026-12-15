@@ -5,20 +5,18 @@ type Item = { id: string; name: string; unit: string; quantity: number; material
 
 export function QuoteItemsList({ items }: { items: Item[] }) {
   return (
-    <ul className="divide-y divide-slate-200">
+    <ul>
       {items.map((it) => {
         const t = lineTotals(it);
+        const both = it.materialUnitPrice > 0 && it.laborUnitPrice > 0;
         return (
-          <li key={it.id} className="py-3">
-            <div className="flex justify-between gap-3">
-              <span className="text-base font-semibold">{it.name}</span>
-              <span className="shrink-0 text-base font-bold">{formatHuf(t.total)}</span>
-            </div>
-            <p className="text-sm text-ink-500">
-              {formatQty(it.quantity)} {it.unit}
-              {it.materialUnitPrice > 0 && ` · anyag ${formatHuf(it.materialUnitPrice)}/${it.unit}`}
-              {it.laborUnitPrice > 0 && ` · munkadíj ${formatHuf(it.laborUnitPrice)}/${it.unit}`}
-            </p>
+          <li key={it.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 border-t border-line py-3">
+            <b className="font-semibold [overflow-wrap:anywhere]">{it.name}</b>
+            <b className="font-semibold whitespace-nowrap">{formatHuf(t.total)}</b>
+            <span className="col-span-2 text-[15px] text-ink-500">
+              {formatQty(it.quantity)}&nbsp;{it.unit} × {formatHuf(it.materialUnitPrice + it.laborUnitPrice)}
+              {both && ` (anyag ${formatHuf(it.materialUnitPrice)}, munka ${formatHuf(it.laborUnitPrice)})`}
+            </span>
           </li>
         );
       })}
@@ -28,23 +26,23 @@ export function QuoteItemsList({ items }: { items: Item[] }) {
 
 export function QuoteTotalsBox({ totals, vatMode }: { totals: QuoteTotals; vatMode: string }) {
   const row = (label: string, value: string) => (
-    <div className="flex justify-between gap-4">
-      <span className="text-ink-700">{label}</span>
-      <span className="font-semibold">{value}</span>
+    <div className="flex justify-between gap-4 border-t border-line py-2.5 text-ink-500">
+      <span>{label}</span>
+      <span className="whitespace-nowrap">{value}</span>
     </div>
   );
   return (
-    <div className="space-y-1 text-base">
+    <div className="text-base">
       {row("Anyagköltség", formatHuf(totals.materialTotal))}
       {row("Munkadíj", formatHuf(totals.laborTotal))}
       {totals.discount > 0 &&
         row(`Kedvezmény (${String(totals.discountPercent).replace(".", ",")}%)`, `−${formatHuf(totals.discount)}`)}
       {row("Nettó összesen", formatHuf(totals.net))}
       {row(vatLabel(vatMode, totals.vatRate), vatMode === "AAM" ? "nincs" : formatHuf(totals.vat))}
-      <div className="mt-2 flex items-baseline justify-between border-t border-slate-200 pt-2">
-        <span className="text-lg font-semibold">Fizetendő</span>
-        <span className="text-2xl font-extrabold text-brand-700">{formatHuf(totals.gross)}</span>
-      </div>
+      <p className="total text-lg">
+        <span>Fizetendő</span>
+        <b className="big text-[28px]">{formatHuf(totals.gross)}</b>
+      </p>
     </div>
   );
 }

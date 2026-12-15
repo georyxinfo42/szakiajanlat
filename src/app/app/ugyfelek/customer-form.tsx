@@ -25,7 +25,7 @@ export function CustomerForm({ customer }: { customer?: Customer }) {
     <form
       onSubmit={keepValues}
       action={action}
-      className="card space-y-4"
+      className="space-y-4"
       noValidate
     >
       <FormMessage state={state} />

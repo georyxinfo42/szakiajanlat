@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { canCustomerDecide, needsReminder, statusAfterOpen, statusAfterSend } from "./status";
+import { canCustomerDecide, needsReminder, statusAfterOpen, statusAfterSend, waitingNote } from "./status";
 
 describe("status transitions", () => {
   it("send moves DRAFT to SENT only", () => {
@@ -38,5 +38,19 @@ describe("needsReminder", () => {
   it("waits another 3 days after a reminder", () => {
     expect(needsReminder({ status: "SENT", sentAt: daysAgo(10), reminderSentAt: daysAgo(1) }, now)).toBe(false);
     expect(needsReminder({ status: "SENT", sentAt: daysAgo(10), reminderSentAt: daysAgo(4) }, now)).toBe(true);
+  });
+});
+
+describe("waiting line on the dashboard", () => {
+  const now = new Date("2026-12-15T12:00:00Z");
+  const ago = (d: number) => new Date(now.getTime() - d * 864e5);
+  const q = (o: Partial<Parameters<typeof waitingNote>[0]>) =>
+    waitingNote({ status: "SENT", sentAt: ago(0), openedAt: null, reminderSentAt: null, createdAt: ago(5), ...o }, now);
+  it("says when it was sent or opened, and flags it when a reminder is due", () => {
+    expect(q({})).toEqual({ text: "ma küldted", late: false });
+    expect(q({ sentAt: ago(1) })).toEqual({ text: "tegnap küldted", late: false });
+    expect(q({ sentAt: ago(4) })).toEqual({ text: "4 napja küldted", late: true });
+    expect(q({ status: "OPENED", sentAt: ago(2), openedAt: ago(0) })).toEqual({ text: "ma megnyitotta", late: false });
+    expect(q({ sentAt: ago(9), reminderSentAt: ago(1) })).toEqual({ text: "tegnap emlékeztetted", late: false });
   });
 });

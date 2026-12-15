@@ -8,9 +8,7 @@ test("price list: grouped default catalog, note, Alap tételek hozzáadása @log
   await page.waitForURL("**/app");
   await page.goto("/app/arlista");
   await expect(
-    page.getByText(
-      "Az alapárak tájékoztató jellegűek, írd át őket a saját áraidra.",
-    ),
+    page.getByText("Nettó árak. Írd át a sajátodra."),
   ).toBeVisible();
   for (const cat of ["Karbantartás", "Fék", "Alkatrészek"])
     await expect(

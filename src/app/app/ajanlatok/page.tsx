@@ -6,8 +6,7 @@ import { totalsOf } from "@/lib/quotes";
 import { formatDate, formatHuf } from "@/lib/format";
 import { QUOTE_STATUSES, statusLabel } from "@/lib/quote-number";
 import { StatusBadge } from "@/components/status-badge";
-import { DocIcon } from "@/components/icons";
-import { needsReminder } from "@/lib/status";
+import { waitingNote } from "@/lib/status";
 
 export const metadata: Metadata = { title: "Ajánlatok" };
 
@@ -38,18 +37,19 @@ export default async function QuotesPage({ searchParams }: PageProps<"/app/ajanl
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Ajánlatok</h1>
+        <h1 className="text-3xl">Ajánlatok</h1>
         <Link href="/app/ajanlatok/uj" className="btn-primary">
-          + Új
+          Új ajánlat
         </Link>
       </div>
-      <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="Szűrés állapot szerint">
+      <nav className="-mx-4 flex gap-4 overflow-x-auto px-4" aria-label="Szűrés állapot szerint">
         {["", ...QUOTE_STATUSES].map((s) => (
           <Link
             key={s || "all"}
             href={filterHref(s)}
-            className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold ${
-              s === status ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 bg-white text-ink-700"
+            aria-current={s === status ? "page" : undefined}
+            className={`flex min-h-11 shrink-0 items-center border-b-2 font-semibold ${
+              s === status ? "border-ink-900" : "border-transparent text-ink-500"
             }`}
           >
             {s ? statusLabel(s) : "Mind"}
@@ -63,35 +63,26 @@ export default async function QuotesPage({ searchParams }: PageProps<"/app/ajanl
       </form>
 
       {quotes.length === 0 ? (
-        <div className="card py-10 text-center">
-          <DocIcon className="mx-auto h-10 w-10 text-ink-500" />
-          <p className="mt-2 text-lg font-semibold">{q || status ? "Nincs találat." : "Még nincs ajánlatod."}</p>
-          {!q && !status && (
-            <Link href="/app/ajanlatok/uj" className="btn-primary mt-4">
-              Első ajánlat elkészítése
-            </Link>
-          )}
-        </div>
+        <p className="border-t border-line py-6 text-lg">{q || status ? "Nincs találat." : "Itt lesznek az ajánlataid."}</p>
       ) : (
-        <ul className="space-y-2">
-          {quotes.map((qq) => (
-            <li key={qq.id}>
-              <Link href={`/app/ajanlatok/${qq.id}`} className="card block space-y-1 hover:border-brand-500">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-base font-bold">{qq.number}</span>
-                  <StatusBadge status={qq.status} />
-                </div>
-                <p className="truncate text-base">{qq.title || "Névtelen munka"}</p>
-                {needsReminder(qq) && <p className="text-sm font-semibold text-amber-700">Válaszra vár, küldj emlékeztetőt!</p>}
-                <div className="flex justify-between gap-2 text-sm text-ink-500">
-                  <span className="truncate">
-                    {qq.customer?.name ?? "Nincs ügyfél"} · {formatDate(qq.createdAt)}
+        <ul className="rows">
+          {quotes.map((qq) => {
+            const late = waitingNote(qq).late;
+            return (
+              <li key={qq.id}>
+                <Link href={`/app/ajanlatok/${qq.id}`} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 py-3">
+                  <b className="truncate font-semibold">{qq.customer?.name ?? (qq.title || "Névtelen munka")}</b>
+                  <b className="font-semibold whitespace-nowrap">{formatHuf(totalsOf(qq).gross)}</b>
+                  <span className="truncate text-[15px] text-ink-500">
+                    {qq.number} · {qq.customer ? qq.title || "Névtelen munka" : formatDate(qq.createdAt)}
                   </span>
-                  <span className="shrink-0 font-semibold text-ink-900">{formatHuf(totalsOf(qq).gross)}</span>
-                </div>
-              </Link>
-            </li>
-          ))}
+                  <span className="text-right">
+                    {late ? <span className="status-late text-sm">Emlékeztess</span> : <StatusBadge status={qq.status} />}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

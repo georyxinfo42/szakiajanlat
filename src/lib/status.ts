@@ -42,3 +42,18 @@ export function needsReminder(
 export function daysSince(d: Date, now: Date = new Date()): number {
   return Math.floor((now.getTime() - d.getTime()) / (24 * 60 * 60 * 1000));
 }
+
+function daysAgo(days: number): string {
+  return days <= 0 ? "ma" : days === 1 ? "tegnap" : `${days} napja`;
+}
+
+/** One line under a waiting quote on the dashboard: "ma megnyitotta", "4 napja küldted". `late` = time to remind. */
+export function waitingNote(
+  q: { status: string; sentAt: Date | null; openedAt: Date | null; reminderSentAt: Date | null; createdAt: Date },
+  now: Date = new Date(),
+): { text: string; late: boolean } {
+  const late = needsReminder(q, now);
+  if (q.status === "OPENED" && q.openedAt) return { text: `${daysAgo(daysSince(q.openedAt, now))} megnyitotta`, late };
+  if (q.reminderSentAt) return { text: `${daysAgo(daysSince(q.reminderSentAt, now))} emlékeztetted`, late };
+  return { text: `${daysAgo(daysSince(q.sentAt ?? q.createdAt, now))} küldted`, late };
+}

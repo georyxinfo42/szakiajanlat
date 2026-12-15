@@ -113,7 +113,7 @@ export function NewCatalogItem({ trade }: { trade: string }) {
         className="btn-secondary w-full"
         onClick={() => setOpen(true)}
       >
-        + Új tétel hozzáadása
+        Új tétel
       </button>
     );
   }
@@ -121,10 +121,10 @@ export function NewCatalogItem({ trade }: { trade: string }) {
     <form
       onSubmit={keepValues}
       action={action}
-      className="card space-y-3"
+      className="space-y-3 border-l-[3px] border-ink-900 pl-3"
       noValidate
     >
-      <h2 className="text-lg font-semibold">Új tétel</h2>
+      <h2 className="text-lg">Új tétel</h2>
       <FormMessage state={state} />
       <input type="hidden" name="trade" value={trade} />
       <ItemFields errors={state?.errors ?? {}} prefix="new" />
@@ -159,17 +159,17 @@ export function CatalogItemRow({ item }: { item: Item }) {
       <button
         type="button"
         onClick={() => setEditing(true)}
-        className="card flex w-full items-center justify-between gap-3 text-left hover:border-brand-500"
+        className="flex min-h-14 w-full items-center justify-between gap-3 py-3 text-left hover:bg-field"
       >
-        <span>
-          <span className="block text-base font-semibold">{item.name}</span>
+        <span className="min-w-0">
+          <span className="block text-base font-semibold [overflow-wrap:anywhere]">{item.name}</span>
           <span className="block text-sm text-ink-500">
             Anyag: {formatHuf(item.materialPrice)} · Munka:{" "}
             {formatHuf(item.laborPrice)}
           </span>
         </span>
         <span className="shrink-0 text-right">
-          <span className="block text-base font-bold">
+          <span className="block text-base font-semibold whitespace-nowrap">
             {formatHuf(item.materialPrice + item.laborPrice)}
           </span>
           <span className="block text-sm text-ink-500">/ {item.unit}</span>
@@ -178,7 +178,7 @@ export function CatalogItemRow({ item }: { item: Item }) {
     );
   }
   return (
-    <div className="card space-y-3 border-brand-500">
+    <div className="space-y-3 border-l-[3px] border-ink-900 py-3 pl-3">
       <form
         onSubmit={keepValues}
         action={action}
@@ -207,7 +207,7 @@ export function CatalogItemRow({ item }: { item: Item }) {
         }}
       >
         <input type="hidden" name="id" value={item.id} />
-        <SubmitButton className="btn-danger w-full" pendingText="Törlés…">
+        <SubmitButton className="btn-ghost text-bad" pendingText="Törlés…">
           Tétel törlése
         </SubmitButton>
       </form>
@@ -219,12 +219,9 @@ export function CatalogItemRow({ item }: { item: Item }) {
 export function AddDefaultItems({ trade }: { trade: string }) {
   const [state, action] = useActionState(addDefaultItems, undefined);
   return (
-    <form action={action} className="card space-y-2">
+    <form action={action} className="space-y-2 border-t border-line pt-4">
       <input type="hidden" name="trade" value={trade} />
-      <p className="text-sm text-ink-700">
-        Hiányzik néhány gyakori tétel? Ez csak azokat adja hozzá, amelyek még
-        nincsenek meg. A saját áraid nem változnak.
-      </p>
+      <p className="text-sm text-ink-500">Csak a hiányzókat adja hozzá, az áraidat nem írja át.</p>
       <SubmitButton className="btn-secondary" pendingText="Hozzáadás…">
         Alap tételek hozzáadása
       </SubmitButton>

@@ -32,7 +32,7 @@ export function LegalDoc({
   return (
     <article className="legal space-y-4 text-base leading-relaxed text-ink-800">
       <header>
-        <h1 className="text-2xl font-bold text-ink-900">{title}</h1>
+        <h1 className="text-2xl text-ink-900">{title}</h1>
         <p className="mt-1 text-sm text-ink-500">
           Hatályos: {LEGAL_EFFECTIVE_DATE}
         </p>
@@ -53,7 +53,7 @@ export function Section({
 }) {
   return (
     <section className="space-y-2">
-      <h2 className="pt-2 text-lg font-bold text-ink-900">
+      <h2 className="pt-2 text-lg text-ink-900">
         {n}. {title}
       </h2>
       {children}
