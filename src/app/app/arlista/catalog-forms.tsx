@@ -102,7 +102,8 @@ function ItemFields({
   );
 }
 
-export function NewCatalogItem({ trade }: { trade: string }) {
+/** "Új tétel" inside a group: the new item goes into that group (none = "Saját tételek"). */
+export function NewCatalogItem({ trade, group = "" }: { trade: string; group?: string }) {
   const [open, setOpen] = useState(false);
   const [state, action] = useActionState(createCatalogItem, undefined);
   const keepValues = useKeepFormValues(state);
@@ -125,6 +126,7 @@ export function NewCatalogItem({ trade }: { trade: string }) {
       <h2 className="section-title">Új tétel</h2>
       <FormMessage state={state} />
       <input type="hidden" name="trade" value={trade} />
+      <input type="hidden" name="category" value={group} />
       <ItemFields errors={state?.errors ?? {}} prefix="new" />
       <div className="grid grid-cols-2 gap-2">
         <button

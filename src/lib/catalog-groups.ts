@@ -27,3 +27,15 @@ export function groupCatalog<T extends Groupable>(items: T[], firstTrade: string
       Number(a.trade !== firstTrade) - Number(b.trade !== firstTrade) || a.trade.localeCompare(b.trade) || rank(a) - rank(b),
   );
 }
+
+/**
+ * The category to store for a new item added in a price-list group. "" (no group, or the own group)
+ * = "Saját tételek". Valid names: the trade's default groups and the groups the tradesperson already
+ * has. null = not a valid group name.
+ */
+export function categoryForNewItem(group: string, trade: string, existing: string[]): string | null {
+  const g = group.trim();
+  if (!g || g === OWN_GROUP) return "";
+  const known = new Set([...(DEFAULT_CATALOG[trade as TradeId] ?? []).map((d) => d.category), ...existing.filter(Boolean)]);
+  return known.has(g) ? g : null;
+}

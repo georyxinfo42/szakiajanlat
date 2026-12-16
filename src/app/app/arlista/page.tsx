@@ -58,7 +58,7 @@ export default async function CatalogPage({ searchParams }: PageProps<"/app/arli
           <CatalogItemRow key={it.id} item={row(it)} group={g.title} />
         ))}
       </div>
-      <NewCatalogItem trade={trade} />
+      <NewCatalogItem trade={trade} group={g.title} />
     </>
   );
   const tiles = (gs: typeof grouped) => (
@@ -145,7 +145,7 @@ export default async function CatalogPage({ searchParams }: PageProps<"/app/arli
               <div className="card">
                 <p className="ln text-[#5a665f]">Nincs még {matLabel.toLowerCase()} tételed.</p>
               </div>
-              <NewCatalogItem trade={trade} />
+              <NewCatalogItem trade={trade} group={matLabel} />
             </>
           )}
         </PriceSearch>

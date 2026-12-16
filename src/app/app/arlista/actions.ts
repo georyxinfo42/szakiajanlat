@@ -9,6 +9,7 @@ import { parseHuNumber } from "@/lib/format";
 import { TRADE_IDS, tradeLabel } from "@/lib/trades";
 import { notify } from "@/lib/notifications";
 import { addMissingDefaults, seedCatalogForUser } from "@/lib/catalog";
+import { categoryForNewItem } from "@/lib/catalog-groups";
 
 const price = z
   .number("Adj meg egy számot.")
@@ -48,10 +49,19 @@ export async function createCatalogItem(
   const parsed = parseItem(fd);
   if (!parsed.success) return { errors: fieldErrors(parsed.error) };
   const d = parsed.data;
+  // the group the "Új tétel" button was pressed in; none = "Saját tételek"
+  const own = await db.catalogItem.findMany({
+    where: { userId: user.id, trade: d.trade },
+    select: { category: true },
+    distinct: ["category"],
+  });
+  const category = categoryForNewItem(str(fd, "category"), d.trade, own.map((o) => o.category));
+  if (category === null) return { message: "Ismeretlen csoport. Frissítsd az oldalt, és próbáld újra." };
   await db.catalogItem.create({
     data: {
       userId: user.id,
       trade: d.trade,
+      category,
       name: d.name,
       unit: d.unit,
       materialPrice: Math.round(d.materialPrice),
