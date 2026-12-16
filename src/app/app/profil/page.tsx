@@ -1,36 +1,21 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { requireUser } from "@/lib/auth";
 import { logout } from "@/app/(auth)/actions";
 import { db } from "@/lib/db";
-import { ListHeading, PageHeader } from "@/components/panels";
-import { tradeLabel } from "@/lib/trades";
+import { GroupHeading, Icon, LinkRow, PageHeader } from "@/components/panels";
 import { vatLabel } from "@/lib/calc";
 import { subscriptionState } from "@/lib/subscription";
 import { LEGAL_PAGES } from "@/lib/legal";
 
-export const metadata: Metadata = { title: "Beállítások" };
-
-const rowCls = "hover-row flex items-center justify-between gap-3";
+export const metadata: Metadata = { title: "Továbbiak" };
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section>
-      <ListHeading>{title}</ListHeading>
-      <ul className="hover-list">{children}</ul>
-    </section>
-  );
-}
-
-function Row({ href, label, value }: { href: string; label: string; value?: ReactNode }) {
-  return (
-    <li>
-      <Link href={href} className={rowCls}>
-        <b className="min-w-0 flex-1 font-semibold">{label}</b>
-        {value != null && <span className="max-w-[55%] text-right text-[15px] [overflow-wrap:anywhere] text-[#5c5c59]">{value}</span>}
-      </Link>
-    </li>
+    <>
+      <GroupHeading>{title}</GroupHeading>
+      <section className="card">{children}</section>
+    </>
   );
 }
 
@@ -41,47 +26,57 @@ const SUB_LABEL: Record<string, string> = {
   EXPIRED: "Lejárt",
 };
 
-export default async function SettingsPage() {
+/** Everything that is not a quote, a customer or a price: one list. */
+export default async function MorePage() {
   const user = await requireUser();
-  const vehicleCount = await db.vehicle.count({ where: { userId: user.id } });
+  const [vehicleCount, calc, unread] = await Promise.all([
+    db.vehicle.count({ where: { userId: user.id } }),
+    db.calculator.findFirst({ where: { userId: user.id, enabled: true }, select: { id: true } }),
+    db.notification.count({ where: { userId: user.id, readAt: null } }),
+  ]);
   const showVehicles = user.trade === "autoszerelo" || vehicleCount > 0;
   const sub = subscriptionState(user);
   return (
-    <div>
-      <PageHeader color="gy" title="Beállítások" />
+    <>
+      <PageHeader title="Továbbiak" />
 
-      <Group title="Céged">
-        <Row href="/app/profil/cegadatok" label="Név és cégadatok" value={user.companyName || user.name || "Nincs megadva"} />
-        <Row href="/app/profil/cegadatok#logo" label="Logó" value={user.logoKey ? "Feltöltve" : "Nincs"} />
-        <Row href="/app/profil/cegadatok#trade" label="Szakma" value={tradeLabel(user.trade)} />
-        <Row href="/app/profil/cegadatok" label="ÁFA" value={vatLabel(user.vatMode, user.vatRate)} />
+      <Group title="Ügyfélszerzés">
+        <LinkRow href="/app/kalkulator" label="Árkalkulátor" value={calc ? "Bekapcsolva" : "Kikapcsolva"} />
+        <LinkRow href="/app/erdeklodok" label="Érdeklődők" />
       </Group>
 
-      <Group title="Munka">
-        <Row href="/app/arlista" label="Árlista" />
-        <Row href="/app/kalkulator" label="Árkalkulátor" />
-        <Row href="/app/ugyfelek" label="Ügyfelek" />
-        {showVehicles && <Row href="/app/jarmuvek" label="Járművek" />}
-        <Row href="/app/ertesitesek" label="Értesítések" />
+      {showVehicles && (
+        <Group title="Munka">
+          <LinkRow href="/app/jarmuvek" label="Járművek" value={vehicleCount ? `${vehicleCount} jármű` : undefined} />
+        </Group>
+      )}
+
+      <Group title="Céged">
+        <LinkRow href="/app/profil/cegadatok" label="Cégadatok" value={user.companyName || user.name || "Nincs megadva"} />
+        <LinkRow href="/app/profil/cegadatok#logo" label="Logó" value={user.logoKey ? "Feltöltve" : "Nincs"} />
+        <LinkRow href="/app/profil/cegadatok#afa" label="ÁFA" value={vatLabel(user.vatMode, user.vatRate)} />
       </Group>
 
       <Group title="Fiók">
-        <Row href="/app/elofizetes" label="Előfizetés" value={SUB_LABEL[sub.status] ?? ""} />
-        <li className="flex min-h-[60px] items-center px-4 text-[15px] text-ink-500">Belépési e-mail: {user.email}</li>
-        <li>
-          <form action={logout}>
-            <button type="submit" className={`${rowCls} w-full text-left font-semibold text-bad`}>
-              Kijelentkezés
-            </button>
-          </form>
-        </li>
+        <LinkRow href="/app/ertesitesek" label="Értesítések" value={unread ? `${unread} új` : undefined} />
+        <LinkRow href="/app/osszesito" label="Havi összesítő" />
+        <LinkRow href="/app/elofizetes" label="Előfizetés" value={SUB_LABEL[sub.status] ?? ""} />
+        <form action={logout}>
+          <button type="submit" className="ln">
+            <span className="g">
+              <b className="bad">Kijelentkezés</b>
+              <small>{user.email}</small>
+            </span>
+            <Icon name="ch" className="ch" />
+          </button>
+        </form>
       </Group>
 
       <Group title="Jogi tudnivalók">
         {LEGAL_PAGES.map((p) => (
-          <Row key={p.href} href={p.href} label={p.label} />
+          <LinkRow key={p.href} href={p.href} label={p.label} />
         ))}
       </Group>
-    </div>
+    </>
   );
 }

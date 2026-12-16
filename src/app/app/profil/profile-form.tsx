@@ -111,7 +111,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
         </select>
       </Field>
 
-      <fieldset>
+      <fieldset id="afa" className="scroll-mt-4">
         <legend className="label">ÁFA</legend>
         <div className="seg-col">
           {VAT_MODES.map((m) => (

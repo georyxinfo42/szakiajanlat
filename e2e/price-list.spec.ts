@@ -12,7 +12,7 @@ test("price list: grouped default catalog, note, Alap tételek hozzáadása @log
   ).toBeVisible();
   for (const cat of ["Karbantartás", "Fék", "Alkatrészek"])
     await expect(
-      page.getByRole("heading", { name: new RegExp(`^${cat} \\(\\d+\\)$`) }),
+      page.getByRole("heading", { name: new RegExp(`^${cat} \\d+ tétel$`) }),
     ).toBeVisible();
   await expect(
     page

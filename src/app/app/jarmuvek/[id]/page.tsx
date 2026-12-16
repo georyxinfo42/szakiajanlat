@@ -32,15 +32,14 @@ export default async function VehiclePage({ params }: PageProps<"/app/jarmuvek/[
   return (
     <div className="space-y-5">
       <PageHeader
-        color="gy"
-        title={<span className="inline-block rounded-lg border-[3px] border-ink-900 bg-white px-3 py-1 font-mono text-[28px] font-bold tracking-wider md:text-[34px]">{v.plate}</span>}
+        title={<span className="inline-block rounded-lg border-[3px] border-ink-900 bg-white text-ink-900 px-3 py-1 font-mono text-[28px] font-bold tracking-wider md:text-[34px]">{v.plate}</span>}
         back={{ href: "/app/jarmuvek", label: "Járművek" }}
       >
-        <div className="mt-2">
+        <div className="mt-2 inline-block rounded-lg bg-white px-2 py-1">
           <InspectionBadge expiry={v.inspectionExpiry} />
         </div>
       </PageHeader>
-      <p className="text-base text-ink-700">
+      <p className="mt text-base text-[#62666d]">
         {[v.make, v.model, v.year].filter(Boolean).join(" ")}
         {v.odometerKm != null && ` · ${formatQty(v.odometerKm)} km`}
         {v.customer && (
@@ -54,7 +53,7 @@ export default async function VehiclePage({ params }: PageProps<"/app/jarmuvek/[
       </p>
 
       {(status === "due" || status === "expired") && v.customer && (
-        <div className="panel-pad space-y-3 rounded-[24px] bg-brand-600">
+        <div className="card space-y-3 py-4">
           <p className="text-base font-semibold">
             A műszaki vizsga {formatDate(v.inspectionExpiry)} napon {status === "expired" ? "lejárt" : "lejár"}.
           </p>
@@ -62,17 +61,17 @@ export default async function VehiclePage({ params }: PageProps<"/app/jarmuvek/[
         </div>
       )}
 
-      <Link href={`/app/ajanlatok/uj?jarmu=${v.id}${v.customerId ? `&ugyfel=${v.customerId}` : ""}`} className="btn-primary w-full">
+      <Link href={`/app/ajanlatok/uj?jarmu=${v.id}${v.customerId ? `&ugyfel=${v.customerId}` : ""}`} className="b p f">
         Ajánlat erre az autóra
       </Link>
 
       {v.quotes.length > 0 && (
         <section className="space-y-2">
           <h2 className="section-title">Korábbi ajánlatok</h2>
-          <ul className="hover-list">
+          <ul className="card">
             {v.quotes.map((q) => (
               <li key={q.id}>
-                <Link href={`/app/ajanlatok/${q.id}`} className="hover-row flex min-h-14 items-center justify-between gap-3">
+                <Link href={`/app/ajanlatok/${q.id}`} className="ln justify-between">
                   <span className="font-semibold">{q.number}</span>
                   <span className="text-ink-500">{q.title || formatDate(q.createdAt)}</span>
                 </Link>

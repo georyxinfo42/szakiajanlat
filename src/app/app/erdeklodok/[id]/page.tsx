@@ -39,18 +39,18 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
         </p>
       )}
       <section className="space-y-1">
-        <PageHeader color="ye" title={lead.name} back={{ href: "/app/erdeklodok", label: "Érdeklődők" }}>
-          <p className="pm mt-2">
+        <PageHeader lift title={lead.name} back={{ href: "/app/erdeklodok", label: "Érdeklődők" }}>
+          <p className="mt-2">
             {tradeLabel(lead.trade)} · {formatDateTime(lead.createdAt)}
           </p>
-          <p className="pm">{[lead.city, lead.email].filter(Boolean).join(" · ")}</p>
+          <p>{[lead.city, lead.email].filter(Boolean).join(" · ")}</p>
         </PageHeader>
-        <div className="panel-dark panel-pad mt-5 rounded-[20px]">
-          <p className="text-[15px] text-white/70">Ezt az ársávot látta:</p>
+        <div className="card lift py-4">
+          <p className="text-[15px] text-[#62666d]">Ezt az ársávot látta:</p>
           <p className="mt-1 text-[26px] leading-tight font-[750] tabular-nums md:text-[32px]">{bandDisplay(lead.bandMin, lead.bandMax).text}</p>
         </div>
         {tel && (
-          <a href={`tel:${tel}`} className="btn-primary mt-4 w-full">
+          <a href={`tel:${tel}`} className="b p f mt-4">
             Hívás: {lead.phone}
           </a>
         )}
@@ -58,7 +58,7 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
 
       <section className="space-y-4">
         {lead.quoteId ? (
-          <Link href={`/app/ajanlatok/${lead.quoteId}`} className="btn-secondary w-full">
+          <Link href={`/app/ajanlatok/${lead.quoteId}`} className="b t f">
             Az ajánlat megnyitása
           </Link>
         ) : lead.anonymizedAt ? (
@@ -66,7 +66,7 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
         ) : (
           <form action={makeQuoteFromLead}>
             <input type="hidden" name="id" value={lead.id} />
-            <SubmitButton className="btn-dark w-full" pendingText="Ajánlat készül…">
+            <SubmitButton className="b p f" pendingText="Ajánlat készül…">
               Ajánlat készítése ebből
             </SubmitButton>
           </form>
@@ -81,7 +81,7 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
                 <button
                   type="submit"
                   aria-pressed={lead.status === s}
-                  className={`min-h-12 w-full px-1 text-[15px] leading-tight transition-colors duration-150 ${lead.status === s ? "bg-ink-900 font-semibold text-white" : "hover:bg-field"}`}
+                  className={`min-h-12 w-full px-1 text-[15px] leading-tight transition-colors duration-150 ${lead.status === s ? "bg-[#1d4ed8] font-semibold text-white" : "bg-white hover:bg-[#eef3ff]"}`}
                 >
                   {LEAD_STATUS_LABELS[s as LeadStatus]}
                 </button>
@@ -92,7 +92,7 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
       </section>
 
       {(labels.length > 0 || extraFields.length > 0 || lead.message) && (
-        <section className="panel panel-pad space-y-3">
+        <section className="card space-y-3 py-4">
           <h2 className="section-title">Az ügyfél válaszai</h2>
           <dl className="space-y-2">
             {labels.map((l) => (

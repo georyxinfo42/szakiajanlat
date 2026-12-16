@@ -52,12 +52,11 @@ export default async function EditQuotePage({
       vat={{ mode: user.vatMode, rate: user.vatRate }}
       showVehicle={opts.showVehicle}
       backHref={`/app/ajanlatok/${q.id}`}
-      backLabel={q.number}
-      trade={user.trade}
-      eyebrow={`Szerkesztés · ${q.number}`}
+      heading={`Szerkesztés · ${q.number}`}
+      isDraft={q.status === "DRAFT"}
       notice={
         q.status === "ACCEPTED" ? (
-          <p className="status-late mt-4">
+          <p className="acc mb-3 font-semibold">
             Ezt az ügyfél már elfogadta. Módosítás helyett inkább készíts
             másolatot.
           </p>

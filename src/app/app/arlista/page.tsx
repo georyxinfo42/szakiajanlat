@@ -9,12 +9,13 @@ import {
   CatalogItemRow,
   NewCatalogItem,
 } from "./catalog-forms";
-import { DEFAULT_CATALOG, defaultCategory } from "@/lib/catalog-defaults";
+import { DEFAULT_CATALOG } from "@/lib/catalog-defaults";
+import { groupCatalog } from "@/lib/catalog-groups";
 import type { TradeId } from "@/lib/trades";
 import { loadTradeDefaults } from "./actions";
 import { SubmitButton } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Árlista" };
+export const metadata: Metadata = { title: "Áraim" };
 
 export default async function CatalogPage({
   searchParams,
@@ -39,24 +40,12 @@ export default async function CatalogPage({
   });
   const missingTrades = TRADES.filter((t) => !trades.includes(t.id));
 
-  // group by the default catalog's categories (in its order), own items last
-  const OWN = "Saját tételek";
-  const order = Array.from(
-    new Set((DEFAULT_CATALOG[trade as TradeId] ?? []).map((d) => d.category)),
-  );
-  const byCat = new Map<string, typeof items>();
-  for (const it of items) {
-    const cat = it.category || defaultCategory(trade, it.name) || OWN;
-    byCat.set(cat, [...(byCat.get(cat) ?? []), it]);
-  }
-  const rank = (c: string) =>
-    c === OWN ? 1e6 : order.indexOf(c) === -1 ? 1e5 : order.indexOf(c);
-  const grouped = [...byCat.entries()].sort((a, b) => rank(a[0]) - rank(b[0]));
+  const grouped = groupCatalog(items, trade);
 
   return (
-    <div className="space-y-5">
-      <PageHeader color="gr" title="Árlista">
-        <p className="pm mt-2">Nettó árak. Írd át a sajátodra.</p>
+    <div className="space-y-4">
+      <PageHeader title="Áraim">
+        <p className="mt-1">Nettó árak. Írd át a sajátodra.</p>
       </PageHeader>
 
       {trades.length > 1 && (
@@ -70,7 +59,7 @@ export default async function CatalogPage({
               href={`/app/arlista?szakma=${t}`}
               aria-current={t === trade ? "page" : undefined}
               className={`flex min-h-11 shrink-0 items-center border-b-2 font-semibold ${
-                t === trade ? "border-ink-900" : "border-transparent text-ink-500"
+                t === trade ? "border-[#1d4ed8] text-[#1d4ed8]" : "border-transparent text-[#62666d]"
               }`}
             >
               {tradeLabel(t)}
@@ -85,41 +74,39 @@ export default async function CatalogPage({
           name="q"
           defaultValue={q}
           placeholder="Keresés a tételek között…"
-          className="input"
+          className="fi"
           aria-label="Keresés"
         />
-        <button className="btn-secondary shrink-0">Keres</button>
+        <button className="b p shrink-0">Keres</button>
       </form>
 
       <NewCatalogItem trade={trade} />
 
       {items.length === 0 ? (
-        <div className="panel panel-pad text-ink-700">
+        <div className="card py-4">
           {q
             ? "Nincs találat."
             : `Még nincs tételed a(z) ${tradeLabel(trade)} szakmában.`}
           {!q && (
             <form action={loadTradeDefaults} className="mt-3">
               <input type="hidden" name="trade" value={trade} />
-              <SubmitButton className="btn-primary" pendingText="Betöltés…">
+              <SubmitButton className="b p" pendingText="Betöltés…">
                 Alap árlista betöltése
               </SubmitButton>
             </form>
           )}
         </div>
       ) : (
-        <div className="space-y-8 pt-2">
-          {grouped.map(([cat, list]) => (
-            <section key={cat} aria-label={cat}>
-              <h2 className="mb-2 section-title">
-                {cat}{" "}
-                <span className="text-sm font-normal text-ink-500">
-                  ({list.length})
-                </span>
+        <div>
+          {grouped.map((g) => (
+            <section key={g.title} aria-label={g.title} className="card cat">
+              <h2 className="ct">
+                {g.title}{" "}
+                <span>{g.items.length} tétel</span>
               </h2>
-              <ul className="rows">
-                {list.map((it) => (
-                  <li key={it.id}>
+              <ul>
+                {g.items.map((it) => (
+                  <li key={it.id} className="border-b border-[#e6e7ea] last:border-b-0">
                     <CatalogItemRow
                       item={{
                         id: it.id,
@@ -144,19 +131,19 @@ export default async function CatalogPage({
       )}
 
       {missingTrades.length > 0 && (
-        <details className="panel px-5 py-1 md:px-7">
-          <summary className="flex min-h-12 cursor-pointer items-center text-base font-semibold">
+        <details className="card">
+          <summary className="flex min-h-12 cursor-pointer items-center">
             Más szakma árlistájának betöltése
           </summary>
-          <form action={loadTradeDefaults} className="mt-3 flex gap-2">
-            <select name="trade" className="input" aria-label="Szakma">
+          <form action={loadTradeDefaults} className="flex gap-2 pb-4">
+            <select name="trade" className="fi" aria-label="Szakma">
               {missingTrades.map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.label}
                 </option>
               ))}
             </select>
-            <SubmitButton className="btn-secondary shrink-0" pendingText="…">
+            <SubmitButton className="b t shrink-0" pendingText="…">
               Betöltés
             </SubmitButton>
           </form>

@@ -32,11 +32,11 @@ export default async function SubscriptionPage({ searchParams }: PageProps<"/app
   ]);
   const live = !!sub?.stripeSubscriptionId && LIVE_STATUSES.has(sub.status);
   const userPlan: PlanId = isPlanId(user.plan) ? user.plan : "BASIC";
-  const tone = s.status === "EXPIRED" ? "text-bad" : s.status === "TRIAL" ? "text-brand-700" : "text-ok";
+  const tone = s.status === "EXPIRED" ? "text-bad" : s.status === "TRIAL" ? "acc" : "text-ok";
 
   return (
     <div className="space-y-8">
-      <PageHeader color="gy" title="Előfizetés" back={{ href: "/app/profil", label: "Beállítások" }} />
+      <PageHeader title="Előfizetés" back={{ href: "/app/profil", label: "Továbbiak" }} />
 
       {sp.siker === "1" &&
         (s.status === "ACTIVE" ? (
@@ -48,7 +48,7 @@ export default async function SubscriptionPage({ searchParams }: PageProps<"/app
         ))}
 
       <section className="panel panel-pad space-y-3">
-        <p className={`display text-[32px] md:text-[40px] ${tone}`}>{SUBSCRIPTION_LABELS[s.status]}</p>
+        <p className={`text-[30px] font-[750] ${tone}`}>{SUBSCRIPTION_LABELS[s.status]}</p>
         {s.status === "TRIAL" && (
           <p>
             Még {s.daysLeft} nap próba (lejárat: {formatDate(s.endsAt)}).

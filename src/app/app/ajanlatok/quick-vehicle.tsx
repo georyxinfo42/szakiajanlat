@@ -37,14 +37,14 @@ export function QuickVehicleForm({
   };
 
   return (
-    <div className="col-span-2 space-y-3 rounded-2xl bg-field p-4" role="group" aria-label="Új jármű">
+    <div className="col-span-2 space-y-3 rounded-[18px] bg-[#eef3ff] p-4" role="group" aria-label="Új jármű">
       <div>
         <label htmlFor="qv-plate" className="label">
           Rendszám
         </label>
         <input
           id="qv-plate"
-          className="input uppercase"
+          className="fi uppercase"
           autoComplete="off"
           autoCapitalize="characters"
           autoFocus
@@ -58,13 +58,13 @@ export function QuickVehicleForm({
           <label htmlFor="qv-make" className="label">
             Gyártmány
           </label>
-          <input id="qv-make" className="input" autoComplete="off" value={make} onChange={(e) => setMake(e.target.value)} />
+          <input id="qv-make" className="fi" autoComplete="off" value={make} onChange={(e) => setMake(e.target.value)} />
         </div>
         <div>
           <label htmlFor="qv-model" className="label">
             Típus
           </label>
-          <input id="qv-model" className="input" autoComplete="off" value={model} onChange={(e) => setModel(e.target.value)} />
+          <input id="qv-model" className="fi" autoComplete="off" value={model} onChange={(e) => setModel(e.target.value)} />
         </div>
       </div>
       {errors.customerId && <p className="field-error">{errors.customerId}</p>}
@@ -77,10 +77,10 @@ export function QuickVehicleForm({
         {customerId ? "A kiválasztott ügyfélhez kerül." : "Előbb válassz ügyfelet, és hozzá kerül."}
       </p>
       <div className="grid grid-cols-2 gap-2">
-        <button type="button" className="btn-secondary" onClick={onCancel} disabled={pending}>
+        <button type="button" className="b t !bg-white" onClick={onCancel} disabled={pending}>
           Mégse
         </button>
-        <button type="button" className="btn-dark" onClick={save} disabled={pending}>
+        <button type="button" className="b p" onClick={save} disabled={pending}>
           {pending ? <Spinner /> : null} Jármű mentése
         </button>
       </div>

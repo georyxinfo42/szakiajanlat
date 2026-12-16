@@ -124,7 +124,7 @@ function AnimatedSheet({ demo }: { demo: Demo }) {
         <span aria-hidden="true">„</span>
         {tokens.map((tok, k) =>
           tok.strong ? (
-            <mark key={k} className={`${hide(k < shown)} border-b-[3px] border-ink-900 bg-transparent font-[800] text-inherit`}>
+            <mark key={k} className={`${hide(k < shown)} border-b-[3px] border-current bg-transparent font-[800] text-inherit`}>
               {tok.text}
             </mark>
           ) : (
@@ -168,11 +168,11 @@ function AnimatedSheet({ demo }: { demo: Demo }) {
   );
 }
 
-/** Landing page hero: an orange surface with the spoken sentence and the quote sheet it becomes. */
+/** Landing page hero: a blue surface with the spoken sentence and the quote sheet it becomes. */
 export function LandingSheet() {
   const [i, setI] = useState(0);
   return (
-    <div className="rounded-[28px] bg-brand-600 px-5 pt-5 text-ink-900 sm:px-7 md:px-9 md:pt-8">
+    <div className="rounded-[28px] bg-brand-600 px-5 pt-5 text-white sm:px-7 md:px-9 md:pt-8">
       <div className="mb-5 flex flex-wrap gap-1.5" role="group" aria-label="Szakma">
         {DEMOS.map((x, k) => (
           <button
@@ -181,7 +181,7 @@ export function LandingSheet() {
             aria-pressed={k === i}
             onClick={() => setI(k)}
             className={`min-h-11 rounded-xl px-4 font-semibold transition-[background-color,color,transform] duration-150 ease-out active:scale-95 ${
-              k === i ? "bg-ink-900 text-white" : "hover:bg-ink-900/10"
+              k === i ? "bg-white text-ink-900" : "hover:bg-white/15"
             }`}
           >
             {x.label}

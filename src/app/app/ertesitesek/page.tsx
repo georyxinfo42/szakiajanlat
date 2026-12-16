@@ -19,31 +19,31 @@ export default async function NotificationsPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader color="gy" title="Értesítések" />
-      <div className="flex justify-end">
+      <PageHeader title="Értesítések" back={{ href: "/app/profil", label: "Továbbiak" }} />
+      <div className="mt flex justify-end">
         {unread > 0 && (
           <form action={markAllRead}>
-            <SubmitButton className="btn-secondary" pendingText="…">
+            <SubmitButton className="b t" pendingText="…">
               Mind olvasott
             </SubmitButton>
           </form>
         )}
       </div>
       {items.length === 0 ? (
-        <div className="panel panel-pad space-y-1">
+        <div className="card mt space-y-1 py-4">
           <p className="text-lg font-semibold">Itt látod, ha egy ügyfél megnyitja vagy elfogadja az ajánlatodat.</p>
         </div>
       ) : (
-        <ul className="hover-list">
+        <ul className="card mt-3">
           {items.map((n) => (
             <li key={n.id}>
               <a
                 href={`/app/ertesitesek/${n.id}`}
-                className="hover-row"
+                className="ln"
               >
-                <span className="min-w-0">
-                  <span className={`block text-base ${n.readAt ? "text-ink-500" : "font-semibold"}`}>{n.message}</span>
-                  <span className="block text-sm text-ink-500">{formatDateTime(n.createdAt)}</span>
+                <span className="g">
+                  <span className={`block ${n.readAt ? "text-[#62666d]" : "font-semibold"}`}>{n.message}</span>
+                  <small>{formatDateTime(n.createdAt)}</small>
                 </span>
               </a>
             </li>

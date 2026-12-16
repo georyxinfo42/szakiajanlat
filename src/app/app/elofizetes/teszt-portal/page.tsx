@@ -19,7 +19,7 @@ export default async function TestPortalPage() {
   const live = !!sub?.stripeSubscriptionId && LIVE_STATUSES.has(sub.status);
   return (
     <div className="space-y-6">
-      <PageHeader color="gy" title="Teszt portál" back={{ href: "/app/elofizetes", label: "Előfizetés" }} />
+      <PageHeader title="Teszt portál" back={{ href: "/app/elofizetes", label: "Előfizetés" }} />
       <p className="text-ink-500">Élesben itt a Stripe oldala nyílik meg: kártyacsere, lemondás, Stripe-számlák.</p>
       {!live || !sub ? (
         <p>Nincs élő előfizetés.</p>
