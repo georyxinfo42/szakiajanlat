@@ -3,69 +3,57 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { SubmitButton } from "@/components/ui";
+import { Mark } from "@/components/panels";
 import { emailAvailable } from "@/lib/messaging";
 import { LoginForm } from "./login-form";
 import { demoLogin } from "../actions";
+import { AuthTabs } from "../auth-tabs";
 
 export const metadata: Metadata = { title: "Belépés" };
 
-export default async function LoginPage({
-  searchParams,
-}: PageProps<"/belepes">) {
+export default async function LoginPage({ searchParams }: PageProps<"/belepes">) {
   if (await getCurrentUser()) redirect("/app");
   const sp = await searchParams;
   return (
-    <div className="space-y-6">
-      <h1 className="page-title">Belépés</h1>
+    <>
+      <AuthTabs current="be" />
+      <h1>Üdv újra!</h1>
+      <p className="m">Lépj be a folytatáshoz.</p>
       <LoginForm />
       {emailAvailable() && (
-        <p>
-          <Link href="/elfelejtett-jelszo" className="font-semibold underline underline-offset-4">
+        <p className="mt-3 text-center">
+          <Link href="/elfelejtett-jelszo" className="lk">
             Elfelejtett jelszó
           </Link>
         </p>
       )}
-      <p className="text-base text-ink-700">
-        Még nincs fiókod?{" "}
-        <Link href="/regisztracio" className="font-semibold text-ink-900 underline underline-offset-4">
-          Regisztráció
-        </Link>
-      </p>
 
-      <section
-        className={`panel panel-pad mt-4 space-y-4 ${sp.demo ? "ring-[3px] ring-ink-900" : ""}`}
-        aria-labelledby="demo-h"
-        id="demo"
-      >
-        <h2 id="demo-h" className="section-title">
-          Demó, kitalált adatokkal
+      <section aria-labelledby="demo-h" id="demo" className={sp.demo ? "rounded-[18px] ring-[3px] ring-[#0b6b4b] ring-offset-4" : ""}>
+        <h2 id="demo-h" className="or">
+          Vagy nézd meg belépés nélkül
         </h2>
         {sp.demo === "nincs" && (
-          <p role="alert" className="status-bad">
+          <p role="alert" className="status-bad mb-3">
             A demó most nem elérhető.
           </p>
         )}
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="dt">
           <form action={demoLogin}>
             <input type="hidden" name="account" value="burkolo" />
-            <SubmitButton
-              className="btn-secondary w-full"
-              pendingText="Belépés…"
-            >
+            <SubmitButton className="" pendingText="Belépés…">
+              <Mark icon="grid" hue={165} />
               Burkoló demó
             </SubmitButton>
           </form>
           <form action={demoLogin}>
             <input type="hidden" name="account" value="autoszerelo" />
-            <SubmitButton
-              className="btn-secondary w-full"
-              pendingText="Belépés…"
-            >
+            <SubmitButton className="" pendingText="Belépés…">
+              <Mark icon="car" hue={255} />
               Autószerelő demó
             </SubmitButton>
           </form>
         </div>
       </section>
-    </div>
+    </>
   );
 }

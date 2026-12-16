@@ -4,62 +4,23 @@ import Link from "next/link";
 import { useKeepFormValues } from "@/components/use-keep-form-values";
 import { useActionState } from "react";
 import { register } from "../actions";
-import { Field, FormMessage, SubmitButton } from "@/components/ui";
+import { FormMessage, SubmitButton } from "@/components/ui";
+import { IconField, PasswordField } from "../field-icon";
 import { TRADES } from "@/lib/trades";
 
-export function RegisterForm() {
+export function RegisterForm({ trade = "" }: { trade?: string }) {
   const [state, action] = useActionState(register, undefined);
   const keepValues = useKeepFormValues(state);
   return (
     <form
       onSubmit={keepValues}
       action={action}
-      className="space-y-4"
+      className="mt-2"
       noValidate
     >
       <FormMessage state={state} />
-      <Field label="Neved" name="name" error={state?.errors?.name}>
-        <input
-          id="name"
-          name="name"
-          autoComplete="name"
-          className="input"
-          required
-        />
-      </Field>
-      <Field label="E-mail cím" name="email" error={state?.errors?.email}>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          inputMode="email"
-          className="input"
-          required
-        />
-      </Field>
-      <Field
-        label="Jelszó"
-        name="password"
-        error={state?.errors?.password}
-        hint="Legalább 8 karakter."
-      >
-        <input
-          id="password"
-          name="password"
-          type="password"
-          autoComplete="new-password"
-          className="input"
-          required
-        />
-      </Field>
-      <Field
-        label="Szakmád"
-        name="trade"
-        error={state?.errors?.trade}
-        hint="Ehhez töltünk be kész árlistát."
-      >
-        <select id="trade" name="trade" className="input" defaultValue="">
+      <IconField label="Szakmád" icon="wr" id="trade" error={state?.errors?.trade} hint="Ehhez töltünk be kész árlistát.">
+        <select id="trade" name="trade" defaultValue={trade} aria-invalid={state?.errors?.trade ? true : undefined}>
           <option value="" disabled>
             Válassz…
           </option>
@@ -69,8 +30,23 @@ export function RegisterForm() {
             </option>
           ))}
         </select>
-      </Field>
-      <div>
+      </IconField>
+      <IconField label="Neved" icon="up" id="name" error={state?.errors?.name}>
+        <input id="name" name="name" autoComplete="name" aria-invalid={state?.errors?.name ? true : undefined} required />
+      </IconField>
+      <IconField label="E-mail" icon="ml" id="email" error={state?.errors?.email}>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          aria-invalid={state?.errors?.email ? true : undefined}
+          required
+        />
+      </IconField>
+      <PasswordField label="Jelszó" error={state?.errors?.password} hint="Legalább 8 karakter." autoComplete="new-password" />
+      <div className="mt-5">
         <label htmlFor="accept" className="flex min-h-11 items-start gap-3 text-base">
           <input
             id="accept"
@@ -81,7 +57,7 @@ export function RegisterForm() {
             aria-describedby={
               state?.errors?.accept ? "accept-error" : undefined
             }
-            className="mt-0.5 h-6 w-6 shrink-0 accent-ink-900"
+            className="mt-0.5 h-6 w-6 shrink-0 accent-[#0b6b4b]"
           />
           <span>
             Elfogadom az{" "}
@@ -109,7 +85,7 @@ export function RegisterForm() {
           </p>
         )}
       </div>
-      <SubmitButton pendingText="Fiók létrehozása…">
+      <SubmitButton className="b p f mt-5" pendingText="Fiók létrehozása…">
         Fiók létrehozása
       </SubmitButton>
     </form>

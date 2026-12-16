@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fragment } from "react";
 import { LegalLinks } from "@/components/legal";
 import { BetaBadge } from "@/components/beta-badge";
 import { LogoMark } from "@/components/logo";
 import { PLANS } from "@/lib/plans";
 import { formatHuf } from "@/lib/format";
-import { CalcDemo, HeroDemo, Steps } from "./landing-client";
+import { PhoneDemo } from "@/components/phone-demo";
+import { Mark } from "@/components/panels";
+import { TRADE_MARKS } from "@/lib/marks";
+import { CalcDemo } from "./landing-client";
 import "./landing.css";
 
 export const metadata: Metadata = {
@@ -14,49 +16,54 @@ export const metadata: Metadata = {
   description: "Bemondod a munkát, kész az árajánlat. A te áraiddal számol, az ügyfél linken kapja meg, és ott el is fogadja.",
 };
 
-const TRADES = ["Burkoló", "festő", "villanyszerelő", "vízszerelő", "gipszkartonos", "kőműves", "autószerelő", "tetőfedő", "ács", "kertész", "klímaszerelő"];
-
 const FAQ = [
   ["Kell telepíteni?", "Nem, böngészőben fut. A telefon kezdőképernyőjére is kiteheted."],
   ["Honnan tudja az áraimat?", "Az árlistádból. Egyszer beállítod, utána abból dolgozik."],
   ["Mi lesz a béta után?", "Írunk, mielőtt fizetős lesz. Ha nem kéred, nem kell tenned semmit."],
 ];
 
-/** The public landing page, after FOOLDAL-MINTA-3.html (styles in landing.css). */
+/** The public landing page, after FELULET-MINTA.html (styles in landing.css). */
 export default function Home() {
   return (
     <div className="lnd flex-1">
-      <div className="hero">
-        <div className="w">
-          <header>
-            <span className="lg">
-              <LogoMark />
-            </span>
+      <div className="w">
+        <header className="hd">
+          <span className="lo">
+            <LogoMark />
             SzakiAjánlat <BetaBadge />
-            <Link href="/belepes">Belépés</Link>
-          </header>
-          <div className="hg">
-            <div>
-              <h1>Bemondod a munkát, kész az árajánlat.</h1>
-              <p className="ld">A te áraiddal számol. Az ügyfél linken kapja meg, és ott el is fogadja.</p>
-              <div className="cta">
-                <Link className="b" href="/regisztracio">
-                  Kipróbálom ingyen
-                </Link>
-                <a className="b" href="#lepes">
-                  Hogy működik?
-                </a>
-              </div>
-              <Link className="dm" href="/belepes?demo=1">
-                Demó
+          </span>
+          <Link className="b o s" href="/belepes">
+            Belépés
+          </Link>
+        </header>
+        <div className="hr">
+          <div>
+            <h1>Bemondod a munkát, kész az árajánlat.</h1>
+            <p className="ld">A te áraiddal számol. Az ügyfél linken kapja meg, és ott el is fogadja.</p>
+            <div className="cta">
+              <Link className="b p" href="/regisztracio">
+                Kipróbálom ingyen
+              </Link>
+              <Link className="b o" href="/belepes?demo=1">
+                Megnézem a demót
               </Link>
             </div>
-            <HeroDemo />
           </div>
+          <PhoneDemo />
         </div>
+        <section className="sec">
+          <h2>Mi a szakmád?</h2>
+          <p className="m mt-2">Kész árlistával indulsz, csak át kell írnod.</p>
+          <div className="trs">
+            {Object.entries(TRADE_MARKS).map(([id, t]) => (
+              <Link key={id} href={`/regisztracio?szakma=${id}`}>
+                <Mark icon={t.icon} hue={t.hue} />
+                {t.label}
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
-
-      <Steps />
 
       <section className="ca">
         <div className="w">
@@ -66,18 +73,6 @@ export default function Home() {
           </div>
           <CalcDemo />
         </div>
-      </section>
-
-      <section className="w tr">
-        <h2>Kész árlista 11 szakmához</h2>
-        <p>
-          {TRADES.map((x, i) => (
-            <Fragment key={x}>
-              {i > 0 && ", "}
-              <span>{x}</span>
-            </Fragment>
-          ))}
-        </p>
       </section>
 
       <section className="w ar" id="ar">

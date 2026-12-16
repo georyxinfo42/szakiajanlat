@@ -39,13 +39,13 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
         </p>
       )}
       <section className="space-y-1">
-        <PageHeader lift title={lead.name} back={{ href: "/app/erdeklodok", label: "Érdeklődők" }}>
+        <PageHeader title={lead.name} back={{ href: "/app/erdeklodok", label: "Érdeklődők" }}>
           <p className="mt-2">
             {tradeLabel(lead.trade)} · {formatDateTime(lead.createdAt)}
           </p>
           <p>{[lead.city, lead.email].filter(Boolean).join(" · ")}</p>
         </PageHeader>
-        <div className="card lift py-4">
+        <div className="card mt py-4">
           <p className="text-[15px] text-[#62666d]">Ezt az ársávot látta:</p>
           <p className="mt-1 text-[26px] leading-tight font-[750] tabular-nums md:text-[32px]">{bandDisplay(lead.bandMin, lead.bandMax).text}</p>
         </div>

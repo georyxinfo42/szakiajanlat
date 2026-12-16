@@ -29,12 +29,10 @@ const SUB_LABEL: Record<string, string> = {
 /** Everything that is not a quote, a customer or a price: one list. */
 export default async function MorePage() {
   const user = await requireUser();
-  const [vehicleCount, calc, unread] = await Promise.all([
-    db.vehicle.count({ where: { userId: user.id } }),
+  const [calc, unread] = await Promise.all([
     db.calculator.findFirst({ where: { userId: user.id, enabled: true }, select: { id: true } }),
     db.notification.count({ where: { userId: user.id, readAt: null } }),
   ]);
-  const showVehicles = user.trade === "autoszerelo" || vehicleCount > 0;
   const sub = subscriptionState(user);
   return (
     <>
@@ -44,12 +42,6 @@ export default async function MorePage() {
         <LinkRow href="/app/kalkulator" label="Árkalkulátor" value={calc ? "Bekapcsolva" : "Kikapcsolva"} />
         <LinkRow href="/app/erdeklodok" label="Érdeklődők" />
       </Group>
-
-      {showVehicles && (
-        <Group title="Munka">
-          <LinkRow href="/app/jarmuvek" label="Járművek" value={vehicleCount ? `${vehicleCount} jármű` : undefined} />
-        </Group>
-      )}
 
       <Group title="Céged">
         <LinkRow href="/app/profil/cegadatok" label="Cégadatok" value={user.companyName || user.name || "Nincs megadva"} />

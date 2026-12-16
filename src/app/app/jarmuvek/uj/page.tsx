@@ -17,7 +17,7 @@ export default async function NewVehiclePage({ searchParams }: PageProps<"/app/j
   const ugyfel = typeof sp.ugyfel === "string" ? sp.ugyfel : undefined;
   return (
     <div className="space-y-4">
-      <PageHeader title="Új jármű" back={{ href: "/app/jarmuvek", label: "Járművek" }} />
+      <PageHeader title="Új jármű" back={{ href: "/app/jarmuvek", label: "Autók" }} />
       <VehicleForm customers={customers} defaultCustomerId={ugyfel} />
     </div>
   );

@@ -1,0 +1,22 @@
+/* Login and registration, copied from FELULET-MINTA.html; every rule is scoped to .au. */
+.au{--a:#0b6b4b;--at:#eaf5f0;--ink:#14201b;--mut:#5a665f;--line:#e3e8e5;color:var(--ink);font:16px/1.4 var(--font-hanken),"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;min-height:100vh;display:grid}
+.au *{min-width:0}
+.au :focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.au .i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.au .m{color:var(--mut)}
+.au .k{--c:oklch(.46 .11 var(--h));--l:oklch(.955 .03 var(--h));width:44px;height:44px;border-radius:13px;background:var(--l);color:var(--c);display:grid;place-items:center;flex:none}
+.au .b{min-height:50px;border-radius:14px;padding:0 20px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}.au .p{background:var(--a);color:#fff}.au .f{width:100%}.au .b:disabled{background:#e6eae8;color:#6b756f}
+.au .btn-primary{border-radius:14px;min-height:50px}
+.au .lo{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:750;font-size:21px;letter-spacing:-.01em;margin-bottom:26px}.au .lo svg{width:34px;height:34px}
+.au .sw{display:flex;background:#e9eeeb;border-radius:14px;padding:4px;gap:2px}.au .sw a{flex:1;min-height:44px;border-radius:11px;font-weight:650;color:var(--mut);font-size:15px;display:grid;place-items:center}.au .sw [aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgb(10 40 25/.16)}
+.au .lf{width:min(100% - 36px,400px);margin:auto;padding:28px 0 40px}
+.au .lf h1{font-size:30px;font-weight:780;letter-spacing:-.03em;margin:22px 0 4px;line-height:1.15}
+.au .lf label.fl{display:block;font-weight:650;margin-top:16px}
+.au .inp{display:flex;align-items:center;gap:10px;margin-top:6px;border-radius:14px;box-shadow:inset 0 0 0 1.5px #aebbb4;padding:0 6px 0 14px;color:var(--mut);background:#fff}.au .inp:focus-within{box-shadow:inset 0 0 0 2.5px var(--a)}.au .inp input,.au .inp select{flex:1;min-height:52px;border:0;background:none;outline:0;color:var(--ink);font:inherit}.au .inp button{width:44px;height:44px;display:grid;place-items:center}
+.au .inp:has([aria-invalid=true]){box-shadow:inset 0 0 0 2px var(--color-bad)}
+.au .input{border-radius:14px;border-color:#aebbb4;min-height:52px}
+.au .lk{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--a)}
+.au .or{display:flex;align-items:center;gap:12px;margin:26px 0 14px;color:var(--mut);font-size:15px}.au .or::before,.au .or::after{content:"";flex:1;height:1px;background:var(--line)}
+.au .dt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.au .dt button{width:100%;text-align:left;border-radius:17px;box-shadow:inset 0 0 0 1.5px var(--line);padding:12px;display:grid;gap:9px;font-weight:650;line-height:1.2}
+.au .ls{display:none}
+@media(min-width:940px){.au{grid-template-columns:1fr 1fr}.au .ls{display:grid;place-items:center;background:var(--at)}.au .ls .show{background:none}}

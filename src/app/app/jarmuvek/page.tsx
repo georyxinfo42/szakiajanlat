@@ -5,7 +5,7 @@ import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { InspectionBadge } from "@/components/inspection-badge";
 
-export const metadata: Metadata = { title: "Járművek" };
+export const metadata: Metadata = { title: "Autók" };
 
 export default async function VehiclesPage({ searchParams }: PageProps<"/app/jarmuvek">) {
   const user = await requireUser();
@@ -20,7 +20,7 @@ export default async function VehiclesPage({ searchParams }: PageProps<"/app/jar
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Járművek" back={{ href: "/app/profil", label: "Továbbiak" }}>
+      <PageHeader title="Autók">
         <Link href="/app/jarmuvek/uj" className="b t s mt-3">
           Új jármű
         </Link>

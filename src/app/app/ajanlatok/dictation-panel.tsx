@@ -162,7 +162,7 @@ export function DictationPanel({ onAccept, autoStart = false }: { onAccept: (ite
     return (
       <button
         type="button"
-        className="b t f"
+        className="b p f mt-3"
         onClick={() => {
           setOpen(true);
           if (speechSupported) startListening();
@@ -175,7 +175,7 @@ export function DictationPanel({ onAccept, autoStart = false }: { onAccept: (ite
     );
 
   return (
-    <section className="space-y-3 rounded-[18px] bg-[#eaf5f0] p-4" aria-labelledby="dict-h">
+    <section className="mt-3 space-y-3 rounded-[20px] bg-white p-4 shadow-[0_1px_3px_rgb(10_40_25/0.08)]" aria-labelledby="dict-h">
       <h2 id="dict-h" className="text-[17px] font-bold">
         Mondd el, mi a munka
       </h2>

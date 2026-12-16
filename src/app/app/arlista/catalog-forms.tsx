@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState, type ReactNode } from "react";
 import { useKeepFormValues } from "@/components/use-keep-form-values";
 import {
   addDefaultItems,
@@ -12,6 +12,7 @@ import { Field, FormMessage, SubmitButton } from "@/components/ui";
 import { formatHuf } from "@/lib/format";
 import { UNITS } from "@/lib/units";
 import type { FormState } from "@/lib/form";
+import { GroupMark, Icon, Mark } from "@/components/panels";
 
 type Item = {
   id: string;
@@ -108,12 +109,9 @@ export function NewCatalogItem({ trade }: { trade: string }) {
 
   if (!open) {
     return (
-      <button
-        type="button"
-        className="b t f"
-        onClick={() => setOpen(true)}
-      >
-        Új tétel
+      <button type="button" className="card ln add !mt-3.5 !px-3.5" onClick={() => setOpen(true)}>
+        <Mark icon="plus" hue={165} />
+        <span className="g">Új tétel</span>
       </button>
     );
   }
@@ -142,7 +140,8 @@ export function NewCatalogItem({ trade }: { trade: string }) {
   );
 }
 
-export function CatalogItemRow({ item }: { item: Item }) {
+/** One price: tap to edit it in place. The material / labour split is shown only while editing. */
+export function CatalogItemRow({ item, group }: { item: Item; group: string }) {
   const [editing, setEditing] = useState(false);
   const [state, action] = useActionState(
     async (prev: FormState, fd: FormData) => {
@@ -159,13 +158,12 @@ export function CatalogItemRow({ item }: { item: Item }) {
       <button
         type="button"
         onClick={() => setEditing(true)}
-        className="ln !border-b-0"
+        className="ln"
+        aria-label={`${item.name}, szerkesztés`}
       >
+        <GroupMark group={group} />
         <span className="g">
           <b>{item.name}</b>
-          <small>
-            Anyag: {formatHuf(item.materialPrice)} · Munka: {formatHuf(item.laborPrice)}
-          </small>
         </span>
         <span className="r">
           <b>{formatHuf(item.materialPrice + item.laborPrice)}</b>
@@ -175,7 +173,7 @@ export function CatalogItemRow({ item }: { item: Item }) {
     );
   }
   return (
-    <div className="-mx-4 space-y-3 bg-[#f5f6f7] p-4">
+    <div className="-mx-3.5 space-y-3 border-b border-[#e3e8e5] bg-[#f5f7f6] p-4">
       <form
         onSubmit={keepValues}
         action={action}
@@ -225,4 +223,37 @@ export function AddDefaultItems({ trade }: { trade: string }) {
       <FormMessage state={state} />
     </form>
   );
+}
+
+/** Search over every item of the trade; while it is empty, the page below it shows. */
+export function PriceSearch({ items, children }: { items: { item: Item; group: string }[]; children: ReactNode }) {
+  const [q, setQ] = useState("");
+  const needle = q.trim().toLowerCase();
+  const found = needle ? items.filter((x) => x.item.name.toLowerCase().includes(needle)) : [];
+  return (
+    <>
+      <label className="sr">
+        <Icon name="se" />
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Keresés az összes tételben" aria-label="Keresés" />
+      </label>
+      {needle ? (
+        <div className="card" aria-live="polite">
+          {found.length === 0 && <p className="ln text-[#5a665f]">Nincs ilyen tétel.</p>}
+          {found.map((x) => (
+            <CatalogItemRow key={x.item.id} item={x.item} group={x.group} />
+          ))}
+        </div>
+      ) : (
+        children
+      )}
+    </>
+  );
+}
+
+/** Brings the chosen group's chip into view (the chips scroll sideways). */
+export function ChipFocus() {
+  useEffect(() => {
+    document.querySelector(".ch2 [aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, []);
+  return null;
 }
