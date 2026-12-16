@@ -81,7 +81,7 @@ export default async function LeadPage({ params, searchParams }: PageProps<"/app
                 <button
                   type="submit"
                   aria-pressed={lead.status === s}
-                  className={`min-h-12 w-full px-1 text-[15px] leading-tight transition-colors duration-150 ${lead.status === s ? "bg-[#1d4ed8] font-semibold text-white" : "bg-white hover:bg-[#eef3ff]"}`}
+                  className={`min-h-12 w-full px-1 text-[15px] leading-tight transition-colors duration-150 ${lead.status === s ? "bg-[#0b6b4b] font-semibold text-white" : "bg-white hover:bg-[#eaf5f0]"}`}
                 >
                   {LEAD_STATUS_LABELS[s as LeadStatus]}
                 </button>

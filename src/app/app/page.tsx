@@ -216,7 +216,7 @@ export default async function QuotesHomePage() {
                 />
               );
             })}
-            <Link href="/app/ajanlatok" className="ln font-bold text-[#1d4ed8]">
+            <Link href="/app/ajanlatok" className="ln font-bold text-[#0b6b4b]">
               <span className="g">Összes ajánlat, keresés</span>
               <Icon name="ch" className="ch" />
             </Link>
@@ -226,7 +226,7 @@ export default async function QuotesHomePage() {
 
       {closedCount === 0 && open.length > 0 && (
         <p className="mt-6 px-1">
-          <Link href="/app/ajanlatok" className="font-semibold text-[#1d4ed8] underline underline-offset-4">
+          <Link href="/app/ajanlatok" className="font-semibold text-[#0b6b4b] underline underline-offset-4">
             Összes ajánlat, keresés
           </Link>
         </p>

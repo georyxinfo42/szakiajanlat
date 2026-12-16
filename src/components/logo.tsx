@@ -2,19 +2,26 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 /**
- * The mark: a blue rounded square with three white rows, the last one longer and heavier,
- * like the rule above the total on a quote. Built on a 32 grid so it stays readable at 16 px.
- * The same drawing is in public/icons/icon.svg (favicon and app icons are rendered from it).
+ * The mark: a green rounded square with a white speech bubble and a tick in it (said, and
+ * accepted). Built on a 32 grid so it stays readable at 16 px. The same drawing is in
+ * public/icons/icon.svg (favicon and app icons are rendered from it).
  */
 export function LogoMark({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
-      <rect width="32" height="32" rx="8" fill="var(--lg-bg, #1d4ed8)" />
-      <g fill="var(--lg-fg, #fff)">
-        <rect x="7" y="7.5" width="11" height="3.5" rx="1" />
-        <rect x="7" y="13.5" width="14" height="3.5" rx="1" />
-        <rect x="7" y="20" width="18" height="5.5" rx="1.25" />
-      </g>
+      <rect width="32" height="32" rx="8" fill="var(--lg-bg, #0b6b4b)" />
+      <path
+        fill="var(--lg-fg, #fff)"
+        d="M11 6h10a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6h-6l-5.2 4.3A.5.5 0 0 1 9 27v-4.4A6 6 0 0 1 5 17v-5a6 6 0 0 1 6-6z"
+      />
+      <path
+        d="M11 14.6l3.6 3.6 6.6-7"
+        fill="none"
+        stroke="var(--lg-bg, #0b6b4b)"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

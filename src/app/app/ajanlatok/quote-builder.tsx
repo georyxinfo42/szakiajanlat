@@ -240,7 +240,7 @@ export function QuoteBuilder({
     setLine(l.key, { quantity: String(n).replace(".", ",") });
   };
   const customerName = customers.find((c) => c.id === state.customerId)?.name;
-  const addAction = "ln !min-h-14 font-bold text-[#1d4ed8]";
+  const addAction = "ln !min-h-14 font-bold text-[#0b6b4b]";
 
   return (
     <div className="docw">
@@ -326,7 +326,7 @@ export function QuoteBuilder({
                     }}
                   />
                 ) : (
-                  <button type="button" className="col-span-2 inline-flex min-h-11 items-center font-semibold text-[#1d4ed8]" onClick={() => setAddingVehicle(true)}>
+                  <button type="button" className="col-span-2 inline-flex min-h-11 items-center font-semibold text-[#0b6b4b]" onClick={() => setAddingVehicle(true)}>
                     <Icon name="plus" className="mr-1.5" />
                     Új jármű
                   </button>
@@ -580,7 +580,7 @@ function ItemPicker({
         {groups.length === 0 && (
           <p className="py-4 text-center">
             Nincs találat.{" "}
-            <Link href="/app/arlista" className="font-semibold text-[#1d4ed8] underline">
+            <Link href="/app/arlista" className="font-semibold text-[#0b6b4b] underline">
               Áraim
             </Link>
           </p>
@@ -601,7 +601,7 @@ function ItemPicker({
                       {formatHuf(c.materialPrice + c.laborPrice)} / {c.unit}
                     </small>
                   </span>
-                  <span className="font-bold text-[#1d4ed8]">{on ? "Hozzáadva" : <Icon name="plus" />}</span>
+                  <span className="font-bold text-[#0b6b4b]">{on ? "Hozzáadva" : <Icon name="plus" />}</span>
                 </button>
               );
             })}
@@ -644,7 +644,7 @@ function CustomerPicker({
         {adding ? (
           <QuickCustomerForm initialName={q.trim()} onCancel={() => setAdding(false)} onCreated={onCreated} />
         ) : (
-          <button type="button" className="ln font-bold text-[#1d4ed8]" onClick={() => setAdding(true)}>
+          <button type="button" className="ln font-bold text-[#0b6b4b]" onClick={() => setAdding(true)}>
             <Icon name="plus" />
             <span className="g [overflow-wrap:anywhere]">Új ügyfél{q.trim() ? `: ${q.trim()}` : ""}</span>
           </button>

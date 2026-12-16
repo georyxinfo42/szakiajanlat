@@ -16,7 +16,7 @@ export function PreviewSlider({ values, texts, unit, start }: { values: number[]
       {values.length > 1 && (
         <input
           type="range"
-          className="mt-2 h-11 w-full accent-[#1d4ed8]"
+          className="mt-2 h-11 w-full accent-[#0b6b4b]"
           min={0}
           max={values.length - 1}
           value={i}

@@ -7,7 +7,7 @@ test("landing page hero", async ({ page }, info) => {
   await expect(page).toHaveTitle("SzakiAjánlat: árajánlat szakiknak");
   // trade switcher changes the example quote
   await page.getByRole("button", { name: "Festő" }).click();
-  await expect(page.getByRole("heading", { level: 2, name: "Nappali festése" })).toBeVisible();
+  await expect(page.getByText("Hatvan négyzetméter glettelés és festés, tizenöt méter élvédő.")).toBeVisible();
   if (info.project.name === "desktop-chromium" || info.project.name === "iphone-webkit")
     await page.screenshot({ path: `test-results/landing-${info.project.name}.png` });
 });
