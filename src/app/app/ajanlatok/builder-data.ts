@@ -31,6 +31,7 @@ export async function loadBuilderOptions(userId: string, trade: string) {
         laborPrice: c.laborPrice,
         trade: c.trade,
         group: manyTrades ? `${tradeLabel(g.trade)}: ${g.title}` : g.title,
+        category: g.title,
       })),
     ),
     customers,

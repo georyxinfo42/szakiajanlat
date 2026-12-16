@@ -65,14 +65,14 @@ export default async function QuotePage({
 
   return (
     <>
-      <PageHeader lift title={q.customer?.name ?? (q.title || "Árajánlat")} back={{ href: "/app", label: "Ajánlatok" }}>
+      <PageHeader title={q.customer?.name ?? (q.title || "Árajánlat")} back={{ href: "/app", label: "Ajánlatok" }}>
         <strong>{formatHuf(totals.gross)}</strong>
         <p>
           {q.number} · {statusLabel(q.status)}
         </p>
       </PageHeader>
 
-      <section aria-labelledby="quote-h" className="card lift pt-4 pb-4">
+      <section aria-labelledby="quote-h" className="card mt pt-4 pb-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 id="quote-h" className="text-[19px] font-[750] [overflow-wrap:anywhere]">

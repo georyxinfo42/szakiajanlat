@@ -12,9 +12,8 @@ import { customerLink, getBaseUrl } from "@/lib/url";
 import { isTradeId } from "@/lib/trades";
 import { TEMPLATES } from "@/lib/calculator/templates";
 import { bandDisplay } from "@/lib/calculator/band";
-import { AppLogo, GroupHeading, Icon, Monogram } from "@/components/panels";
+import { Icon, Mark, type IconName } from "@/components/panels";
 import { SubmitButton } from "@/components/ui";
-import { BetaBadge } from "@/components/beta-badge";
 import { makeQuoteFromLead } from "./erdeklodok/actions";
 import { ReminderButton } from "./reminder-button";
 
@@ -40,11 +39,38 @@ const QUOTE_SELECT = {
   customer: { select: { name: true, phone: true, email: true } },
 } as const;
 
-/** The quote list is the home page: what needs you, what waits for the customer, what is closed. */
-export default async function QuotesHomePage() {
+const TABS = [
+  ["todo", "Teendő"],
+  ["sent", "Elküldve"],
+  ["done", "Kész"],
+] as const;
+type Tab = (typeof TABS)[number][0];
+
+/** Each state's mark, as in the sample: the same icon and colour on every list. */
+const MARK: Record<string, [IconName, number | null]> = {
+  lead: ["calc", 230],
+  note: ["bell", 60],
+  late: ["clock", 60],
+  DRAFT: ["pen", null],
+  SENT: ["send", 250],
+  OPENED: ["eye", 250],
+  ACCEPTED: ["ok", 155],
+  REJECTED: ["x", 25],
+};
+
+/**
+ * The quote list is the home page: the amount waiting for an answer, then three tabs. "Teendő":
+ * new enquiries, unread notifications, quotes to remind about and drafts. "Elküldve": waiting for
+ * the customer. "Kész": accepted or declined, with a search.
+ */
+export default async function QuotesHomePage({ searchParams }: PageProps<"/app">) {
   const user = await requireUser();
+  const sp = await searchParams;
+  const tab: Tab = TABS.some((t) => t[0] === sp.f) ? (sp.f as Tab) : "todo";
+  const q = tab === "done" && typeof sp.q === "string" ? sp.q.trim() : "";
   await checkInspectionReminders(user.id);
   await anonymizeOldLeads(user.id);
+  const closedWhere = { userId: user.id, status: { in: ["ACCEPTED", "REJECTED"] } };
   const [leads, notifications, open, closed, closedCount] = await Promise.all([
     db.lead.findMany({
       where: { userId: user.id, readAt: null, anonymizedAt: null },
@@ -57,202 +83,195 @@ export default async function QuotesHomePage() {
       select: QUOTE_SELECT,
       orderBy: { createdAt: "desc" },
     }),
-    db.quote.findMany({
-      where: { userId: user.id, status: { in: ["ACCEPTED", "REJECTED"] } },
-      select: QUOTE_SELECT,
-      orderBy: [{ decidedAt: "desc" }, { updatedAt: "desc" }],
-      take: 5,
-    }),
-    db.quote.count({ where: { userId: user.id, status: { in: ["ACCEPTED", "REJECTED"] } } }),
+    tab === "done"
+      ? db.quote.findMany({
+          where: {
+            ...closedWhere,
+            ...(q ? { OR: [{ number: { contains: q } }, { title: { contains: q } }, { customer: { name: { contains: q } } }] } : {}),
+          },
+          select: QUOTE_SELECT,
+          orderBy: [{ decidedAt: "desc" }, { updatedAt: "desc" }],
+          take: 50,
+        })
+      : Promise.resolve([]),
+    db.quote.count({ where: closedWhere }),
   ]);
-  const withTotals = <T extends Parameters<typeof totalsOf>[0]>(q: T) => ({ ...q, gross: totalsOf(q).gross });
-  const drafts = open.filter((q) => q.status === "DRAFT").map(withTotals);
+  const withTotals = <T extends Parameters<typeof totalsOf>[0]>(x: T) => ({ ...x, gross: totalsOf(x).gross });
+  const drafts = open.filter((x) => x.status === "DRAFT").map(withTotals);
   const waiting = open
-    .filter((q) => q.status !== "DRAFT")
-    .map((q) => ({ ...withTotals(q), note: waitingNote(q) }))
+    .filter((x) => x.status !== "DRAFT")
+    .map((x) => ({ ...withTotals(x), note: waitingNote(x) }))
     .sort((a, b) => (a.sentAt ?? a.createdAt).getTime() - (b.sentAt ?? b.createdAt).getTime());
-  const late = waiting.filter((q) => q.note.late);
-  const onCustomer = waiting.filter((q) => !q.note.late);
-  const waitingSum = waiting.reduce((s, q) => s + q.gross, 0);
+  const late = waiting.filter((x) => x.note.late);
+  const onCustomer = waiting.filter((x) => !x.note.late);
+  const waitingSum = waiting.reduce((s, x) => s + x.gross, 0);
   const base = await getBaseUrl();
   const seller = user.companyName || user.name;
-  const todo = leads.length + late.length + drafts.length + notifications.length;
-  const name = (q: { customer: { name: string } | null; title: string; number: string }) => q.customer?.name ?? (q.title || q.number);
-  const work = (q: { customer: { name: string } | null; title: string; number: string }) =>
-    q.customer ? q.title || q.number : q.number;
+  const counts: Record<Tab, number> = {
+    todo: leads.length + late.length + drafts.length + notifications.length,
+    sent: onCustomer.length,
+    done: closedCount,
+  };
+  const name = (x: { customer: { name: string } | null; title: string; number: string }) => x.customer?.name ?? (x.title || x.number);
+  const work = (x: { customer: { name: string } | null; title: string; number: string }) =>
+    x.customer ? x.title || x.number : x.number;
+  const empty = <p className="ln text-[#5a665f]">Itt most nincs semmi.</p>;
 
   return (
     <>
-      <div className="hero">
-        <div className="top lgo">
-          <AppLogo badge={<BetaBadge className="!text-white/80" />} />
-        </div>
-        <h1>Válaszra vár</h1>
-        <strong>{formatHuf(waitingSum)}</strong>
-        {waiting.length > 0 && <p>{waiting.length} ajánlat</p>}
+      <h1 className="sr-only">Ajánlatok</h1>
+      <div className="sum">
+        <span>
+          Válaszra vár<strong>{formatHuf(waitingSum)}</strong>
+        </span>
+        <span>{waiting.length} ajánlat</span>
       </div>
 
-      <section className="card lift" aria-labelledby="todo-h">
-        {todo === 0 ? (
-          <>
-            <GroupHeading id="todo-h">Most nincs teendőd</GroupHeading>
-            <p className="sub pb-3.5">Ha valaki válaszol vagy árat kér, itt látod.</p>
-          </>
-        ) : (
-          <>
-            <GroupHeading id="todo-h" count={todo}>
-              Rád vár
-            </GroupHeading>
-            {leads.map((l) => (
-              <div key={l.id} className="act">
-                <Link href={`/app/erdeklodok/${l.id}`} className="ln">
-                  <Monogram name={l.name} />
-                  <span className="g">
-                    <b>{l.name}</b>
-                    <small>{[isTradeId(l.trade) ? TEMPLATES[l.trade].quoteTitle : "", l.city].filter(Boolean).join(", ")}</small>
-                    <small className="font-[650] text-[#15171a]">{bandDisplay(l.bandMin, l.bandMax).text}</small>
-                    <small>Árat kért, {formatDateTime(l.createdAt)}</small>
-                  </span>
-                </Link>
-                {l.quoteId ? (
-                  <Link href={`/app/ajanlatok/${l.quoteId}`} className="b t s">
-                    Megnyitás
-                  </Link>
-                ) : (
-                  <form action={makeQuoteFromLead}>
-                    <input type="hidden" name="id" value={l.id} />
-                    <SubmitButton className="b t s" pendingText="…">
-                      Ajánlat
-                    </SubmitButton>
-                  </form>
-                )}
-              </div>
-            ))}
-            {late.map((q) => (
-              <div key={q.id} className="act flex-wrap">
-                <Link href={`/app/ajanlatok/${q.id}`} className="ln">
-                  <Monogram name={name(q)} />
-                  <span className="g">
-                    <b>{name(q)}</b>
-                    <small>{work(q)}</small>
-                    <small className="font-[650] text-[#15171a]">{formatHuf(q.gross)}</small>
-                    <small>{q.note.text}, nem válaszolt</small>
-                  </span>
-                </Link>
-                <ReminderButton
-                  quoteId={q.id}
-                  message={quoteReminderMessage({
-                    customerName: q.customer?.name,
-                    number: q.number,
-                    link: customerLink(base, q.publicToken),
-                    seller,
-                  })}
-                  subject={`Emlékeztető: árajánlat ${q.number}`}
-                  phone={q.customer?.phone ?? ""}
-                  email={q.customer?.email ?? ""}
-                />
-              </div>
-            ))}
-            {drafts.map((q) => (
-              <div key={q.id} className="act">
-                <Link href={`/app/ajanlatok/${q.id}`} className="ln">
-                  <Monogram name={name(q)} />
-                  <span className="g">
-                    <b>{name(q)}</b>
-                    <small>{work(q)}</small>
-                    {q.gross > 0 && <small className="font-[650] text-[#15171a]">{formatHuf(q.gross)}</small>}
-                    <small>Nincs elküldve</small>
-                  </span>
-                </Link>
-                <Link href={`/app/ajanlatok/${q.id}/szerkesztes`} className="b t s">
-                  Folytatás
-                </Link>
-              </div>
-            ))}
-            {notifications.map((n) => (
-              <div key={n.id} className="act">
-                <a href={`/app/ertesitesek/${n.id}`} className="ln">
-                  <span className="g">
-                    <b className="!text-base">{n.message}</b>
-                    <small>{formatDateTime(n.createdAt)}</small>
-                  </span>
-                </a>
-                <a href={`/app/ertesitesek/${n.id}`} className="b t s">
-                  Megnézem
-                </a>
-              </div>
-            ))}
-          </>
-        )}
-      </section>
+      <nav className="sw" aria-label="Ajánlatok szűrése">
+        {TABS.map(([k, label]) => (
+          <Link key={k} href={k === "todo" ? "/app" : `/app?f=${k}`} aria-current={k === tab ? "page" : undefined}>
+            <span>
+              {label}
+              <b>{counts[k]}</b>
+            </span>
+          </Link>
+        ))}
+      </nav>
 
-      {onCustomer.length > 0 && (
-        <>
-          <GroupHeading count={onCustomer.length}>Ügyfélre vár</GroupHeading>
-          <section className="card">
-            {onCustomer.map((q) => (
-              <QuoteRow key={q.id} href={`/app/ajanlatok/${q.id}`} name={name(q)} work={work(q)} gross={q.gross} note={q.note.text} />
-            ))}
-          </section>
-        </>
+      {tab === "todo" && (
+        <section className="card" aria-label="Teendő">
+          {counts.todo === 0 && empty}
+          {leads.map((l) => (
+            <div key={l.id} className="lw">
+              <Link href={`/app/erdeklodok/${l.id}`} className="ln">
+                <Mark icon={MARK.lead[0]} hue={MARK.lead[1]} />
+                <span className="g">
+                  <b>{l.name}</b>
+                  <small>{[isTradeId(l.trade) ? TEMPLATES[l.trade].quoteTitle : "", l.city].filter(Boolean).join(", ")}</small>
+                  <small>Árat kért, {formatDateTime(l.createdAt)}</small>
+                </span>
+                <span className="r">
+                  <b>{bandDisplay(l.bandMin, l.bandMax).text}</b>
+                </span>
+              </Link>
+              {l.quoteId ? (
+                <Link href={`/app/ajanlatok/${l.quoteId}`} className="b t s">
+                  Megnyitás
+                </Link>
+              ) : (
+                <form action={makeQuoteFromLead}>
+                  <input type="hidden" name="id" value={l.id} />
+                  <SubmitButton className="b t s" pendingText="…">
+                    Ajánlat
+                  </SubmitButton>
+                </form>
+              )}
+            </div>
+          ))}
+          {notifications.map((n) => (
+            <a key={n.id} href={`/app/ertesitesek/${n.id}`} className="ln">
+              <Mark icon={MARK.note[0]} hue={MARK.note[1]} />
+              <span className="g">
+                <b>{n.message}</b>
+                <small>{formatDateTime(n.createdAt)}</small>
+              </span>
+              <Icon name="ch" className="ch" />
+            </a>
+          ))}
+          {late.map((x) => (
+            <div key={x.id} className="lw flex flex-wrap items-center gap-x-2">
+              <QuoteRow id={x.id} mark="late" name={name(x)} work={work(x)} gross={x.gross} note={`${x.note.text}, nem válaszolt`} />
+              <ReminderButton
+                quoteId={x.id}
+                message={quoteReminderMessage({
+                  customerName: x.customer?.name,
+                  number: x.number,
+                  link: customerLink(base, x.publicToken),
+                  seller,
+                })}
+                subject={`Emlékeztető: árajánlat ${x.number}`}
+                phone={x.customer?.phone ?? ""}
+                email={x.customer?.email ?? ""}
+              />
+            </div>
+          ))}
+          {drafts.map((x) => (
+            <div key={x.id} className="lw">
+              <QuoteRow id={x.id} mark="DRAFT" name={name(x)} work={work(x)} gross={x.gross} note="Nincs elküldve" />
+              <Link href={`/app/ajanlatok/${x.id}/szerkesztes`} className="b t s">
+                Folytatás
+              </Link>
+            </div>
+          ))}
+        </section>
       )}
 
-      {closedCount > 0 && (
+      {tab === "sent" && (
+        <section className="card" aria-label="Elküldve">
+          {onCustomer.length === 0 && empty}
+          {onCustomer.map((x) => (
+            <QuoteRow key={x.id} id={x.id} mark={x.status} name={name(x)} work={work(x)} gross={x.gross} note={x.note.text} />
+          ))}
+        </section>
+      )}
+
+      {tab === "done" && (
         <>
-          <GroupHeading count={closedCount}>Lezárva</GroupHeading>
-          <section className="card">
-            {closed.map((q) => {
-              const g = withTotals(q).gross;
-              const ok = q.status === "ACCEPTED";
+          <form className="sr mt-3.5" role="search">
+            <Icon name="se" />
+            <input type="hidden" name="f" value="done" />
+            <input name="q" type="search" defaultValue={q} placeholder="Ügyfél, munka vagy szám" aria-label="Keresés a kész ajánlatok között" />
+          </form>
+          <section className="card !mt-0" aria-label="Kész">
+            {closed.length === 0 && <p className="ln text-[#5a665f]">{q ? "Nincs találat." : "Itt most nincs semmi."}</p>}
+            {closed.map((x) => {
+              const ok = x.status === "ACCEPTED";
               return (
                 <QuoteRow
-                  key={q.id}
-                  href={`/app/ajanlatok/${q.id}`}
-                  name={name(q)}
-                  work={work(q)}
-                  gross={g}
-                  note={`${ok ? "Elfogadta" : "Nem kérte"}${q.decidedAt ? `, ${formatDate(q.decidedAt)}` : ""}`}
+                  key={x.id}
+                  id={x.id}
+                  mark={x.status}
+                  name={name(x)}
+                  work={work(x)}
+                  gross={withTotals(x).gross}
+                  note={`${ok ? "Elfogadta" : "Nem kérte"}${x.decidedAt ? `, ${formatDate(x.decidedAt)}` : ""}`}
                   tone={ok ? "ok" : "bad"}
                 />
               );
             })}
-            <Link href="/app/ajanlatok" className="ln font-bold text-[#0b6b4b]">
-              <span className="g">Összes ajánlat, keresés</span>
-              <Icon name="ch" className="ch" />
-            </Link>
           </section>
+          <p className="mt-5 px-1">
+            <Link href="/app/ajanlatok" className="inline-flex min-h-11 items-center font-semibold text-[#0b6b4b]">
+              Összes ajánlat, szűrés állapot szerint
+            </Link>
+          </p>
         </>
-      )}
-
-      {closedCount === 0 && open.length > 0 && (
-        <p className="mt-6 px-1">
-          <Link href="/app/ajanlatok" className="font-semibold text-[#0b6b4b] underline underline-offset-4">
-            Összes ajánlat, keresés
-          </Link>
-        </p>
       )}
     </>
   );
 }
 
 function QuoteRow({
-  href,
+  id,
+  mark,
   name,
   work,
   gross,
   note,
   tone = "",
 }: {
-  href: string;
+  id: string;
+  mark: string;
   name: string;
   work: string;
   gross: number;
   note: string;
   tone?: string;
 }) {
+  const [icon, hue] = MARK[mark] ?? MARK.SENT;
   return (
-    <Link href={href} className="ln">
-      <Monogram name={name} />
+    <Link href={`/app/ajanlatok/${id}`} className="ln">
+      <Mark icon={icon} hue={hue} />
       <span className="g">
         <b>{name}</b>
         <small>{work}</small>
@@ -261,7 +280,6 @@ function QuoteRow({
       <span className="r">
         <b>{formatHuf(gross)}</b>
       </span>
-      <Icon name="ch" className="ch" />
     </Link>
   );
 }

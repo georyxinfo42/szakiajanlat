@@ -1,21 +1,26 @@
+import Link from "next/link";
 import { LegalLinks } from "@/components/legal";
 import { BetaBadge } from "@/components/beta-badge";
-import { Logo } from "@/components/logo";
+import { LogoMark } from "@/components/logo";
+import { PhoneDemo } from "@/components/phone-demo";
+import "./auth.css";
 
+/** Login, registration and the password pages: the form on the left, the playing phone on the right (computers). */
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="flex flex-1 flex-col">
-      <div className="bg-brand-600 text-white">
-        <header className="mx-auto flex h-16 w-full max-w-6xl items-center px-5 md:h-20 [&_small]:text-white/85 [&_svg]:rounded-[9px] [&_svg]:shadow-[0_0_0_1.5px_rgb(255_255_255/0.35)]">
-          <Logo>
-            <BetaBadge />
-          </Logo>
-        </header>
-      </div>
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pt-6 pb-8 md:pt-10">
+    <div className="au flex-1">
+      <main className="lf">
+        <Link href="/" className="lo" aria-label="SzakiAjánlat, kezdőlap">
+          <LogoMark />
+          SzakiAjánlat
+          <BetaBadge />
+        </Link>
         {children}
-        <LegalLinks className="mt-10 border-t border-line pt-4" />
+        <LegalLinks className="mt-10 border-t border-[#e3e8e5] pt-4" />
       </main>
+      <div className="ls">
+        <PhoneDemo />
+      </div>
     </div>
   );
 }

@@ -33,7 +33,7 @@ export default async function VehiclePage({ params }: PageProps<"/app/jarmuvek/[
     <div className="space-y-5">
       <PageHeader
         title={<span className="inline-block rounded-lg border-[3px] border-ink-900 bg-white text-ink-900 px-3 py-1 font-mono text-[28px] font-bold tracking-wider md:text-[34px]">{v.plate}</span>}
-        back={{ href: "/app/jarmuvek", label: "Járművek" }}
+        back={{ href: "/app/jarmuvek", label: "Autók" }}
       >
         <div className="mt-2 inline-block rounded-lg bg-white px-2 py-1">
           <InspectionBadge expiry={v.inspectionExpiry} />

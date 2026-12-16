@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
+import { isTradeId } from "@/lib/trades";
 import { RegisterForm } from "./register-form";
+import { AuthTabs } from "../auth-tabs";
 
 export const metadata: Metadata = { title: "Regisztráció" };
 
-export default async function RegisterPage() {
+/** ?szakma=burkolo (from the landing page's trade tiles) chooses the trade in advance. */
+export default async function RegisterPage({ searchParams }: PageProps<"/regisztracio">) {
   if (await getCurrentUser()) redirect("/app");
+  const sp = await searchParams;
+  const trade = typeof sp.szakma === "string" && isTradeId(sp.szakma) ? sp.szakma : "";
   return (
-    <div className="space-y-6">
-      <h1 className="page-title">Regisztráció</h1>
-      <RegisterForm />
-      <p className="text-base text-ink-700">
-        Van már fiókod?{" "}
-        <Link href="/belepes" className="font-semibold text-ink-900 underline underline-offset-4">
-          Belépés
-        </Link>
-      </p>
-    </div>
+    <>
+      <AuthTabs current="re" trade={trade} />
+      <h1>Kezdjük el</h1>
+      <p className="m">Ingyenes a béta végéig.</p>
+      <RegisterForm trade={trade} />
+    </>
   );
 }
