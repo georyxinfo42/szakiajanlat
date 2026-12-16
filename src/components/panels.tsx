@@ -4,7 +4,7 @@ import { LogoMark } from "./logo";
 import { BetaBadge } from "./beta-badge";
 
 /*
- * The shared pieces of the app's look, taken from PANEL-MINTA-3.html: the blue header band, group
+ * The shared pieces of the app's look, taken from PANEL-MINTA-3.html: the green header band, group
  * headings, ruled rows, monograms and icons. Styles are in globals.css under .app-shell.
  */
 
@@ -43,7 +43,7 @@ export function AppLogo({ badge }: { badge?: ReactNode }) {
 }
 
 /**
- * Blue header band of a page. Top-level pages show the logo (phones only, the menu has it on
+ * Green header band of a page. Top-level pages show the logo (phones only, the menu has it on
  * computers); deeper pages a back link. `lift` = a card follows that overlaps the band.
  */
 export function PageHeader({
@@ -138,7 +138,7 @@ export function initials(name: string): string {
   );
 }
 
-/** Monogram: the initials in a pale blue circle. */
+/** Monogram: the initials in a pale green circle. */
 export function Monogram({ name }: { name: string }) {
   return (
     <span className="av" aria-hidden="true">

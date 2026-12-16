@@ -56,7 +56,7 @@ export default async function QuotesPage({ searchParams }: PageProps<"/app/ajanl
             href={filterHref(s)}
             aria-current={s === status ? "page" : undefined}
             className={`flex min-h-11 shrink-0 items-center border-b-2 font-semibold ${
-              s === status ? "border-[#1d4ed8] text-[#1d4ed8]" : "border-transparent text-[#62666d]"
+              s === status ? "border-[#0b6b4b] text-[#0b6b4b]" : "border-transparent text-[#62666d]"
             }`}
           >
             {s ? statusLabel(s) : "Mind"}

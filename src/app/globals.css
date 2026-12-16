@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 /*
- * Look: white, warm grey #f4f4f2, ink #161616 and one accent, blue #1d4ed8 (white text on it).
- * The landing, sign-in and customer pages keep their layout; the app (/app) has its own look at the
+ * Look: white, warm grey #f4f4f2, ink #161616 and one accent, green #0b6b4b (white text on it).
+ * The landing page has its own look (landing.css, after FOOLDAL-MINTA-3.html); the app (/app) has its own look at the
  * end of this file, after PANEL-MINTA-3.html.
  */
 @theme {
   /* the one accent: white text on it; brand-300 is the accent as text on black */
-  --color-brand-300: #9db8ff;
-  --color-brand-500: #1d4ed8;
-  --color-brand-600: #1d4ed8;
-  --color-brand-700: #1d4ed8;
+  --color-brand-300: #8fd6b8;
+  --color-brand-500: #0b6b4b;
+  --color-brand-600: #0b6b4b;
+  --color-brand-700: #0b6b4b;
   --color-ink-900: #161616;
   --color-ink-700: #333333;
   --color-ink-500: #666666;
@@ -80,11 +80,11 @@
 @utility btn {
   @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-base font-bold text-ink-900 no-underline transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100;
 }
-/* the one main action of a screen: blue with white text */
+/* the one main action of a screen: green with white text */
 @utility btn-primary {
-  @apply btn bg-brand-600 text-white hover:bg-[#1e40af];
+  @apply btn bg-brand-600 text-white hover:bg-[#08573b];
 }
-/* main action on a blue background (landing page) */
+/* black main action */
 @utility btn-dark {
   @apply btn bg-ink-900 text-white hover:bg-black;
 }
@@ -135,10 +135,6 @@
 @utility block-sep {
   @apply border-t border-line pt-4;
 }
-/* the quote sheet: the only bordered/shadowed surface (landing page) */
-@utility sheet {
-  @apply rounded-[4px] bg-white px-5 pt-5 pb-6 text-ink-900 shadow-[0_18px_40px_-18px_rgb(10_20_60/0.5)];
-}
 /* segmented choice: one bar divided by lines, the chosen one black */
 @utility seg {
   @apply grid auto-cols-fr grid-flow-col overflow-clip rounded-xl border border-line-strong;
@@ -182,12 +178,9 @@
 @utility notice {
   @apply rounded-xl bg-field px-4 py-3 text-base;
 }
-/* a filled block: grey, or black with white text (no border, no shadow) */
+/* a filled block: grey (no border, no shadow) */
 @utility panel {
   @apply rounded-[24px] bg-field;
-}
-@utility panel-dark {
-  @apply rounded-[24px] bg-ink-900 text-white;
 }
 /* the display type: tight, wide, heavy */
 @utility display {
@@ -208,32 +201,11 @@
 @utility panel-pad {
   @apply p-5 md:p-7;
 }
-/* landing page hero run: hidden only when scripts run and motion is welcome, so the finished
-   quote is there without JavaScript and with reduced motion */
-@layer components {
-  .lp-in,
-  .lp-out {
-    transition:
-      opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
-      filter 220ms ease-out;
-  }
-  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    .lp-out {
-      opacity: 0;
-      filter: blur(3px);
-    }
-    p.lp-out {
-      transform: translateY(10px);
-    }
-  }
-}
-
-/* The app (/app), after PANEL-MINTA-3.html (blue): a blue header band, white cards on a light grey
+/* The app (/app), after PANEL-MINTA-3.html (green): a green header band, white cards on a light grey
    ground, ruled rows, one accent. Unlayered on purpose, so inside the app frame it wins over the
    shared utilities; the landing page and the customer pages keep their look. */
 .app-shell {
-  --a: #1d4ed8; --at: #eef3ff; --ink: #15171a; --mut: #62666d; --line: #e6e7ea; --bg: #f5f6f7; --ok: #0a7040; --bad: #b42318;
+  --a: #0b6b4b; --at: #eaf5f0; --ink: #15171a; --mut: #62666d; --line: #e6e7ea; --bg: #f5f6f7; --ok: #0a7040; --bad: #b42318;
   background: var(--bg); color: var(--ink); font: 16px/1.4 var(--font-hanken), "Segoe UI", Arial, sans-serif; font-variant-numeric: tabular-nums;
 }
 .app-shell * { min-width: 0; }

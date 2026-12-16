@@ -59,7 +59,7 @@ export default async function CatalogPage({
               href={`/app/arlista?szakma=${t}`}
               aria-current={t === trade ? "page" : undefined}
               className={`flex min-h-11 shrink-0 items-center border-b-2 font-semibold ${
-                t === trade ? "border-[#1d4ed8] text-[#1d4ed8]" : "border-transparent text-[#62666d]"
+                t === trade ? "border-[#0b6b4b] text-[#0b6b4b]" : "border-transparent text-[#62666d]"
               }`}
             >
               {tradeLabel(t)}

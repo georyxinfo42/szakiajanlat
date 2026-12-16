@@ -19,7 +19,7 @@ describe("public beta", () => {
 
   it("landing page: BÉTA label, beta CTA, no trial-length promise", () => {
     expect(landing).toContain("<BetaBadge />");
-    expect(landing).toContain("A béta ingyenes.");
+    expect(landing).toContain("a béta végéig");
     expect(landing).not.toMatch(/14 nap|TRIAL_DAYS|ingyenes próbát/);
   });
 

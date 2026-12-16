@@ -175,7 +175,7 @@ export function DictationPanel({ onAccept, autoStart = false }: { onAccept: (ite
     );
 
   return (
-    <section className="space-y-3 rounded-[18px] bg-[#eef3ff] p-4" aria-labelledby="dict-h">
+    <section className="space-y-3 rounded-[18px] bg-[#eaf5f0] p-4" aria-labelledby="dict-h">
       <h2 id="dict-h" className="text-[17px] font-bold">
         Mondd el, mi a munka
       </h2>
@@ -244,7 +244,7 @@ export function DictationPanel({ onAccept, autoStart = false }: { onAccept: (ite
                       setSuggestions((all) => all!.map((x) => (x.key === s.key ? { ...x, selected: !x.selected } : x)))
                     }
                     className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 ${
-                      s.selected ? "border-[#1d4ed8] bg-[#1d4ed8] text-white" : "border-line-strong"
+                      s.selected ? "border-[#0b6b4b] bg-[#0b6b4b] text-white" : "border-line-strong"
                     }`}
                   >
                     {s.selected && <CheckIcon className="h-5 w-5" />}

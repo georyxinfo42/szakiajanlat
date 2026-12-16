@@ -45,7 +45,7 @@ export default async function SummaryPage({ searchParams }: PageProps<"/app/ossz
             key={p.id}
             href={p.id === "honap" ? "/app/osszesito" : `/app/osszesito?idoszak=${p.id}`}
             aria-current={p.id === period ? "page" : undefined}
-            className={`flex min-h-11 items-center border-b-2 font-semibold ${p.id === period ? "border-[#1d4ed8] text-[#1d4ed8]" : "border-transparent text-[#62666d]"}`}
+            className={`flex min-h-11 items-center border-b-2 font-semibold ${p.id === period ? "border-[#0b6b4b] text-[#0b6b4b]" : "border-transparent text-[#62666d]"}`}
           >
             {p.label}
           </Link>
