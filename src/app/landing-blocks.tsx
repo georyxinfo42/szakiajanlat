@@ -20,7 +20,7 @@ function Accepted() {
       <Head dark title="Látod, ha elfogadta" text="Az ügyfél linken nézi meg, ott fogadja el, és szólunk." />
       <div className="border-t border-white/25 pt-5">
         <p className="flex items-baseline justify-between gap-3 text-[15px]">
-          <span className="font-semibold text-brand-600">Elfogadva</span>
+          <span className="font-semibold text-brand-300">Elfogadva</span>
           <span className="text-white/60">ma 9:41</span>
         </p>
         <p className="mt-2 text-lg leading-snug">Kovács Anna elfogadta a Fürdőszoba felújítás ajánlatot.</p>
@@ -116,7 +116,7 @@ function Inspection() {
         <div>
           <p className="text-white/75">Opel Astra, 2015, 184 000 km</p>
           <p className="text-lg font-semibold">
-            Műszaki: 2027. 01. 10. <span className="text-brand-600">26 nap múlva lejár</span>
+            Műszaki: 2027. 01. 10. <span className="text-brand-300">26 nap múlva lejár</span>
           </p>
         </div>
       </div>

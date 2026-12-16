@@ -110,7 +110,7 @@ export function NewCatalogItem({ trade }: { trade: string }) {
     return (
       <button
         type="button"
-        className="btn-secondary w-full"
+        className="b t f"
         onClick={() => setOpen(true)}
       >
         Új tétel
@@ -121,7 +121,7 @@ export function NewCatalogItem({ trade }: { trade: string }) {
     <form
       onSubmit={keepValues}
       action={action}
-      className="space-y-3 rounded-2xl bg-field p-4"
+      className="card space-y-3 py-4"
       noValidate
     >
       <h2 className="section-title">Új tétel</h2>
@@ -136,7 +136,7 @@ export function NewCatalogItem({ trade }: { trade: string }) {
         >
           Bezár
         </button>
-        <SubmitButton className="btn-primary">Hozzáadás</SubmitButton>
+        <SubmitButton className="b p">Hozzáadás</SubmitButton>
       </div>
     </form>
   );
@@ -159,26 +159,23 @@ export function CatalogItemRow({ item }: { item: Item }) {
       <button
         type="button"
         onClick={() => setEditing(true)}
-        className="flex min-h-14 w-full items-center justify-between gap-3 py-3 text-left hover:bg-field"
+        className="ln !border-b-0"
       >
-        <span className="min-w-0">
-          <span className="block text-base font-semibold [overflow-wrap:anywhere]">{item.name}</span>
-          <span className="block text-sm text-ink-500">
-            Anyag: {formatHuf(item.materialPrice)} · Munka:{" "}
-            {formatHuf(item.laborPrice)}
-          </span>
+        <span className="g">
+          <b>{item.name}</b>
+          <small>
+            Anyag: {formatHuf(item.materialPrice)} · Munka: {formatHuf(item.laborPrice)}
+          </small>
         </span>
-        <span className="shrink-0 text-right">
-          <span className="block text-base font-semibold whitespace-nowrap">
-            {formatHuf(item.materialPrice + item.laborPrice)}
-          </span>
-          <span className="block text-sm text-ink-500">/ {item.unit}</span>
+        <span className="r">
+          <b>{formatHuf(item.materialPrice + item.laborPrice)}</b>
+          <small>/ {item.unit}</small>
         </span>
       </button>
     );
   }
   return (
-    <div className="my-2 space-y-3 rounded-2xl bg-field p-4">
+    <div className="-mx-4 space-y-3 bg-[#f5f6f7] p-4">
       <form
         onSubmit={keepValues}
         action={action}
@@ -192,12 +189,12 @@ export function CatalogItemRow({ item }: { item: Item }) {
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
-            className="btn-secondary"
+            className="b t"
             onClick={() => setEditing(false)}
           >
             Mégse
           </button>
-          <SubmitButton className="btn-primary">Mentés</SubmitButton>
+          <SubmitButton className="b p">Mentés</SubmitButton>
         </div>
       </form>
       <form
@@ -219,7 +216,7 @@ export function CatalogItemRow({ item }: { item: Item }) {
 export function AddDefaultItems({ trade }: { trade: string }) {
   const [state, action] = useActionState(addDefaultItems, undefined);
   return (
-    <form action={action} className="panel panel-pad space-y-3">
+    <form action={action} className="card space-y-3 py-4">
       <input type="hidden" name="trade" value={trade} />
       <p className="text-sm text-ink-500">Csak a hiányzókat adja hozzá, az áraidat nem írja át.</p>
       <SubmitButton className="btn-secondary" pendingText="Hozzáadás…">

@@ -11,7 +11,7 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
           <button
             type="button"
             onClick={() => retry()}
-            style={{ minHeight: 48, padding: "0 20px", border: 0, borderRadius: 8, background: "#ff6a13", color: "#161616", fontSize: 16, fontWeight: 700 }}
+            style={{ minHeight: 48, padding: "0 20px", border: 0, borderRadius: 8, background: "#1d4ed8", color: "#fff", fontSize: 16, fontWeight: 700 }}
           >
             Újrapróbálom
           </button>

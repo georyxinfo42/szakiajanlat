@@ -9,9 +9,9 @@ export const metadata: Metadata = { title: "Cégadatok" };
 export default async function CompanyPage() {
   const user = await requireUser();
   return (
-    <div className="space-y-5">
-      <PageHeader color="gy" title="Cégadatok" back={{ href: "/app/profil", label: "Beállítások" }} />
-      <div className="panel panel-pad">
+    <>
+      <PageHeader title="Cégadatok" back={{ href: "/app/profil", label: "Továbbiak" }} />
+      <div className="card mt py-4">
         <ProfileForm
           user={{
             name: user.name,
@@ -27,6 +27,6 @@ export default async function CompanyPage() {
           }}
         />
       </div>
-    </div>
+    </>
   );
 }

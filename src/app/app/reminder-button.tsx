@@ -36,24 +36,24 @@ export function ReminderButton({
   };
   if (done)
     return (
-      <p role="status" className="status-ok basis-full pb-1 text-[15px]">
+      <p role="status" className="ok shrink-0 text-[15px] font-semibold">
         Emlékeztető elküldve.
       </p>
     );
-  const choice = "flex min-h-11 items-center rounded-xl bg-white px-4 font-semibold transition-[background-color,transform] duration-150 ease-out hover:bg-ink-900 hover:text-white active:scale-95";
+  const choice = "b t s";
   return (
     <>
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className={`btn min-h-11 shrink-0 px-4 text-[15px] ${open ? "bg-ink-900 text-white" : "bg-brand-600 hover:bg-[#ff8640]"}`}
+        className={`b s ${open ? "p" : "t"}`}
       >
         Emlékeztető
       </button>
       {open && (
-        <div className="basis-full rounded-2xl bg-field p-3">
-          <p className="px-1 pb-2 text-[15px] text-ink-700">„{message}”</p>
+        <div className="basis-full pb-3.5">
+          <p className="pb-2 text-[15px] text-[#62666d]">„{message}”</p>
           <div className="flex flex-wrap gap-1.5">
             {tel && (
               <a href={`sms:${tel}?body=${encodeURIComponent(message)}`} onClick={mark} className={choice}>

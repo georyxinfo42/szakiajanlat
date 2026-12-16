@@ -1,8 +1,44 @@
 "use client";
 
 import { useState, useSyncExternalStore, useTransition } from "react";
-import { BottomAction } from "@/components/bottom-action";
+import { usePathname, useRouter } from "next/navigation";
+import { Sheet } from "@/components/sheet";
+import { Icon } from "@/components/panels";
 import { markQuoteSent } from "../actions";
+
+type SendProps = {
+  quoteId: string;
+  link: string;
+  message: string;
+  subject: string;
+  phone: string;
+  email: string;
+};
+
+/** Right after "Küldés" in the quote sheet: the sending options open over the saved quote. */
+export function SendSheet(props: SendProps) {
+  const [open, setOpen] = useState(true);
+  const router = useRouter();
+  const path = usePathname();
+  const close = () => {
+    setOpen(false);
+    // drop ?kuldes=1, so a reload does not open it again
+    router.replace(path, { scroll: false });
+  };
+  return (
+    <Sheet open={open} onClose={close} label="Küldés az ügyfélnek">
+      <div className="bar">
+        <h2>Küldés az ügyfélnek</h2>
+        <button type="button" className="x" onClick={close} aria-label="Bezárás">
+          <Icon name="x" />
+        </button>
+      </div>
+      <div className="in">
+        <SendOptions {...props} />
+      </div>
+    </Sheet>
+  );
+}
 
 const noopSubscribe = () => () => {};
 
@@ -10,21 +46,15 @@ const noopSubscribe = () => () => {};
  * Share the customer link via copy / SMS / e-mail / native share.
  * Every channel marks the quote as SENT first.
  */
-export function SendPanel({
-  quoteId,
-  link,
-  message,
-  subject,
-  phone,
-  email,
-}: {
-  quoteId: string;
-  link: string;
-  message: string;
-  subject: string;
-  phone: string;
-  email: string;
-}) {
+export function SendPanel(props: SendProps) {
+  return (
+    <section className="card space-y-3 py-4" aria-label="Küldés az ügyfélnek" id="kuldes">
+      <SendOptions {...props} />
+    </section>
+  );
+}
+
+function SendOptions({ quoteId, link, message, subject, phone, email }: SendProps) {
   const [copied, setCopied] = useState(false);
   const [, startTransition] = useTransition();
   const canShare = useSyncExternalStore(
@@ -67,40 +97,35 @@ export function SendPanel({
   };
 
   return (
-    <section className="panel panel-pad space-y-3" aria-labelledby="send-h" id="kuldes">
-      <h2 id="send-h" className="section-title">
-        Küldés az ügyfélnek
-      </h2>
-      <div className="flex gap-2">
-        <input readOnly value={link} className="input text-sm" aria-label="Ügyfél link" onFocus={(e) => e.target.select()} />
-        <button type="button" className="btn-secondary shrink-0" onClick={copy}>
-          {copied ? "Másolva" : "Másolás"}
+    <div className="space-y-3">
+      {canShare ? (
+        <button type="button" className="b p f" onClick={share}>
+          Link küldése
         </button>
-      </div>
-      <div className="flex flex-wrap gap-x-4">
-        <a href={smsHref} onClick={mark} className="btn-ghost">
+      ) : (
+        <a href={smsHref} onClick={mark} className="b p f">
+          Link küldése
+        </a>
+      )}
+      <div className="grid grid-cols-2 gap-2">
+        <a href={smsHref} onClick={mark} className="b t">
           SMS
         </a>
-        <a href={mailHref} onClick={mark} className="btn-ghost">
+        <a href={mailHref} onClick={mark} className="b t">
           E-mail
         </a>
         {canShare && (
-          <button type="button" className="btn-ghost" onClick={share}>
+          <button type="button" className="b t col-span-2 !whitespace-normal" onClick={share}>
             Viber, WhatsApp, Messenger
           </button>
         )}
       </div>
-      <BottomAction>
-        {canShare ? (
-          <button type="button" className="btn-primary" onClick={share}>
-            Link küldése
-          </button>
-        ) : (
-          <a href={smsHref} onClick={mark} className="btn-primary">
-            Link küldése
-          </a>
-        )}
-      </BottomAction>
-    </section>
+      <div className="flex gap-2">
+        <input readOnly value={link} className="fi text-sm" aria-label="Ügyfél link" onFocus={(e) => e.target.select()} />
+        <button type="button" className="b t shrink-0" onClick={copy}>
+          {copied ? "Másolva" : "Másolás"}
+        </button>
+      </div>
+    </div>
   );
 }

@@ -20,35 +20,35 @@ export default async function LeadsPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader color="ye" title="Érdeklődők">
+      <PageHeader title="Érdeklődők" back={{ href: "/app", label: "Ajánlatok" }}>
         <Link href="/app/kalkulator" className="mt-1 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
           Kalkulátor
         </Link>
       </PageHeader>
-      {leads.length > 0 && <p className="text-ink-500">12 hónap után a személyes adataik törlődnek.</p>}
+      {leads.length > 0 && <p className="mt px-1 text-[#62666d]">12 hónap után a személyes adataik törlődnek.</p>}
       {leads.length === 0 ? (
-        <div className="panel panel-pad space-y-4">
+        <div className="card mt space-y-4 py-4">
           <p className="text-lg font-semibold">Itt lesznek, akik a kalkulátorodban visszahívást kérnek.</p>
-          <Link href="/app/kalkulator" className="btn-primary">
+          <Link href="/app/kalkulator" className="b p">
             Kalkulátor beállítása
           </Link>
         </div>
       ) : (
-        <ul className="hover-list">
+        <ul className="card mt-3">
           {leads.map((l) => (
             <li key={l.id}>
               <Link
                 href={`/app/erdeklodok/${l.id}`}
-                className="hover-row flex min-h-14 items-center justify-between gap-3"
+                className="ln"
               >
-                <span className="min-w-0">
-                  <span className="block truncate text-base font-semibold">{l.name}</span>
-                  <span className="block truncate text-sm text-ink-500">
+                <span className="g">
+                  <b>{l.name}</b>
+                  <small>
                     {[l.city, tradeLabel(l.trade), formatDateTime(l.createdAt)].filter(Boolean).join(" · ")}
-                  </span>
-                  <span className="block truncate text-sm text-ink-700">{bandDisplay(l.bandMin, l.bandMax).text}</span>
+                  </small>
+                  <small className="!text-[#15171a]">{bandDisplay(l.bandMin, l.bandMax).text}</small>
                 </span>
-                <span className={`shrink-0 text-sm font-semibold ${l.readAt ? "text-ink-500" : "text-brand-700"}`}>
+                <span className={`shrink-0 text-sm font-semibold ${l.readAt ? "text-[#62666d]" : "acc"}`}>
                   {l.readAt ? (LEAD_STATUS_LABELS[l.status as LeadStatus] ?? l.status) : "Új"}
                 </span>
               </Link>

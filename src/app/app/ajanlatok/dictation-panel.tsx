@@ -55,6 +55,8 @@ export function DictationPanel({ onAccept, autoStart = false }: { onAccept: (ite
   const [suggestions, setSuggestions] = useState<Suggestion[] | null>(null);
   const [unmatched, setUnmatched] = useState<string[]>([]);
   const [pending, startTransition] = useTransition();
+  // closed: one "Bemondom a munkát" button; opens on a tap or with autoStart
+  const [open, setOpen] = useState(autoStart);
   const recRef = useRef<SpeechRecognitionLike | null>(null);
 
   useEffect(() => () => recRef.current?.stop(), []);
@@ -156,9 +158,25 @@ export function DictationPanel({ onAccept, autoStart = false }: { onAccept: (ite
 
   const selectedCount = suggestions?.filter((s) => s.selected).length ?? 0;
 
+  if (!open)
+    return (
+      <button
+        type="button"
+        className="b t f"
+        onClick={() => {
+          setOpen(true);
+          if (speechSupported) startListening();
+          else setTimeout(() => textRef.current?.focus(), 0);
+        }}
+      >
+        <MicIcon className="h-6 w-6" />
+        Bemondom a munkát
+      </button>
+    );
+
   return (
-    <section className="panel panel-pad space-y-3" aria-labelledby="dict-h">
-      <h2 id="dict-h" className="section-title">
+    <section className="space-y-3 rounded-[18px] bg-[#eef3ff] p-4" aria-labelledby="dict-h">
+      <h2 id="dict-h" className="text-[17px] font-bold">
         Mondd el, mi a munka
       </h2>
 
@@ -167,7 +185,7 @@ export function DictationPanel({ onAccept, autoStart = false }: { onAccept: (ite
           ref={micRef}
           type="button"
           onClick={listening ? stopListening : startListening}
-          className={`btn min-h-[50px] w-full rounded-[15px] text-lg text-white ${listening ? "animate-pulse bg-bad" : "bg-ink-900 hover:bg-black"}`}
+          className={`b f text-white ${listening ? "animate-pulse bg-bad" : "p"}`}
           aria-pressed={listening}
         >
           <MicIcon className="h-6 w-6" />
@@ -183,7 +201,7 @@ export function DictationPanel({ onAccept, autoStart = false }: { onAccept: (ite
           ref={textRef}
           id="dictation"
           rows={3}
-          className="input py-3"
+          className="fi"
           placeholder="pl. 12 négyzetméter padlóburkolás, 25 négyzetméter csempézés és 8 méter lábazat"
           value={listening && interim ? `${text} ${interim}`.trim() : text}
           onChange={(e) => setText(e.target.value)}
@@ -197,7 +215,7 @@ export function DictationPanel({ onAccept, autoStart = false }: { onAccept: (ite
         </p>
       )}
 
-      <button type="button" className="btn-secondary w-full" onClick={recognize} disabled={pending || text.trim().length < 2}>
+      <button type="button" className="b t f !bg-white" onClick={recognize} disabled={pending || text.trim().length < 2}>
         {pending ? (
           <>
             <Spinner /> Feldolgozás…
@@ -226,7 +244,7 @@ export function DictationPanel({ onAccept, autoStart = false }: { onAccept: (ite
                       setSuggestions((all) => all!.map((x) => (x.key === s.key ? { ...x, selected: !x.selected } : x)))
                     }
                     className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 ${
-                      s.selected ? "border-ink-900 bg-ink-900 text-white" : "border-line-strong"
+                      s.selected ? "border-[#1d4ed8] bg-[#1d4ed8] text-white" : "border-line-strong"
                     }`}
                   >
                     {s.selected && <CheckIcon className="h-5 w-5" />}
@@ -241,7 +259,7 @@ export function DictationPanel({ onAccept, autoStart = false }: { onAccept: (ite
                       </label>
                       <input
                         id={`${s.key}-q`}
-                        className="input min-h-10 w-24 py-1"
+                        className="fi !min-h-10 w-24 py-1"
                         inputMode="decimal"
                         value={s.qtyText}
                         onChange={(e) =>
@@ -261,7 +279,7 @@ export function DictationPanel({ onAccept, autoStart = false }: { onAccept: (ite
           {unmatched.length > 0 && (
             <p className="text-sm text-ink-500">Nem értelmezett rész: „{unmatched.join("”, „")}”</p>
           )}
-          <button type="button" className="btn-dark w-full" onClick={() => accept(true)} disabled={selectedCount === 0}>
+          <button type="button" className="b p f" onClick={() => accept(true)} disabled={selectedCount === 0}>
             {selectedCount} tétel hozzáadása
           </button>
           <button type="button" className="btn-ghost w-full" onClick={() => setSuggestions(null)}>

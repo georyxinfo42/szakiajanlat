@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/panels";
+import { GroupHeading, PageHeader } from "@/components/panels";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { getOwnQuote, toPdfQuote, totalsOf } from "@/lib/quotes";
 import { pdfFileName } from "@/lib/pdf/file-name";
 import { PdfButton } from "@/components/pdf-button";
-import { formatDate, formatDateTime } from "@/lib/format";
+import { formatDate, formatDateTime, formatHuf } from "@/lib/format";
 import { customerLink, getBaseUrl } from "@/lib/url";
 import { quoteReminderMessage, quoteShareMessage } from "@/lib/messages";
 import { daysSince, needsReminder } from "@/lib/status";
@@ -19,16 +19,18 @@ import {
   VehicleInfo,
 } from "@/components/quote-document";
 import { deleteQuote, duplicateQuoteAction, setQuoteStatus } from "../actions";
-import { SendPanel } from "./send-panel";
+import { SendPanel, SendSheet } from "./send-panel";
 import { ReminderPanel } from "./reminder-panel";
 
 export const metadata: Metadata = { title: "Ajánlat" };
 
 export default async function QuotePage({
   params,
+  searchParams,
 }: PageProps<"/app/ajanlatok/[id]">) {
   const user = await requireUser();
   const { id } = await params;
+  const sendNow = (await searchParams).kuldes === "1";
   const q = await getOwnQuote(user.id, id);
   if (!q) notFound();
   const pdfQuote = toPdfQuote(q, user);
@@ -47,30 +49,42 @@ export default async function QuotePage({
 
   const lastEvent = history.at(-1)!;
 
+  const sendProps = {
+    quoteId: q.id,
+    link,
+    subject: `Árajánlat ${q.number}${q.title ? `: ${q.title}` : ""}`,
+    message: quoteShareMessage({
+      customerName: q.customer?.name,
+      title: q.title,
+      link,
+      seller,
+    }),
+    phone: q.customer?.phone ?? "",
+    email: q.customer?.email ?? "",
+  };
+
   return (
-    <div className="space-y-8">
-      <PageHeader color="nv" title={q.title || "Árajánlat"} back={{ href: "/app/ajanlatok", label: "Ajánlatok" }}>
-        <p className="pm mt-2">
+    <>
+      <PageHeader lift title={q.customer?.name ?? (q.title || "Árajánlat")} back={{ href: "/app", label: "Ajánlatok" }}>
+        <strong>{formatHuf(totals.gross)}</strong>
+        <p>
           {q.number} · {statusLabel(q.status)}
         </p>
-        <Link href={`/app/ajanlatok/${q.id}/szerkesztes`} className="pbtn w sm mt-3">
-          Szerkesztés
-        </Link>
       </PageHeader>
 
-      <section aria-labelledby="quote-h">
+      <section aria-labelledby="quote-h" className="card lift pt-4 pb-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h2 id="quote-h" className="sr-only">
-              Az ajánlat
+            <h2 id="quote-h" className="text-[19px] font-[750] [overflow-wrap:anywhere]">
+              {q.title || "Árajánlat"}
             </h2>
             <StatusBadge status={q.status} />
             {q.customer ? (
-              <Link href={`/app/ugyfelek/${q.customer.id}`} className="mt-2 block text-ink-500 underline-offset-4 hover:underline">
+              <Link href={`/app/ugyfelek/${q.customer.id}`} className="mt-1 block text-[#62666d] underline-offset-4 [overflow-wrap:anywhere] hover:underline">
                 {[q.customer.name, q.customer.address].filter(Boolean).join(", ")}
               </Link>
             ) : (
-              <p className="mt-2 text-ink-500">Nincs ügyfél megadva.</p>
+              <p className="mt-1 text-[#62666d]">Nincs ügyfél megadva.</p>
             )}
           </div>
           {pdfQuote.seller.logoUrl && (
@@ -83,20 +97,28 @@ export default async function QuotePage({
             <VehicleInfo vehicle={q.vehicle} odometerKm={q.odometerKm} />
           </div>
         )}
-        <div className="mt-6">
+        <div className="mt-4">
           <QuoteItemsList items={q.items} />
           <QuoteTotalsBox totals={totals} vatMode={q.vatMode} />
         </div>
-        <p className="mt-4 text-[15px] text-ink-500">
+        <p className="mt-4 text-[15px] text-[#62666d]">
           {lastEvent.label}: {formatDateTime(lastEvent.at)}
           {q.validUntil && ` · Érvényes: ${formatDate(q.validUntil)}`}
         </p>
         {q.notes && <p className="mt-3 whitespace-pre-line">{q.notes}</p>}
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <Link href={`/app/ajanlatok/${q.id}/szerkesztes`} className="b t">
+            Módosítás
+          </Link>
+          <Link href={`/app/ajanlatok/${q.id}?kuldes=1`} className="b p" scroll={false}>
+            Küldés
+          </Link>
+        </div>
       </section>
 
       {q.customerComment && (
-        <div className="notice">
-          <p className={`text-sm font-semibold ${q.status === "REJECTED" ? "text-bad" : "text-ok"}`}>Az ügyfél megjegyzése:</p>
+        <div className="notice mt rounded-[18px]">
+          <p className={`text-sm font-semibold ${q.status === "REJECTED" ? "bad" : "ok"}`}>Az ügyfél megjegyzése:</p>
           <p className="whitespace-pre-line">{q.customerComment}</p>
         </div>
       )}
@@ -117,65 +139,50 @@ export default async function QuotePage({
         />
       )}
 
-      <SendPanel
-        quoteId={q.id}
-        link={link}
-        subject={`Árajánlat ${q.number}${q.title ? `: ${q.title}` : ""}`}
-        message={quoteShareMessage({
-          customerName: q.customer?.name,
-          title: q.title,
-          link,
-          seller,
-        })}
-        phone={q.customer?.phone ?? ""}
-        email={q.customer?.email ?? ""}
-      />
+      <GroupHeading>Küldés az ügyfélnek</GroupHeading>
+      <SendPanel {...sendProps} />
 
-      <section className="panel panel-pad space-y-3">
-        <h2 className="section-title">PDF</h2>
-        <div className="grid grid-cols-2 gap-2">
-          <PdfButton quote={pdfQuote} fileName={pdfFileName(q.number)} mode="open">
-            PDF megnyitása
-          </PdfButton>
-          <PdfButton quote={pdfQuote} fileName={pdfFileName(q.number)}>
-            PDF letöltése
-          </PdfButton>
-        </div>
+      <GroupHeading>PDF</GroupHeading>
+      <section className="card grid grid-cols-2 gap-2 py-4">
+        <PdfButton quote={pdfQuote} fileName={pdfFileName(q.number)} mode="open">
+          PDF megnyitása
+        </PdfButton>
+        <PdfButton quote={pdfQuote} fileName={pdfFileName(q.number)}>
+          PDF letöltése
+        </PdfButton>
       </section>
 
-      <section className="space-y-3" aria-labelledby="hist-h">
-        <h2 id="hist-h" className="section-title">
-          Előzmények
-        </h2>
-        <ol className="rows">
+      <GroupHeading id="hist-h">Előzmények</GroupHeading>
+      <section className="card pb-4" aria-labelledby="hist-h">
+        <ol>
           {history.map((h) => (
-            <li key={h.label} className="flex justify-between gap-3 py-2.5">
+            <li key={h.label} className="flex justify-between gap-3 border-b border-[#e6e7ea] py-2.5">
               <span>{h.label}</span>
-              <span className="text-ink-500">{formatDateTime(h.at)}</span>
+              <span className="text-right text-[#62666d]">{formatDateTime(h.at)}</span>
             </li>
           ))}
         </ol>
-        <form action={setQuoteStatus}>
+        <form action={setQuoteStatus} className="mt-3">
           <input type="hidden" name="id" value={q.id} />
           <label htmlFor="status" className="label">
             Állapot kézzel, ha telefonon válaszolt
           </label>
           <div className="flex gap-2">
-            <select id="status" name="status" defaultValue={q.status} className="input">
+            <select id="status" name="status" defaultValue={q.status} className="fi">
               {QUOTE_STATUSES.map((st) => (
                 <option key={st} value={st}>
                   {statusLabel(st)}
                 </option>
               ))}
             </select>
-            <SubmitButton className="btn-secondary shrink-0" pendingText="…">
+            <SubmitButton className="b t shrink-0" pendingText="…">
               Beállít
             </SubmitButton>
           </div>
         </form>
       </section>
 
-      <div className="flex flex-wrap justify-between gap-3">
+      <div className="mt flex flex-wrap justify-between gap-3">
         <form action={duplicateQuoteAction}>
           <input type="hidden" name="id" value={q.id} />
           <SubmitButton className="btn-ghost" pendingText="Másolás…">
@@ -189,6 +196,8 @@ export default async function QuotePage({
           </SubmitButton>
         </ConfirmForm>
       </div>
-    </div>
+
+      {sendNow && <SendSheet {...sendProps} />}
+    </>
   );
 }

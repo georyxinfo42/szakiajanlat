@@ -16,17 +16,15 @@ export default async function NewQuotePage({
   const sp = await searchParams;
   if (!subscriptionState(user).canCreateQuotes) {
     return (
-      <div className="space-y-4">
-        <PageHeader color="or" trade={user.trade} title="Lejárt az előfizetésed" />
-        <div className="space-y-3">
-          <p>
-            A régi ajánlataidat továbbra is elküldheted. Újhoz előfizetés kell.
-          </p>
-          <Link href="/app/elofizetes" className="pbtn o f">
+      <>
+        <PageHeader title="Lejárt az előfizetésed" back={{ href: "/app", label: "Ajánlatok" }} />
+        <section className="card mt space-y-3 py-4">
+          <p>A régi ajánlataidat továbbra is elküldheted. Újhoz előfizetés kell.</p>
+          <Link href="/app/elofizetes" className="b p f">
             Előfizetek
           </Link>
-        </div>
-      </div>
+        </section>
+      </>
     );
   }
   const opts = await loadBuilderOptions(user.id, user.trade);
@@ -61,10 +59,8 @@ export default async function NewQuotePage({
       vat={{ mode: user.vatMode, rate: user.vatRate }}
       showVehicle={opts.showVehicle}
       backHref="/app"
-      backLabel="Kezdőlap"
-      eyebrow="Új árajánlat"
-      trade={user.trade}
-      startStep={sp.diktal === "1" ? 2 : 1}
+      heading="Új ajánlat"
+      isDraft
       autoDictate={sp.diktal === "1"}
     />
   );

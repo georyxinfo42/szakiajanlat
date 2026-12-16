@@ -8,11 +8,14 @@ import { Spinner } from "@/components/ui";
 export function QuickCustomerForm({
   onCreated,
   onCancel,
+  initialName = "",
 }: {
   onCreated: (c: { id: string; name: string }) => void;
   onCancel: () => void;
+  /** what was typed in the picker's search box */
+  initialName?: string;
 }) {
-  const [name, setName] = useState("");
+  const [name, setName] = useState(initialName);
   const [phone, setPhone] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<string | null>(null);
@@ -35,14 +38,14 @@ export function QuickCustomerForm({
   };
 
   return (
-    <div className="mt-2 space-y-3 rounded-2xl bg-field p-4" role="group" aria-label="Új ügyfél">
+    <div className="mt-2 space-y-3 rounded-[18px] bg-[#eef3ff] p-4" role="group" aria-label="Új ügyfél">
       <div>
         <label htmlFor="qc-name" className="label">
           Új ügyfél neve
         </label>
         <input
           id="qc-name"
-          className="input"
+          className="fi"
           autoComplete="off"
           autoFocus
           value={name}
@@ -62,7 +65,7 @@ export function QuickCustomerForm({
         </label>
         <input
           id="qc-phone"
-          className="input"
+          className="fi"
           type="tel"
           inputMode="tel"
           autoComplete="off"
@@ -77,10 +80,10 @@ export function QuickCustomerForm({
         </p>
       )}
       <div className="grid grid-cols-2 gap-2">
-        <button type="button" className="btn-secondary" onClick={onCancel} disabled={pending}>
+        <button type="button" className="b t !bg-white" onClick={onCancel} disabled={pending}>
           Mégse
         </button>
-        <button type="button" className="btn-dark" onClick={save} disabled={pending}>
+        <button type="button" className="b p" onClick={save} disabled={pending}>
           {pending ? <Spinner /> : null} Ügyfél mentése
         </button>
       </div>

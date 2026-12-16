@@ -93,7 +93,7 @@ export async function saveQuote(payload: QuotePayload): Promise<SaveQuoteResult>
     id = q.id;
   } else {
     if (!subscriptionState(user).canCreateQuotes)
-      return { ok: false, message: "Lejárt az előfizetésed. Új ajánlathoz fizess elő a Beállítások → Előfizetés menüben." };
+      return { ok: false, message: "Lejárt az előfizetésed. Új ajánlathoz fizess elő a Továbbiak → Előfizetés menüben." };
     const q = await createQuote(user.id, data);
     id = q.id;
   }

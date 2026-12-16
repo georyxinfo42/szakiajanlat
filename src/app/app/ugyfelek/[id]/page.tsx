@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/panels";
+import { GroupHeading, PageHeader } from "@/components/panels";
+import { StatusBadge } from "@/components/status-badge";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
@@ -24,32 +25,35 @@ export default async function CustomerPage({ params }: PageProps<"/app/ugyfelek/
   if (!customer) notFound();
 
   return (
-    <div className="space-y-8">
-      <PageHeader color="pi" title={customer.name} back={{ href: "/app/ugyfelek", label: "Ügyfelek" }} />
-      <div className="grid grid-cols-2 gap-2">
+    <>
+      <PageHeader title={customer.name} back={{ href: "/app/ugyfelek", label: "Ügyfelek" }} />
+      <div className="mt grid grid-cols-2 gap-2">
         {customer.phone ? (
-          <a href={`tel:${customer.phone.replace(/[^\d+]/g, "")}`} className="btn-secondary">
+          <a href={`tel:${customer.phone.replace(/[^\d+]/g, "")}`} className="b t">
             Hívás
           </a>
         ) : (
           <span />
         )}
-        <Link href={`/app/ajanlatok/uj?ugyfel=${customer.id}`} className="btn-primary">
+        <Link href={`/app/ajanlatok/uj?ugyfel=${customer.id}`} className="b p">
           Ajánlat neki
         </Link>
       </div>
 
-      <section className="space-y-2">
-        <h2 className="section-title">Ajánlatok</h2>
+      <section>
+        <GroupHeading>Ajánlatok</GroupHeading>
         {customer.quotes.length === 0 ? (
-          <p className="text-ink-500">Még nincs ajánlat.</p>
+          <p className="px-1 text-[#62666d]">Még nincs ajánlat.</p>
         ) : (
-          <ul className="hover-list">
+          <ul className="card">
             {customer.quotes.map((q) => (
               <li key={q.id}>
-                <Link href={`/app/ajanlatok/${q.id}`} className="hover-row flex min-h-14 items-center justify-between gap-3">
-                  <span className="font-semibold">{q.number}</span>
-                  <span className="text-ink-500">{q.title || formatDate(q.createdAt)}</span>
+                <Link href={`/app/ajanlatok/${q.id}`} className="ln">
+                  <span className="g">
+                    <b>{q.title || formatDate(q.createdAt)}</b>
+                    <small>{q.number}</small>
+                  </span>
+                  <StatusBadge status={q.status} />
                 </Link>
               </li>
             ))}
@@ -58,14 +62,14 @@ export default async function CustomerPage({ params }: PageProps<"/app/ugyfelek/
       </section>
 
       {customer.vehicles.length > 0 && (
-        <section className="space-y-2">
-          <h2 className="section-title">Járművek</h2>
-          <ul className="hover-list">
+        <section>
+          <GroupHeading>Járművek</GroupHeading>
+          <ul className="card">
             {customer.vehicles.map((v) => (
               <li key={v.id}>
-                <Link href={`/app/jarmuvek/${v.id}`} className="hover-row flex min-h-14 items-center justify-between gap-3">
-                  <span className="font-semibold">{v.plate}</span>
-                  <span className="text-ink-500">{[v.make, v.model].filter(Boolean).join(" ")}</span>
+                <Link href={`/app/jarmuvek/${v.id}`} className="ln">
+                  <b className="g">{v.plate}</b>
+                  <span className="text-[#62666d]">{[v.make, v.model].filter(Boolean).join(" ")}</span>
                 </Link>
               </li>
             ))}
@@ -73,8 +77,9 @@ export default async function CustomerPage({ params }: PageProps<"/app/ugyfelek/
         </section>
       )}
 
-      <section className="space-y-2">
-        <h2 className="section-title">Adatok</h2>
+      <section>
+        <GroupHeading>Adatok</GroupHeading>
+        <div className="card py-4">
         <CustomerForm
           customer={{
             id: customer.id,
@@ -85,13 +90,14 @@ export default async function CustomerPage({ params }: PageProps<"/app/ugyfelek/
             notes: customer.notes,
           }}
         />
+        </div>
       </section>
-      <ConfirmForm action={deleteCustomer} message="Biztosan törlöd az ügyfelet? Az ajánlatai megmaradnak, de ügyfél nélkül.">
+      <ConfirmForm className="mt" action={deleteCustomer} message="Biztosan törlöd az ügyfelet? Az ajánlatai megmaradnak, de ügyfél nélkül.">
         <input type="hidden" name="id" value={customer.id} />
         <SubmitButton className="btn-danger w-full" pendingText="Törlés…">
           Ügyfél törlése
         </SubmitButton>
       </ConfirmForm>
-    </div>
+    </>
   );
 }

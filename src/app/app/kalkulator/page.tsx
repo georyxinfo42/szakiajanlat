@@ -22,15 +22,35 @@ import { repairCalculator, setUpCalculator } from "./actions";
 import { PriceReview, type ReviewItem } from "./price-review";
 import { EnableToggle } from "./enable-toggle";
 import { SharePanel } from "./share-panel";
+import { PreviewSlider } from "./preview-slider";
+
+/** The bands the customer would see along the template's first quantity question. */
+function sliderBands(t: (typeof TEMPLATES)[TradeId], price: (k: string) => number, vat: number) {
+  const band = (a: Record<string, string>) => {
+    const e = estimate(t, a, price, vat);
+    return bandDisplay(e.min, e.max).text;
+  };
+  const q = t.questions.find((x) => x.kind === "range" && (!x.show || x.show(t.defaults)));
+  if (!q || q.kind !== "range") return { values: [0], texts: [band(t.defaults)], unit: "", start: 0 };
+  let values: number[] = [];
+  for (let v = q.min; v <= q.max + 1e-9; v += q.step) values.push(Math.round(v * 100) / 100);
+  if (values.length > 60) {
+    const n = values.length;
+    values = Array.from({ length: 60 }, (_, i) => values[Math.round((i * (n - 1)) / 59)]);
+  }
+  const def = Number(t.defaults[q.id]);
+  const start = Math.max(0, values.findIndex((v) => v >= def));
+  return { values, texts: values.map((v) => band({ ...t.defaults, [q.id]: String(v) })), unit: q.unit, start };
+}
 
 export const metadata: Metadata = { title: "Árkalkulátor" };
 
 const STATUS: Record<PublicReason, { label: string; tone: string }> = {
   OK: { label: "Működik", tone: "text-ok" },
   OFF: { label: "Kikapcsolva", tone: "text-ink-500" },
-  UNCONFIRMED: { label: "Hagyd jóvá az árakat", tone: "text-brand-700" },
+  UNCONFIRMED: { label: "Hagyd jóvá az árakat", tone: "acc" },
   BROKEN: { label: "Hiányzik egy tétel", tone: "text-bad" },
-  PLAN: { label: "Kalkulátor csomag kell hozzá", tone: "text-brand-700" },
+  PLAN: { label: "Kalkulátor csomag kell hozzá", tone: "acc" },
 };
 
 export default async function CalculatorSettingsPage({ searchParams }: PageProps<"/app/kalkulator">) {
@@ -43,9 +63,9 @@ export default async function CalculatorSettingsPage({ searchParams }: PageProps
   const calc = await db.calculator.findUnique({ where: { userId_trade: { userId: user.id, trade } } });
 
   return (
-    <div className="space-y-8">
-      <PageHeader color="bl" title="Kalkulátor">
-        <p className="pm mt-2 max-w-[40ch]">Egy link, ahol az ügyfél a te áraidból kap ársávot.</p>
+    <div className="space-y-6">
+      <PageHeader title="Árkalkulátor" back={{ href: "/app/profil", label: "Továbbiak" }}>
+        <p className="mt-2 max-w-[40ch]">Egy link, ahol az ügyfél a te áraidból kap ársávot.</p>
         <Link href="/app/erdeklodok" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
           Érdeklődők
         </Link>
@@ -68,7 +88,7 @@ export default async function CalculatorSettingsPage({ searchParams }: PageProps
               href={`/app/kalkulator?szakma=${t}`}
               aria-current={t === trade ? "page" : undefined}
               className={`flex min-h-11 items-center border-b-2 font-semibold ${
-                t === trade ? "border-ink-900" : "border-transparent text-ink-500"
+                t === trade ? "border-[#1d4ed8] text-[#1d4ed8]" : "border-transparent text-[#62666d]"
               }`}
             >
               {tradeLabel(t)}
@@ -116,13 +136,13 @@ async function CalculatorDetails({
   const review = [...unique.values()];
 
   const prices = priceMap(rows);
-  const example = health.missing.length ? null : estimate(t, t.defaults, (k) => prices[k] ?? 0, customerVatRate(user));
+  const slider = health.missing.length ? null : sliderBands(t, (k) => prices[k] ?? 0, customerVatRate(user));
 
   return (
     <>
       <section className="panel panel-pad space-y-4" aria-labelledby="status-h">
         <p className="eyebrow">{tradeLabel(trade)} kalkulátor</p>
-        <h2 id="status-h" className={`display mt-1 text-[32px] md:text-[40px] ${s.tone}`}>
+        <h2 id="status-h" className={`mt-1 text-[30px] font-[750] ${s.tone}`}>
           {s.label}
         </h2>
         {status !== "PLAN" && status !== "BROKEN" && (calc.enabled || calc.pricesConfirmedAt) && (
@@ -142,7 +162,7 @@ async function CalculatorDetails({
           </ul>
           <form action={repairCalculator}>
             <input type="hidden" name="trade" value={trade} />
-            <SubmitButton className="btn-dark w-full" pendingText="Visszaállítás…">
+            <SubmitButton className="b p f" pendingText="Visszaállítás…">
               Visszaállítás induló árral
             </SubmitButton>
           </form>
@@ -156,10 +176,10 @@ async function CalculatorDetails({
         </h2>
         {calc.pricesConfirmedAt && <p className="status-ok text-sm">Jóváhagyva.</p>}
         <PriceReview trade={trade} items={review} confirmed={!!calc.pricesConfirmedAt} canConfirm={!health.missing.length} />
-        {example && (
-          <p className="text-ink-500">
-            Alapválaszokkal az ügyfél ezt látná: <strong className="text-ink-900">{bandDisplay(example.min, example.max).text}</strong>
-          </p>
+        {slider && (
+          <div className="card py-4">
+            <PreviewSlider {...slider} />
+          </div>
         )}
       </section>
 
